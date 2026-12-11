@@ -374,7 +374,7 @@
       border-radius: 0 0 26px 26px;
     }
 
-    /* ================= 攤開的跨頁精裝繪本舞台 ================= */
+    /* ================= 攤開的跨頁精裝繪本 5 合 1 互動舞台 ================= */
     .open-book-spread {
       background: var(--bg-paper);
       border: var(--border-soft);
@@ -384,7 +384,7 @@
         0 13px 0 #4A3C31,
         0 18px 30px rgba(74, 60, 49, 0.16);
       padding: 18px 20px 22px;
-      min-height: 540px;
+      min-height: 550px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -426,9 +426,9 @@
     .stage-dot-btn {
       border: 2px solid #4A3C31;
       border-radius: 999px;
-      padding: 5px 12px;
+      padding: 5px 11px;
       font-family: inherit;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 800;
       background: #FFFDF8;
       color: var(--ink);
@@ -455,7 +455,7 @@
     }
 
     .prompt-title {
-      font-size: clamp(1.25rem, 3.3vw, 1.65rem);
+      font-size: clamp(1.22rem, 3.2vw, 1.62rem);
       font-weight: 900;
       margin: 0 0 10px;
     }
@@ -812,86 +812,108 @@
       pointer-events: none;
     }
 
-    /* ================= 互動遊戲 5：自由繪本創造器 ================= */
-    .maker-panel {
-      max-width: 720px;
+    /* ================= 互動遊戲 5：泡泡派對（聽聲辨位戳泡泡） ================= */
+    .bubble-arena {
+      max-width: 680px;
       margin: 0 auto;
       width: 100%;
-    }
-
-    .maker-preview-book {
-      background: linear-gradient(180deg, #FFFDF8 0%, #E8F7DC 100%);
+      height: 310px;
+      background: linear-gradient(180deg, #E8F5FD 0%, #D9F2E6 100%);
       border: var(--border-soft);
-      border-radius: 26px;
-      padding: 16px;
-      text-align: center;
-      box-shadow: 0 5px 0 #4A3C31;
-      margin-bottom: 16px;
+      border-radius: 28px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset 0 -6px 0 rgba(101, 164, 216, 0.2);
     }
 
-    .maker-sentence-bar {
-      display: inline-block;
-      background: var(--coral);
-      color: #fff;
-      border: 2.5px solid #4A3C31;
-      border-radius: 999px;
-      padding: 8px 22px;
-      font-size: clamp(1.3rem, 3.8vw, 1.7rem);
-      font-weight: 900;
-      margin-bottom: 12px;
-      box-shadow: 0 3px 0 #4A3C31;
-    }
-
-    .maker-stage-animals {
-      min-height: 92px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      font-size: clamp(2.8rem, 7vw, 3.8rem);
-    }
-
-    .maker-controls-row {
+    .bubble-node {
+      position: absolute;
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 28%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.72) 55%, rgba(165,216,255,0.65) 100%);
+      border: 3px solid #4A3C31;
+      box-shadow:
+        inset -6px -8px 14px rgba(101, 164, 216, 0.35),
+        0 6px 0 #4A3C31;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      animation: floatBubble 2.4s ease-in-out infinite alternate;
+      transition: transform 0.12s ease;
     }
 
-    .picker-group {
-      background: #FAF1DF;
-      border: 2px solid #4A3C31;
-      border-radius: 20px;
-      padding: 10px 14px;
+    .bubble-node::after {
+      content: "";
+      position: absolute;
+      top: 16px;
+      left: 24px;
+      width: 24px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.9);
+      transform: rotate(-28deg);
+      pointer-events: none;
+    }
+
+    .bubble-node:active {
+      transform: scale(0.92);
+    }
+
+    .bubble-node.popped-correct {
+      animation: bubbleBurst 0.42s ease forwards;
+      background: #C7EED1;
+    }
+
+    .bubble-node.wobble-wrong {
+      animation: shakeNo 0.4s ease;
+      background: #FDE2DC;
+    }
+
+    @keyframes floatBubble {
+      0% { transform: translateY(-7px) rotate(-2deg); }
+      100% { transform: translateY(8px) rotate(2deg); }
+    }
+
+    @keyframes bubbleBurst {
+      0% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.32); opacity: 0.9; }
+      100% { transform: scale(0.1); opacity: 0; }
+    }
+
+    .bubble-animals-wrap {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 2px;
+      padding: 8px;
+      font-size: 2.15rem;
+      line-height: 1.05;
     }
 
-    .picker-label {
-      font-weight: 900;
-      font-size: 0.95rem;
-      margin-right: 4px;
+    .bubble-animals-wrap.many {
+      font-size: 1.72rem;
     }
 
-    .pick-chip {
-      border: 2.5px solid #4A3C31;
-      border-radius: 16px;
-      padding: 8px 16px;
-      font-family: inherit;
-      font-size: 1.2rem;
-      font-weight: 900;
-      background: #FFFDF9;
-      cursor: pointer;
-      box-shadow: 0 3px 0 #4A3C31;
+    /* ================= 完讀慶祝頁 ================= */
+    .celebration-box {
+      max-width: 560px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, #FFFDF8 0%, #FFF3CD 100%);
+      border: var(--border-soft);
+      border-radius: 28px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 6px 0 #4A3C31;
     }
 
-    .pick-chip.selected {
-      background: var(--honey);
-      transform: translateY(2px);
-      box-shadow: 0 1px 0 #4A3C31;
+    .celebration-animals {
+      font-size: 2.8rem;
+      margin: 10px 0 16px;
+      letter-spacing: 6px;
     }
 
     .bear-footer-cheer {
@@ -1230,7 +1252,7 @@
               <button class="stage-dot-btn" onclick="startStage(2)">2. 點草叢數數</button>
               <button class="stage-dot-btn" onclick="startStage(3)">3. 送玩具互動</button>
               <button class="stage-dot-btn" onclick="startStage(4)">4. 句子小火車</button>
-              <button class="stage-dot-btn" onclick="startStage(5)">5. 繪本創造器</button>
+              <button class="stage-dot-btn" onclick="startStage(5)">5. 泡泡派對</button>
             </div>
             <div class="stars-bar" id="starsBar">☆☆☆</div>
           </div>
@@ -1291,11 +1313,11 @@
     </div>
   </div>
 
-  <!-- ================= 老師聲音切換彈窗（支援本地 MP3 真人感美式女聲） ================= -->
+  <!-- ================= 老師聲音切換彈窗（純本地 MP3） ================= -->
   <div id="voiceModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeVoiceModal()">
     <div class="modal-card">
       <h3>🎙️ 選擇美式女老師（本地高清 MP3）</h3>
-      <div class="status-pill" id="engineStatusPill">🎵 優先讀取 audio/ana/ 資料夾 MP3 音檔</div>
+      <div class="status-pill" id="engineStatusPill">🎵 目前選擇：Ana 老師 (audio/ana/)</div>
 
       <div class="control-group">
         <label for="teacherSelect">選擇語音老師（切換時會直接播放試聽）：</label>
@@ -1316,7 +1338,7 @@
       </div>
 
       <div class="tip-note">
-        📁 <b>GitHub 上傳提醒：</b>請確認 GitHub 倉庫根目錄同時有 <code>index.html</code> 與整個 <code>audio</code> 資料夾（內含 <code>ana/</code> 與 <code>jenny/</code> 子資料夾），網頁就會直接播放您生成的真人感美式女聲 MP3！
+        ✅ 已鎖定全程使用 <code>audio/ana/</code> 或 <code>audio/jenny/</code> 內的 MP3 音檔，不會混入系統成年女聲。
       </div>
     </div>
   </div>
@@ -1325,9 +1347,10 @@
     /* ================= 1. 多角色本機進度隔離系統 ================= */
     let activeProfile = localStorage.getItem('story_active_profile') || 'kid';
     let parentPin = localStorage.getItem('story_parent_pin') || '';
+    const TOTAL_STAGES = 5;
 
     function getStorageKey() {
-      return `story_progress_v1_${activeProfile}`;
+      return `story_progress_v3_${activeProfile}`;
     }
 
     function getProfileData() {
@@ -1353,7 +1376,7 @@
         data.books[bookId].stages.push(stageNum);
         data.books[bookId].stages.sort((a, b) => a - b);
       }
-      if (stageNum === 5 || data.books[bookId].stages.length >= 4) {
+      if (data.books[bookId].stages.length >= TOTAL_STAGES) {
         data.books[bookId].completed = true;
       }
       data.books[bookId].updatedAt = new Date().toLocaleDateString('zh-TW');
@@ -1398,18 +1421,18 @@
       if (progRow) {
         const doneCnt = bookInfo.stages ? bookInfo.stages.length : 0;
         progRow.textContent = doneCnt > 0
-          ? `已完成：${doneCnt} / 5 關 ⭐`
-          : '關卡進度：0 / 5 關';
+          ? `已完成：${doneCnt} / ${TOTAL_STAGES} 關 ⭐`
+          : `關卡進度：0 / ${TOTAL_STAGES} 關`;
       }
     }
 
     function openProfileModal() {
       document.getElementById('pinInput').value = parentPin;
-      const kidData = JSON.parse(localStorage.getItem('story_progress_v1_kid') || '{"books":{}}');
+      const kidData = JSON.parse(localStorage.getItem('story_progress_v3_kid') || '{"books":{}}');
       const kidBook = kidData.books['animal-babies'];
       const doneCnt = kidBook && kidBook.stages ? kidBook.stages.length : 0;
       document.getElementById('kidSummaryText').textContent =
-        `《Animal Babies》已完成 ${doneCnt} / 5 關`;
+        `《Animal Babies》已完成 ${doneCnt} / ${TOTAL_STAGES} 關`;
 
       document.getElementById('profileCardKid').classList.toggle('active-profile', activeProfile === 'kid');
       document.getElementById('profileCardGuest').classList.toggle('active-profile', activeProfile === 'guest');
@@ -1493,6 +1516,25 @@
         osc.start(now + idx * 0.075);
         osc.stop(now + idx * 0.075 + 0.38);
       });
+    }
+
+    // 戳破泡泡「啵！」清脆音效
+    function playBubblePopSound() {
+      unlockAudio();
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(340, now);
+      osc.frequency.exponentialRampToValueAtTime(980, now + 0.09);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(0.28, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.12);
     }
 
     function playPopSpawn(stepIndex) {
@@ -1628,11 +1670,11 @@
       });
     }
 
-    /* ================= 3. 本地 MP3 語音引擎（優先讀取 audio/ana/ 與 audio/jenny/） ================= */
+    /* ================= 3. 純本地 MP3 語音引擎（預載快取＋重試，杜絕成年女聲混入） ================= */
     let selectedTeacher = localStorage.getItem('story_mp3_teacher') || 'ana';
     let playbackRate = parseFloat(localStorage.getItem('story_mp3_rate') || '1.00');
+    const mp3Pool = new Map();
 
-    // 對應 make_audio.py 生成的檔名對照表
     const TEXT_TO_MP3_KEY = {
       '1': '1',
       '2': '2',
@@ -1656,6 +1698,19 @@
       "Hi sweetie! Let's play with 5 cute kittens!": 'welcome'
     };
 
+    function preloadTeacherMp3s(teacher) {
+      const keys = Object.values(TEXT_TO_MP3_KEY);
+      keys.forEach(k => {
+        const path = `audio/${teacher}/${k}.mp3`;
+        if (!mp3Pool.has(path)) {
+          const a = new Audio(path);
+          a.preload = 'auto';
+          a.load();
+          mp3Pool.set(path, a);
+        }
+      });
+    }
+
     function stopAllSpeech() {
       if (currentMp3Audio) {
         try {
@@ -1671,67 +1726,61 @@
       if (icon) icon.classList.remove('speaking-wave');
     }
 
-    function fallbackSystemSpeak(text, onDone) {
-      if (!('speechSynthesis' in window)) {
-        if (onDone) onDone();
-        return;
-      }
-      const icon = document.getElementById('speakerIcon');
-      if (icon) icon.classList.add('speaking-wave');
-
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = 'en-US';
-      utter.pitch = selectedTeacher === 'ana' ? 1.4 : 1.25;
-      utter.rate = 0.94 * playbackRate;
-      const voices = window.speechSynthesis.getVoices();
-      const female = voices.find(v => /zira|jenny|aria|samantha|nicky|ava|google us/i.test(v.name));
-      if (female) utter.voice = female;
-
-      utter.onend = () => {
-        if (icon) icon.classList.remove('speaking-wave');
-        if (onDone) onDone();
-      };
-      utter.onerror = () => {
-        if (icon) icon.classList.remove('speaking-wave');
-        if (onDone) onDone();
-      };
-      window.speechSynthesis.speak(utter);
-    }
-
     function speakText(text, onDone) {
       unlockAudio();
       stopAllSpeech();
 
-      const key = TEXT_TO_MP3_KEY[text];
-      if (key) {
-        const mp3Path = `audio/${selectedTeacher}/${key}.mp3`;
-        const icon = document.getElementById('speakerIcon');
-        if (icon) icon.classList.add('speaking-wave');
-
-        const audio = new Audio(mp3Path);
-        audio.playbackRate = playbackRate;
-        currentMp3Audio = audio;
-
-        audio.onended = () => {
-          if (icon) icon.classList.remove('speaking-wave');
-          updateVoiceStatus(`✅ 正在使用本地 MP3：${mp3Path}`);
-          if (onDone) onDone();
-        };
-
-        audio.onerror = () => {
-          if (icon) icon.classList.remove('speaking-wave');
-          updateVoiceStatus(`⚠️ 找不到 ${mp3Path}（自動改用系統語音）`);
-          fallbackSystemSpeak(text, onDone);
-        };
-
-        audio.play().catch(() => {
-          if (icon) icon.classList.remove('speaking-wave');
-          fallbackSystemSpeak(text, onDone);
-        });
-      } else {
-        // 第 5 關自由創造器組出的書本外新組合（例如 "I play with 2 chicks."）使用系統語音朗讀
-        fallbackSystemSpeak(text, onDone);
+      const key = TEXT_TO_MP3_KEY[String(text).trim()];
+      if (!key) {
+        if (onDone) onDone();
+        return;
       }
+
+      const mp3Path = `audio/${selectedTeacher}/${key}.mp3`;
+      const icon = document.getElementById('speakerIcon');
+      if (icon) icon.classList.add('speaking-wave');
+
+      let audio = mp3Pool.get(mp3Path);
+      if (!audio || !audio.paused) {
+        audio = new Audio(mp3Path);
+      } else {
+        audio.currentTime = 0;
+      }
+      audio.playbackRate = playbackRate;
+      currentMp3Audio = audio;
+
+      let retryCount = 0;
+      const finish = () => {
+        if (icon) icon.classList.remove('speaking-wave');
+        if (onDone) onDone();
+      };
+
+      audio.onended = () => {
+        updateVoiceStatus(`✅ 正在播放：${mp3Path}`);
+        finish();
+      };
+
+      audio.onerror = () => {
+        if (retryCount < 1) {
+          retryCount++;
+          const retryAudio = new Audio(`${mp3Path}?r=1`);
+          retryAudio.playbackRate = playbackRate;
+          currentMp3Audio = retryAudio;
+          retryAudio.onended = finish;
+          retryAudio.onerror = () => {
+            updateVoiceStatus(`⚠️ 無法讀取 ${mp3Path}，請確認 GitHub 已上傳該音檔`);
+            finish();
+          };
+          retryAudio.play().catch(finish);
+        } else {
+          updateVoiceStatus(`⚠️ 無法讀取 ${mp3Path}，請確認 GitHub 已上傳該音檔`);
+          finish();
+        }
+      };
+
+      audio.play().catch(() => {
+        finish();
+      });
     }
 
     function updateVoiceStatus(msg) {
@@ -1760,6 +1809,7 @@
       selectedTeacher = document.getElementById('teacherSelect').value;
       localStorage.setItem('story_mp3_teacher', selectedTeacher);
       localStorage.setItem('story_mp3_rate', String(playbackRate));
+      preloadTeacherMp3s(selectedTeacher);
     }
 
     function onTeacherChanged() {
@@ -1774,11 +1824,11 @@
 
     /* ================= 4. 繪本資料庫 ================= */
     const ANIMAL_ITEMS = [
-      { id: 'chick',   singular: 'chick',  plural: 'chicks',  word: 'chick',   count: 1, emoji: '🐤', toy: '🌾', sentence: 'I play with 1 chick.' },
-      { id: 'puppies', singular: 'puppy',  plural: 'puppies', word: 'puppies', count: 2, emoji: '🐶', toy: '🦴', sentence: 'I play with 2 puppies.' },
-      { id: 'lambs',   singular: 'lamb',   plural: 'lambs',   word: 'lambs',   count: 3, emoji: '🐑', toy: '🍀', sentence: 'I play with 3 lambs.' },
-      { id: 'bunnies', singular: 'bunny',  plural: 'bunnies', word: 'bunnies', count: 4, emoji: '🐰', toy: '🥕', sentence: 'I play with 4 bunnies.' },
-      { id: 'kittens', singular: 'kitten', plural: 'kittens', word: 'kittens', count: 5, emoji: '🐱', toy: '🧶', sentence: 'I play with 5 kittens.' }
+      { id: 'chick',   word: 'chick',   count: 1, emoji: '🐤', toy: '🌾', sentence: 'I play with 1 chick.' },
+      { id: 'puppies', word: 'puppies', count: 2, emoji: '🐶', toy: '🦴', sentence: 'I play with 2 puppies.' },
+      { id: 'lambs',   word: 'lambs',   count: 3, emoji: '🐑', toy: '🍀', sentence: 'I play with 3 lambs.' },
+      { id: 'bunnies', word: 'bunnies', count: 4, emoji: '🐰', toy: '🥕', sentence: 'I play with 4 bunnies.' },
+      { id: 'kittens', word: 'kittens', count: 5, emoji: '🐱', toy: '🧶', sentence: 'I play with 5 kittens.' }
     ];
 
     /* ================= 5. 遊戲狀態與 5 大互動關卡 ================= */
@@ -1793,8 +1843,7 @@
     let matchedPairs = 0;
     let spawnedAnimals = [];
     let trainProgress = [];
-    let makerCount = 3;
-    let makerAnimalId = 'kittens';
+    let bubbleTimer = null;
 
     function shuffle(arr) {
       const copy = [...arr];
@@ -1803,6 +1852,13 @@
         [copy[i], copy[j]] = [copy[j], copy[i]];
       }
       return copy;
+    }
+
+    function clearBubbleTimer() {
+      if (bubbleTimer) {
+        clearInterval(bubbleTimer);
+        bubbleTimer = null;
+      }
     }
 
     function filterBooks(series, btn) {
@@ -1818,6 +1874,7 @@
     }
 
     function goHome() {
+      clearBubbleTimer();
       stopAllSpeech();
       refreshLibraryUI();
       document.getElementById('gameView').classList.add('hidden');
@@ -1828,6 +1885,7 @@
     function startBook(bookId) {
       currentBookId = bookId;
       unlockAudio();
+      preloadTeacherMp3s(selectedTeacher);
       document.getElementById('libraryView').classList.add('hidden');
       document.getElementById('gameView').classList.remove('hidden');
       document.getElementById('homeBtn').classList.remove('hidden');
@@ -1860,6 +1918,7 @@
     }
 
     function startStage(stage) {
+      clearBubbleTimer();
       currentStage = stage;
       currentQIndex = 0;
       isLocked = false;
@@ -1886,11 +1945,10 @@
         questionQueue = shuffle(ANIMAL_ITEMS).slice(0, 3);
         renderStage4SentenceTrain();
       } else {
-        recordStageCompleted(currentBookId, 5);
-        document.getElementById('promptTitle').textContent = '🐻 小作家時間！選數字和動物，做出你的繪本頁：';
-        document.getElementById('replayBtn').classList.add('hidden');
-        updateStars(5, 5);
-        renderStage5StoryMaker();
+        document.getElementById('promptTitle').textContent = '🫧 泡泡派對：聽聲音，戳破正確的動物泡泡！';
+        document.getElementById('replayBtn').classList.remove('hidden');
+        questionQueue = shuffle(ANIMAL_ITEMS);
+        renderStage5BubbleParty();
       }
     }
 
@@ -2016,9 +2074,9 @@
 
       document.getElementById('spawnBushBtn').onclick = () => {
         if (isLocked) return;
-        if (spawnedAnimals.length >= 6) {
+        if (spawnedAnimals.length >= 5) {
           playGentleBoop();
-          document.getElementById('helperFeedback').textContent = '最多 6 隻囉，點「重數」可以重新開始！';
+          document.getElementById('helperFeedback').textContent = '這本書最多 5 隻喔，點「🔔 叫好了！」或「🔄 重數」！';
           return;
         }
         spawnedAnimals.push(target.emoji);
@@ -2233,93 +2291,119 @@
       setTimeout(() => speakText(currentPromptSpeech), 250);
     }
 
-    /* ---------- 第 5 關：自由繪本創造器 ---------- */
-    function renderStage5StoryMaker() {
+    /* ---------- 第 5 關：聽聲辨位泡泡派對（最終大挑戰） ---------- */
+    function renderStage5BubbleParty() {
+      clearBubbleTimer();
+      isLocked = false;
+      updateStars(currentQIndex, questionQueue.length);
+
+      const target = questionQueue[currentQIndex];
+      currentPromptSpeech = target.sentence;
+
+      const distractors = shuffle(ANIMAL_ITEMS.filter(i => i.id !== target.id)).slice(0, 3);
+      const bubbleOptions = shuffle([target, ...distractors]);
+
+      // 四個不重疊的飄浮泡泡座標（適合 iPad 與電腦螢幕）
+      const slotPositions = [
+        { left: '10%', top: '12%' },
+        { left: '56%', top: '10%' },
+        { left: '16%', top: '50%' },
+        { left: '62%', top: '48%' }
+      ];
+
+      const container = document.getElementById('stageContent');
+      container.innerHTML = `<div class="bubble-arena" id="bubbleArena"></div>`;
+      const arena = document.getElementById('bubbleArena');
+
+      const nodes = [];
+      bubbleOptions.forEach((item, idx) => {
+        const bubble = document.createElement('div');
+        bubble.className = 'bubble-node';
+        bubble.style.left = slotPositions[idx].left;
+        bubble.style.top = slotPositions[idx].top;
+        bubble.style.animationDelay = `${idx * 0.45}s`;
+
+        const icons = Array(item.count).fill(item.emoji).join('');
+        bubble.innerHTML = `<div class="bubble-animals-wrap ${item.count >= 4 ? 'many' : ''}">${icons}</div>`;
+
+        bubble.onclick = () => {
+          if (isLocked) return;
+          if (item.id === target.id) {
+            isLocked = true;
+            clearBubbleTimer();
+            playBubblePopSound();
+            bubble.classList.add('popped-correct');
+            document.getElementById('helperFeedback').textContent = `🫧 啵！戳中 ${target.sentence}`;
+
+            setTimeout(() => {
+              playAnimalSound(target.id);
+              speakText(target.sentence, () => {
+                setTimeout(() => {
+                  currentQIndex++;
+                  document.getElementById('helperFeedback').textContent = '';
+                  if (currentQIndex < questionQueue.length) {
+                    renderStage5BubbleParty();
+                  } else {
+                    recordStageCompleted(currentBookId, 5);
+                    playStageFanfare();
+                    renderBookCelebration();
+                  }
+                }, 550);
+              });
+            }, 320);
+          } else {
+            bubble.classList.add('wobble-wrong');
+            playGentleBoop();
+            setTimeout(() => bubble.classList.remove('wobble-wrong'), 420);
+            speakText(target.sentence);
+          }
+        };
+
+        arena.appendChild(bubble);
+        nodes.push(bubble);
+      });
+
+      // 每隔 3.2 秒讓四顆泡泡柔和換位飄動，增加動態趣味但不至於點不到
+      let shiftStep = 0;
+      bubbleTimer = setInterval(() => {
+        if (isLocked) return;
+        shiftStep++;
+        nodes.forEach((b, idx) => {
+          const pos = slotPositions[(idx + shiftStep) % slotPositions.length];
+          b.style.transition = 'left 1.3s ease-in-out, top 1.3s ease-in-out';
+          b.style.left = pos.left;
+          b.style.top = pos.top;
+        });
+      }, 3200);
+
+      setTimeout(() => speakText(currentPromptSpeech), 250);
+    }
+
+    /* ---------- 5 關全數通關慶祝畫面 ---------- */
+    function renderBookCelebration() {
+      clearBubbleTimer();
+      updateStars(5, 5);
+      document.getElementById('promptTitle').textContent = '🎉 恭喜完成《Animal Babies》全部 5 關！';
+      document.getElementById('replayBtn').classList.add('hidden');
+      document.getElementById('helperFeedback').textContent = '';
+
       const container = document.getElementById('stageContent');
       container.innerHTML = `
-        <div class="maker-panel">
-          <div class="maker-preview-book" id="makerPreviewBox">
-            <div class="maker-sentence-bar" id="makerSentenceBar">I play with 3 kittens.</div>
-            <div class="maker-stage-animals" id="makerStageAnimals"></div>
-            <div style="margin-top:10px;">
-              <button class="soft-btn sky mini" id="makerReadBtn">🔊 朗讀我做的這一頁</button>
-            </div>
-          </div>
-
-          <div class="maker-controls-row">
-            <div class="picker-group" id="numPickerGroup">
-              <span class="picker-label">1️⃣ 選幾隻：</span>
-            </div>
-            <div class="picker-group" id="animalPickerGroup">
-              <span class="picker-label">2️⃣ 選動物：</span>
-            </div>
-          </div>
-
-          <div style="text-align:center;margin-top:18px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
-            <button class="soft-btn honey" onclick="startStage(1)">🔄 從第 1 關重玩</button>
+        <div class="celebration-box">
+          <div style="font-size:1.35rem;font-weight:900;color:#D96B27;">🐻 獲得一枚小熊完讀貼紙！</div>
+          <div class="celebration-animals">🐤 🐶 🐑 🐰 🐱</div>
+          <p style="font-weight:700;color:var(--ink-soft);margin:0 0 18px;">
+            已經學會 Sight Words：<b>I · play · with</b> 與數字 1～5 囉！
+          </p>
+          <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+            <button class="soft-btn honey" onclick="startStage(1)">🔄 再玩一次</button>
             <button class="soft-btn sage" onclick="goHome()">📚 回木頭書櫃</button>
           </div>
         </div>
       `;
-
-      const numGroup = document.getElementById('numPickerGroup');
-      [1, 2, 3, 4, 5].forEach(n => {
-        const chip = document.createElement('button');
-        chip.className = 'pick-chip' + (n === makerCount ? ' selected' : '');
-        chip.textContent = String(n);
-        chip.onclick = () => {
-          makerCount = n;
-          numGroup.querySelectorAll('.pick-chip').forEach(c => c.classList.remove('selected'));
-          chip.classList.add('selected');
-          updateMakerPreview(true);
-        };
-        numGroup.appendChild(chip);
-      });
-
-      const animalGroup = document.getElementById('animalPickerGroup');
-      ANIMAL_ITEMS.forEach(item => {
-        const chip = document.createElement('button');
-        chip.className = 'pick-chip' + (item.id === makerAnimalId ? ' selected' : '');
-        chip.textContent = item.emoji;
-        chip.onclick = () => {
-          makerAnimalId = item.id;
-          animalGroup.querySelectorAll('.pick-chip').forEach(c => c.classList.remove('selected'));
-          chip.classList.add('selected');
-          playAnimalSound(item.id);
-          setTimeout(() => updateMakerPreview(true), 220);
-        };
-        animalGroup.appendChild(chip);
-      });
-
-      document.getElementById('makerReadBtn').onclick = () => updateMakerPreview(true);
-      updateMakerPreview(true);
     }
 
-    function updateMakerPreview(shouldSpeak) {
-      const item = ANIMAL_ITEMS.find(i => i.id === makerAnimalId) || ANIMAL_ITEMS[4];
-      const noun = makerCount === 1 ? item.singular : item.plural;
-      const customSentence = `I play with ${makerCount} ${noun}.`;
-
-      document.getElementById('makerSentenceBar').textContent = customSentence;
-      const stageEl = document.getElementById('makerStageAnimals');
-      stageEl.innerHTML = '';
-
-      for (let i = 0; i < makerCount; i++) {
-        const span = document.createElement('span');
-        span.className = 'spawned-critter';
-        span.textContent = item.emoji;
-        span.onclick = () => {
-          playAnimalSound(item.id);
-          speakText(String(i + 1));
-        };
-        stageEl.appendChild(span);
-      }
-
-      if (shouldSpeak) {
-        speakText(customSentence);
-      }
-    }
-
+    preloadTeacherMp3s(selectedTeacher);
     refreshLibraryUI();
 
     (function checkInAppBrowser() {
