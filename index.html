@@ -523,7 +523,7 @@
       border: var(--border);
       border-radius: 28px;
       box-shadow: var(--shadow);
-      max-width: 440px;
+      max-width: 450px;
       width: 100%;
       padding: 22px;
     }
@@ -534,7 +534,7 @@
     }
 
     .control-group {
-      margin-bottom: 16px;
+      margin-bottom: 15px;
       text-align: left;
     }
 
@@ -542,7 +542,7 @@
       display: block;
       font-weight: 800;
       margin-bottom: 6px;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
     }
 
     select, input[type="range"] {
@@ -554,10 +554,21 @@
       padding: 10px 12px;
       border: 3px solid var(--ink);
       border-radius: 14px;
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 700;
       background: var(--white);
       color: var(--ink);
+    }
+
+    .status-pill {
+      display: inline-block;
+      background: #EBFBEE;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-bottom: 10px;
     }
 
     .tip-note {
@@ -791,16 +802,17 @@
   <!-- ================= 老師聲音與音調設定彈窗 ================= -->
   <div id="voiceModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeVoiceModal()">
     <div class="modal-card">
-      <h3>🎙️ 選擇美式女老師與音調</h3>
+      <h3>🎙️ 選擇美式女老師</h3>
+      <div class="status-pill" id="engineStatusPill">✨ 已啟用雲端自然真人女聲（跨裝置一致）</div>
 
       <div class="control-group">
-        <label for="voiceSelect">語音老師（優先列出美式女聲）：</label>
+        <label for="voiceSelect">選擇語音老師：</label>
         <select id="voiceSelect" onchange="saveVoicePrefs()"></select>
       </div>
 
       <div class="control-group">
-        <label for="pitchRange">聲音活潑度 / 音調高低的調整：<span id="pitchVal">1.35</span></label>
-        <input type="range" id="pitchRange" min="1.0" max="1.65" step="0.05" value="1.35" oninput="updatePitchLabel(this.value)" onchange="saveVoicePrefs()">
+        <label for="pitchRange">聲音活潑度 / 音調微調：<span id="pitchVal">1.15</span></label>
+        <input type="range" id="pitchRange" min="0.95" max="1.45" step="0.05" value="1.15" oninput="updatePitchLabel(this.value)" onchange="saveVoicePrefs()">
       </div>
 
       <div class="control-group">
@@ -814,7 +826,7 @@
       </div>
 
       <div class="tip-note">
-        💡 <b>iPad 小秘訣：</b>若覺得系統預設聲音偏低沉，可至 iPad「設定 → 輔助使用 → 朗讀內容 → 聲音 → 英文（美國）」下載 <b>Nicky</b>、<b>Zoe</b> 或 <b>Ava</b>，網頁就會自動出現更清亮活潑的女老師囉！
+        🌟 <b>雲端真人女聲（預設）：</b>在 Windows 電腦與 iPad 上都會發出清亮年輕的美式幼兒園女老師聲音，並會自動快取加快播放速度；若無網路則自動切換為本機離線語音。
       </div>
     </div>
   </div>
@@ -822,6 +834,7 @@
   <script>
     /* ================= 音訊與清脆音效引擎 ================= */
     let audioCtx = null;
+    let currentCloudAudio = null;
 
     function unlockAudio() {
       try {
@@ -835,12 +848,11 @@
       } catch (e) {}
     }
 
-    // 清脆叮咚答對音效（不含任何語音 Yes）
     function playCorrectChime() {
       unlockAudio();
       if (!audioCtx) return;
       const now = audioCtx.currentTime;
-      const notes = [523.25, 659.25, 783.99, 1046.50]; // C5 - E5 - G5 - C6 明亮大三和弦琶音
+      const notes = [523.25, 659.25, 783.99, 1046.50];
       notes.forEach((freq, idx) => {
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
@@ -858,7 +870,6 @@
       });
     }
 
-    // 溫和提示音效
     function playGentleBoop() {
       unlockAudio();
       if (!audioCtx) return;
@@ -879,7 +890,6 @@
       osc.stop(now + 0.25);
     }
 
-    // 過關歡呼旋律
     function playStageFanfare() {
       unlockAudio();
       if (!audioCtx) return;
@@ -905,11 +915,20 @@
       });
     }
 
-    /* ================= 美式年輕活潑女老師語音引擎 ================= */
-    let availableVoices = [];
-    let selectedVoiceURI = localStorage.getItem('story_voice_uri') || '';
-    let voicePitch = parseFloat(localStorage.getItem('story_voice_pitch') || '1.35');
-    let voiceRate = parseFloat(localStorage.getItem('story_voice_rate') || '0.94');
+    /* ================= 雙引擎美式年輕活潑女老師語音系統 ================= */
+    // 內建 4 位免費雲端自然美式女聲（Windows 電腦與 iPad 打開都是同一位老師，音色清亮活潑）
+    const CLOUD_TEACHERS = [
+      { id: 'cloud:en-US-AnaNeural',    label: '✨ Ana 老師（美式活潑童趣女聲 · 推薦）', voice: 'en-US-AnaNeural',    pitch: '+12Hz', rate: '-4%' },
+      { id: 'cloud:en-US-JennyNeural',  label: '✨ Jenny 老師（美式溫柔親切女聲）',      voice: 'en-US-JennyNeural',  pitch: '+16Hz', rate: '-4%' },
+      { id: 'cloud:en-US-AriaNeural',   label: '✨ Aria 老師（美式清亮活力女聲）',       voice: 'en-US-AriaNeural',   pitch: '+14Hz', rate: '-4%' },
+      { id: 'cloud:en-US-AvaNeural',    label: '✨ Ava 老師（美式自然美語女聲）',        voice: 'en-US-AvaNeural',    pitch: '+15Hz', rate: '-4%' }
+    ];
+
+    let systemVoices = [];
+    let selectedVoiceId = localStorage.getItem('story_voice_id_v2') || 'cloud:en-US-AnaNeural';
+    let voicePitch = parseFloat(localStorage.getItem('story_voice_pitch_v2') || '1.15');
+    let voiceRate = parseFloat(localStorage.getItem('story_voice_rate_v2') || '0.94');
+    const audioBlobCache = new Map();
 
     const PREFERRED_FEMALE_KEYWORDS = [
       'nicky', 'zoe', 'ava', 'allison', 'samantha', 'joelle',
@@ -921,74 +940,117 @@
     ];
 
     function populateVoices() {
-      if (!('speechSynthesis' in window)) return;
-      const all = window.speechSynthesis.getVoices();
-      if (!all.length) return;
-
-      const enVoices = all.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
-      const pool = enVoices.length ? enVoices : all;
-
-      pool.sort((a, b) => {
-        const score = (v) => {
-          const name = v.name.toLowerCase();
-          const lang = v.lang.toLowerCase();
-          let s = 0;
-          if (lang === 'en-us' || lang === 'en_us') s += 40;
-          if (MALE_OR_LOW_KEYWORDS.some(m => name.includes(m))) s -= 100;
-          const idx = PREFERRED_FEMALE_KEYWORDS.findIndex(f => name.includes(f));
-          if (idx !== -1) s += (60 - idx * 3);
-          return s;
-        };
-        return score(b) - score(a);
-      });
-
-      availableVoices = pool;
-
       const selectEl = document.getElementById('voiceSelect');
-      if (selectEl) {
-        selectEl.innerHTML = '';
-        availableVoices.forEach(v => {
-          const opt = document.createElement('option');
-          opt.value = v.voiceURI;
-          opt.textContent = `${v.name} (${v.lang})`;
-          selectEl.appendChild(opt);
-        });
+      if (!selectEl) return;
 
-        if (selectedVoiceURI && availableVoices.some(v => v.voiceURI === selectedVoiceURI)) {
-          selectEl.value = selectedVoiceURI;
-        } else if (availableVoices.length > 0) {
-          selectedVoiceURI = availableVoices[0].voiceURI;
-          selectEl.value = selectedVoiceURI;
-        }
+      if ('speechSynthesis' in window) {
+        const all = window.speechSynthesis.getVoices();
+        const enVoices = all.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+        const pool = enVoices.length ? enVoices : all;
+        pool.sort((a, b) => {
+          const score = (v) => {
+            const name = v.name.toLowerCase();
+            const lang = v.lang.toLowerCase();
+            let s = 0;
+            if (lang === 'en-us' || lang === 'en_us') s += 40;
+            if (MALE_OR_LOW_KEYWORDS.some(m => name.includes(m))) s -= 100;
+            const idx = PREFERRED_FEMALE_KEYWORDS.findIndex(f => name.includes(f));
+            if (idx !== -1) s += (60 - idx * 3);
+            return s;
+          };
+          return score(b) - score(a);
+        });
+        systemVoices = pool;
+      }
+
+      selectEl.innerHTML = '';
+
+      // 1. 雲端真人自然女聲群組
+      const cloudGroup = document.createElement('optgroup');
+      cloudGroup.label = '☁️ 雲端自然真人女聲（電腦/iPad 同步高音質）';
+      CLOUD_TEACHERS.forEach(t => {
+        const opt = document.createElement('option');
+        opt.value = t.id;
+        opt.textContent = t.label;
+        cloudGroup.appendChild(opt);
+      });
+      selectEl.appendChild(cloudGroup);
+
+      // 2. 本機系統離線語音群組
+      if (systemVoices.length > 0) {
+        const sysGroup = document.createElement('optgroup');
+        sysGroup.label = '💻 本機裝置內建語音（離線備援）';
+        systemVoices.forEach(v => {
+          const opt = document.createElement('option');
+          opt.value = 'sys:' + v.voiceURI;
+          opt.textContent = `${v.name} (${v.lang})`;
+          sysGroup.appendChild(opt);
+        });
+        selectEl.appendChild(sysGroup);
+      }
+
+      const allValues = Array.from(selectEl.options).map(o => o.value);
+      if (allValues.includes(selectedVoiceId)) {
+        selectEl.value = selectedVoiceId;
+      } else {
+        selectedVoiceId = CLOUD_TEACHERS[0].id;
+        selectEl.value = selectedVoiceId;
+      }
+      updateEngineBadge();
+    }
+
+    function updateEngineBadge() {
+      const pill = document.getElementById('engineStatusPill');
+      if (!pill) return;
+      if (selectedVoiceId.startsWith('cloud:')) {
+        pill.textContent = '✨ 已啟用雲端自然真人女聲（電腦與 iPad 一致）';
+        pill.style.background = '#EBFBEE';
+      } else {
+        pill.textContent = '💻 目前使用本機系統離線語音';
+        pill.style.background = '#E7F5FF';
       }
     }
 
     if ('speechSynthesis' in window) {
       populateVoices();
       window.speechSynthesis.onvoiceschanged = populateVoices;
+    } else {
+      populateVoices();
     }
 
-    function speakText(text, onDone) {
-      unlockAudio();
+    function stopAllSpeech() {
+      if (currentCloudAudio) {
+        try {
+          currentCloudAudio.pause();
+          currentCloudAudio.currentTime = 0;
+        } catch (e) {}
+        currentCloudAudio = null;
+      }
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      const icon = document.getElementById('speakerIcon');
+      if (icon) icon.classList.remove('speaking-wave');
+    }
+
+    function speakWithSystemFallback(text, onDone) {
       if (!('speechSynthesis' in window)) {
         if (onDone) onDone();
         return;
       }
-
-      window.speechSynthesis.cancel();
-
       const icon = document.getElementById('speakerIcon');
       if (icon) icon.classList.add('speaking-wave');
 
       setTimeout(() => {
         const utter = new SpeechSynthesisUtterance(text);
         utter.lang = 'en-US';
-        utter.pitch = voicePitch;
+        utter.pitch = Math.min(1.6, voicePitch + 0.15);
         utter.rate = voiceRate;
         utter.volume = 1.0;
 
-        if (!availableVoices.length) populateVoices();
-        const chosen = availableVoices.find(v => v.voiceURI === selectedVoiceURI) || availableVoices[0];
+        if (!systemVoices.length) populateVoices();
+        const targetURI = selectedVoiceId.startsWith('sys:') ? selectedVoiceId.slice(4) : '';
+        const chosen = systemVoices.find(v => v.voiceURI === targetURI) || systemVoices[0];
         if (chosen) utter.voice = chosen;
 
         utter.onend = () => {
@@ -999,9 +1061,69 @@
           if (icon) icon.classList.remove('speaking-wave');
           if (onDone) onDone();
         };
-
         window.speechSynthesis.speak(utter);
-      }, 55);
+      }, 45);
+    }
+
+    async function speakWithCloudNeural(text, teacher, onDone) {
+      const icon = document.getElementById('speakerIcon');
+      if (icon) icon.classList.add('speaking-wave');
+
+      const pitchHzOffset = Math.round((voicePitch - 1.15) * 45);
+      const baseHz = parseInt(teacher.pitch, 10) || 12;
+      const finalHz = `${baseHz + pitchHzOffset >= 0 ? '+' : ''}${baseHz + pitchHzOffset}Hz`;
+      const ratePct = `${Math.round((voiceRate - 1.0) * 100)}%`;
+      const cacheKey = `${teacher.voice}|${finalHz}|${ratePct}|${text}`;
+
+      try {
+        let blobUrl = audioBlobCache.get(cacheKey);
+        if (!blobUrl) {
+          const params = new URLSearchParams({
+            t: text,
+            v: teacher.voice,
+            r: ratePct,
+            p: finalHz
+          });
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 3800);
+          const res = await fetch(`https://tts.travisvn.com/api/tts?${params.toString()}`, {
+            signal: controller.signal
+          });
+          clearTimeout(timer);
+          if (!res.ok) throw new Error('TTS HTTP ' + res.status);
+          const blob = await res.blob();
+          if (!blob || blob.size < 200) throw new Error('Empty audio');
+          blobUrl = URL.createObjectURL(blob);
+          audioBlobCache.set(cacheKey, blobUrl);
+        }
+
+        const audio = new Audio(blobUrl);
+        currentCloudAudio = audio;
+        audio.onended = () => {
+          if (icon) icon.classList.remove('speaking-wave');
+          if (onDone) onDone();
+        };
+        audio.onerror = () => {
+          if (icon) icon.classList.remove('speaking-wave');
+          speakWithSystemFallback(text, onDone);
+        };
+        await audio.play();
+      } catch (err) {
+        // 網路異常或瀏覽器阻擋自動播放時無縫切換至本機語音
+        speakWithSystemFallback(text, onDone);
+      }
+    }
+
+    function speakText(text, onDone) {
+      unlockAudio();
+      stopAllSpeech();
+
+      if (selectedVoiceId.startsWith('cloud:')) {
+        const teacher = CLOUD_TEACHERS.find(t => t.id === selectedVoiceId) || CLOUD_TEACHERS[0];
+        speakWithCloudNeural(text, teacher, onDone);
+      } else {
+        speakWithSystemFallback(text, onDone);
+      }
     }
 
     function openVoiceModal() {
@@ -1030,16 +1152,43 @@
     function saveVoicePrefs() {
       const sel = document.getElementById('voiceSelect');
       if (sel && sel.value) {
-        selectedVoiceURI = sel.value;
-        localStorage.setItem('story_voice_uri', selectedVoiceURI);
+        selectedVoiceId = sel.value;
+        localStorage.setItem('story_voice_id_v2', selectedVoiceId);
       }
-      localStorage.setItem('story_voice_pitch', String(voicePitch));
-      localStorage.setItem('story_voice_rate', String(voiceRate));
+      localStorage.setItem('story_voice_pitch_v2', String(voicePitch));
+      localStorage.setItem('story_voice_rate_v2', String(voiceRate));
+      updateEngineBadge();
     }
 
     function testTeacherVoice() {
       saveVoicePrefs();
       speakText("Hi sweetie! Let's play with 5 cute kittens!");
+    }
+
+    // 預先背景載入繪本音檔，讓點選時零延遲發音
+    function preloadBookAudio() {
+      if (!selectedVoiceId.startsWith('cloud:')) return;
+      const teacher = CLOUD_TEACHERS.find(t => t.id === selectedVoiceId) || CLOUD_TEACHERS[0];
+      const phrases = [
+        ...ANIMAL_ITEMS.map(i => i.word),
+        ...ANIMAL_ITEMS.map(i => i.sentence),
+        'I', 'play', 'with'
+      ];
+      phrases.forEach((txt, idx) => {
+        setTimeout(() => {
+          const pitchHzOffset = Math.round((voicePitch - 1.15) * 45);
+          const baseHz = parseInt(teacher.pitch, 10) || 12;
+          const finalHz = `${baseHz + pitchHzOffset >= 0 ? '+' : ''}${baseHz + pitchHzOffset}Hz`;
+          const ratePct = `${Math.round((voiceRate - 1.0) * 100)}%`;
+          const cacheKey = `${teacher.voice}|${finalHz}|${ratePct}|${txt}`;
+          if (audioBlobCache.has(cacheKey)) return;
+          const params = new URLSearchParams({ t: txt, v: teacher.voice, r: ratePct, p: finalHz });
+          fetch(`https://tts.travisvn.com/api/tts?${params.toString()}`)
+            .then(r => r.ok ? r.blob() : null)
+            .then(b => { if (b && b.size >= 200) audioBlobCache.set(cacheKey, URL.createObjectURL(b)); })
+            .catch(() => {});
+        }, idx * 280);
+      });
     }
 
     /* ================= 繪本資料庫 ================= */
@@ -1052,7 +1201,7 @@
     ];
 
     /* ================= 遊戲狀態管理 ================= */
-    let currentStage = 1; // 1: 聽音找動物, 2: 數一數一起玩, 3: 句子小火車, 4: 自由點讀獎勵
+    let currentStage = 1;
     let questionQueue = [];
     let currentQIndex = 0;
     let currentPromptSpeech = '';
@@ -1081,7 +1230,7 @@
     }
 
     function goHome() {
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      stopAllSpeech();
       document.getElementById('gameView').classList.add('hidden');
       document.getElementById('libraryView').classList.remove('hidden');
       document.getElementById('homeBtn').classList.add('hidden');
@@ -1089,6 +1238,7 @@
 
     function startBook(bookId) {
       unlockAudio();
+      preloadBookAudio();
       document.getElementById('libraryView').classList.add('hidden');
       document.getElementById('gameView').classList.remove('hidden');
       document.getElementById('homeBtn').classList.remove('hidden');
@@ -1142,7 +1292,7 @@
       }
     }
 
-    /* ---------- 第 1 關：純圖片聽音辨動物（無單字劇透） ---------- */
+    /* ---------- 第 1 關：純圖片聽音辨動物 ---------- */
     function renderStage1Question() {
       isLocked = false;
       updateStars(currentQIndex, questionQueue.length);
@@ -1193,7 +1343,7 @@
       setTimeout(() => speakText(currentPromptSpeech), 250);
     }
 
-    /* ---------- 第 2 關：聽完整句子＋數一數數量（無文字劇透） ---------- */
+    /* ---------- 第 2 關：聽完整句子＋數一數數量 ---------- */
     function renderStage2Question() {
       isLocked = false;
       updateStars(currentQIndex, questionQueue.length);
@@ -1245,7 +1395,7 @@
       setTimeout(() => speakText(currentPromptSpeech), 250);
     }
 
-    /* ---------- 第 3 關：Sight Words 句子小火車 (I -> play -> with) ---------- */
+    /* ---------- 第 3 關：Sight Words 句子小火車 ---------- */
     function renderStage3Question() {
       isLocked = false;
       updateStars(currentQIndex, questionQueue.length);
@@ -1352,7 +1502,6 @@
       speakText("I play with!");
     }
 
-    // 偵測 LINE / Threads / IG 內建瀏覽器
     (function checkInAppBrowser() {
       const ua = navigator.userAgent || '';
       if (/Line|Threads|Instagram|FBAN|FBAV/i.test(ua)) {
