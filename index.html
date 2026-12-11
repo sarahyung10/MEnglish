@@ -952,6 +952,185 @@
       font-size: 1.72rem;
     }
 
+    /* ================= 故事屋大門密碼鎖 ================= */
+    .entry-gate-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: var(--bg-linen);
+      background-image:
+        radial-gradient(rgba(182, 141, 92, 0.16) 1.5px, transparent 1.5px),
+        linear-gradient(180deg, #FDF9F0 0%, #EFE2CD 100%);
+      background-size: 26px 26px, 100% 100%;
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .entry-gate-card {
+      background: var(--bg-paper);
+      border: 3px solid #4A3C31;
+      border-radius: 32px;
+      box-shadow: 0 12px 0 #D7B486, 0 15px 0 #4A3C31, 0 22px 36px rgba(74, 60, 49, 0.22);
+      max-width: 380px;
+      width: 100%;
+      padding: 26px 22px 24px;
+      text-align: center;
+    }
+
+    .pin-dots-display {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin: 14px 0 18px;
+    }
+
+    .pin-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2.5px solid #4A3C31;
+      background: #FAF3E6;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .pin-dot.filled {
+      background: var(--coral);
+      transform: scale(1.15);
+    }
+
+    .pin-dots-display.shake {
+      animation: shakeNo 0.4s ease;
+    }
+
+    .keypad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 270px;
+      margin: 0 auto;
+    }
+
+    .key-btn {
+      background: #FFFDF9;
+      border: 2.5px solid #4A3C31;
+      border-radius: 18px;
+      padding: 13px 0;
+      font-family: inherit;
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: 0 4px 0 #4A3C31;
+    }
+
+    .key-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #4A3C31;
+    }
+
+    .key-btn.action-key {
+      background: #FAF1DF;
+      font-size: 1.05rem;
+    }
+
+    /* ================= 第 6 關：小熊回音跟讀機 ================= */
+    .echo-studio-box {
+      max-width: 640px;
+      margin: 0 auto;
+      width: 100%;
+      background: linear-gradient(180deg, #FFFDF8 0%, #FFF5E4 100%);
+      border: var(--border-soft);
+      border-radius: 26px;
+      padding: 18px 16px;
+      text-align: center;
+      box-shadow: 0 5px 0 #4A3C31;
+    }
+
+    .echo-visual-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .echo-sentence-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFFDF9;
+      border: 2.5px solid #4A3C31;
+      border-radius: 999px;
+      padding: 8px 20px;
+      font-size: clamp(1.2rem, 3.5vw, 1.55rem);
+      font-weight: 900;
+      color: var(--ink);
+      box-shadow: 0 3px 0 #4A3C31;
+    }
+
+    .volume-meter-wrap {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 6px;
+      height: 44px;
+      padding: 6px 16px;
+      background: #FAF1DF;
+      border: 2px solid #4A3C31;
+      border-radius: 999px;
+      min-width: 190px;
+    }
+
+    .vol-bar {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--coral);
+      transition: height 0.08s ease;
+    }
+
+    .echo-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .mic-record-btn {
+      background: linear-gradient(180deg, #F3846C 0%, #E06248 100%);
+      color: #fff;
+      border: var(--border-soft);
+      border-radius: 999px;
+      padding: 13px 26px;
+      font-family: inherit;
+      font-size: 1.15rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #4A3C31;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mic-record-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #4A3C31;
+    }
+
+    .mic-record-btn.recording {
+      background: #D9480F;
+      animation: pulseMic 0.7s infinite alternate;
+    }
+
+    @keyframes pulseMic {
+      from { transform: scale(1); }
+      to { transform: scale(1.06); }
+    }
+
     /* ================= 完讀慶祝頁 ================= */
     .celebration-box {
       max-width: 560px;
@@ -1087,6 +1266,50 @@
 </head>
 <body>
 
+  <!-- ================= 故事屋專屬大門密碼鎖（預設密碼：0623） ================= -->
+  <div id="entryGateOverlay" class="entry-gate-overlay hidden">
+    <div class="entry-gate-card">
+      <div style="margin-bottom:6px;">
+        <svg width="74" height="68" viewBox="0 0 130 118" fill="none">
+          <circle cx="38" cy="28" r="12" fill="#E89B54" stroke="#4A3C31" stroke-width="3.5"/>
+          <circle cx="92" cy="28" r="12" fill="#E89B54" stroke="#4A3C31" stroke-width="3.5"/>
+          <circle cx="65" cy="54" r="32" fill="#F4B774" stroke="#4A3C31" stroke-width="3.5"/>
+          <ellipse cx="65" cy="63" rx="13" ry="10" fill="#FFFDF9" stroke="#4A3C31" stroke-width="3"/>
+          <circle cx="53" cy="49" r="3.5" fill="#4A3C31"/>
+          <circle cx="77" cy="49" r="3.5" fill="#4A3C31"/>
+          <circle cx="45" cy="57" r="4.5" fill="#F394B8" opacity="0.7"/>
+          <circle cx="85" cy="57" r="4.5" fill="#F394B8" opacity="0.7"/>
+          <circle cx="65" cy="59" r="3.5" fill="#4A3C31"/>
+          <path d="M59 66 Q65 71 71 66" stroke="#4A3C31" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h2 style="margin:0 0 4px;font-size:1.42rem;font-weight:900;">小寶貝英語故事屋</h2>
+      <p id="entryGateHint" style="margin:0;font-size:0.9rem;font-weight:700;color:var(--ink-soft);">請輸入專屬通行密碼開始閱讀 🔑</p>
+
+      <div class="pin-dots-display" id="pinDotsDisplay">
+        <span class="pin-dot" id="pdot0"></span>
+        <span class="pin-dot" id="pdot1"></span>
+        <span class="pin-dot" id="pdot2"></span>
+        <span class="pin-dot" id="pdot3"></span>
+      </div>
+
+      <div class="keypad-grid">
+        <button class="key-btn" onclick="pressGateKey('1')">1</button>
+        <button class="key-btn" onclick="pressGateKey('2')">2</button>
+        <button class="key-btn" onclick="pressGateKey('3')">3</button>
+        <button class="key-btn" onclick="pressGateKey('4')">4</button>
+        <button class="key-btn" onclick="pressGateKey('5')">5</button>
+        <button class="key-btn" onclick="pressGateKey('6')">6</button>
+        <button class="key-btn" onclick="pressGateKey('7')">7</button>
+        <button class="key-btn" onclick="pressGateKey('8')">8</button>
+        <button class="key-btn" onclick="pressGateKey('9')">9</button>
+        <button class="key-btn action-key" onclick="clearGateKeys()">清除</button>
+        <button class="key-btn" onclick="pressGateKey('0')">0</button>
+        <button class="key-btn action-key" onclick="backspaceGateKey()">⌫</button>
+      </div>
+    </div>
+  </div>
+
   <header>
     <div class="brand" onclick="goHome()">
       <svg width="36" height="36" viewBox="0 0 64 64" fill="none">
@@ -1172,7 +1395,7 @@
             </div>
             <span class="series-ribbon">JY Sight Words · Math 9</span>
             <div class="book-title">Animal Babies</div>
-            <div class="book-progress-row" id="progress-animal-babies">關卡進度：0 / 5 關</div>
+            <div class="book-progress-row" id="progress-animal-babies">關卡進度：0 / 6 關</div>
             <button class="soft-btn coral" style="width:100%" onclick="startBook('animal-babies')">📖 打開繪本</button>
           </div>
 
@@ -1224,6 +1447,7 @@
               <button class="stage-dot-btn" onclick="startStage(3)">3. 送玩具互動</button>
               <button class="stage-dot-btn" onclick="startStage(4)">4. 句子小火車</button>
               <button class="stage-dot-btn" onclick="startStage(5)">5. 泡泡派對</button>
+              <button class="stage-dot-btn" onclick="startStage(6)">6. 小熊跟讀機</button>
             </div>
             <div class="stars-bar" id="starsBar">☆☆☆</div>
           </div>
@@ -1318,7 +1542,64 @@
     /* ================= 1. 多角色本機進度隔離系統 ================= */
     let activeProfile = localStorage.getItem('story_active_profile') || 'kid';
     let parentPin = localStorage.getItem('story_parent_pin') || '';
-    const TOTAL_STAGES = 5;
+    const TOTAL_STAGES = 6;
+
+    /* ================= 0. 故事屋入口通行密碼設定（未來想取消只要把 true 改成 false） ================= */
+    const REQUIRE_ENTRY_PIN = true;
+    const ENTRY_PIN_CODE = '0623';
+    let enteredGateCode = '';
+
+    function initEntryGate() {
+      if (!REQUIRE_ENTRY_PIN) return;
+      if (sessionStorage.getItem('story_gate_unlocked') === 'yes') return;
+      document.getElementById('entryGateOverlay').classList.remove('hidden');
+    }
+
+    function updateGateDots() {
+      for (let i = 0; i < 4; i++) {
+        const dot = document.getElementById(`pdot${i}`);
+        if (dot) dot.classList.toggle('filled', i < enteredGateCode.length);
+      }
+    }
+
+    function pressGateKey(digit) {
+      if (enteredGateCode.length >= 4) return;
+      unlockAudio();
+      playCardFlipSound();
+      enteredGateCode += digit;
+      updateGateDots();
+
+      if (enteredGateCode.length === 4) {
+        if (enteredGateCode === ENTRY_PIN_CODE) {
+          playCorrectChime();
+          sessionStorage.setItem('story_gate_unlocked', 'yes');
+          document.getElementById('entryGateHint').textContent = '🎉 密碼正確，歡迎進入故事屋！';
+          setTimeout(() => {
+            document.getElementById('entryGateOverlay').classList.add('hidden');
+          }, 350);
+        } else {
+          playGentleBoop();
+          const dotsBox = document.getElementById('pinDotsDisplay');
+          dotsBox.classList.add('shake');
+          document.getElementById('entryGateHint').textContent = '密碼不對喔，請再試一次 🔑';
+          setTimeout(() => {
+            dotsBox.classList.remove('shake');
+            enteredGateCode = '';
+            updateGateDots();
+          }, 450);
+        }
+      }
+    }
+
+    function clearGateKeys() {
+      enteredGateCode = '';
+      updateGateDots();
+    }
+
+    function backspaceGateKey() {
+      enteredGateCode = enteredGateCode.slice(0, -1);
+      updateGateDots();
+    }
 
     function getStorageKey() {
       return `story_progress_v3_${activeProfile}`;
@@ -2016,6 +2297,7 @@
 
     function goHome() {
       clearBubbleTimer();
+      stopEchoRecording(true);
       stopAllSpeech();
       refreshLibraryUI();
       document.getElementById('gameView').classList.add('hidden');
@@ -2060,6 +2342,7 @@
 
     function startStage(stage) {
       clearBubbleTimer();
+      stopEchoRecording(true);
       currentStage = stage;
       currentQIndex = 0;
       isLocked = false;
@@ -2085,11 +2368,16 @@
         document.getElementById('replayBtn').classList.remove('hidden');
         questionQueue = shuffle(ANIMAL_ITEMS).slice(0, 3);
         renderStage4SentenceTrain();
-      } else {
+      } else if (stage === 5) {
         document.getElementById('promptTitle').textContent = '🫧 泡泡派對：聽聲音，戳破正確的動物泡泡！';
         document.getElementById('replayBtn').classList.remove('hidden');
         questionQueue = shuffle(ANIMAL_ITEMS);
         renderStage5BubbleParty();
+      } else {
+        document.getElementById('promptTitle').textContent = '🎤 小熊回音跟讀機：聽老師念，換你大聲念念看！';
+        document.getElementById('replayBtn').classList.remove('hidden');
+        questionQueue = shuffle(ANIMAL_ITEMS).slice(0, 3);
+        renderStage6EchoReadAloud();
       }
     }
 
@@ -2485,7 +2773,7 @@
                   } else {
                     recordStageCompleted(currentBookId, 5);
                     playStageFanfare();
-                    renderBookCelebration();
+                    setTimeout(() => startStage(6), 700);
                   }
                 }, 550);
               });
@@ -2518,11 +2806,196 @@
       setTimeout(() => speakText(currentPromptSpeech), 250);
     }
 
-    /* ---------- 5 關全數通關慶祝畫面 ---------- */
+    /* ---------- 第 6 關：小熊回音跟讀機（錄音＋音量音波＋雙聲道回放） ---------- */
+    let mediaRecorder = null;
+    let recordedChunks = [];
+    let recordedAudioUrl = null;
+    let recordingTimeout = null;
+    let volumeAnimFrame = null;
+    let activeMicStream = null;
+    let isRecordingNow = false;
+
+    function stopEchoRecording(silentAbort = false) {
+      if (recordingTimeout) {
+        clearTimeout(recordingTimeout);
+        recordingTimeout = null;
+      }
+      if (volumeAnimFrame) {
+        cancelAnimationFrame(volumeAnimFrame);
+        volumeAnimFrame = null;
+      }
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+        try {
+          if (silentAbort) mediaRecorder.onstop = null;
+          mediaRecorder.stop();
+        } catch (e) {}
+      }
+      if (activeMicStream) {
+        activeMicStream.getTracks().forEach(t => t.stop());
+        activeMicStream = null;
+      }
+      isRecordingNow = false;
+      for (let i = 0; i < 9; i++) {
+        const bar = document.getElementById(`vbar${i}`);
+        if (bar) bar.style.height = '8px';
+      }
+    }
+
+    function renderStage6EchoReadAloud() {
+      stopEchoRecording(true);
+      isLocked = false;
+      recordedAudioUrl = null;
+      updateStars(currentQIndex, questionQueue.length);
+
+      const target = questionQueue[currentQIndex];
+      currentPromptSpeech = target.sentence;
+
+      const container = document.getElementById('stageContent');
+      container.innerHTML = `
+        <div class="echo-studio-box">
+          <div class="echo-visual-stage">
+            ${renderAnimalCluster(target, 64)}
+            <div class="echo-sentence-pill">
+              <span>${target.sentence}</span>
+            </div>
+            <div class="volume-meter-wrap" title="說話時音波會跟著跳動">
+              ${Array.from({ length: 9 }, (_, i) => `<span class="vol-bar" id="vbar${i}"></span>`).join('')}
+            </div>
+          </div>
+
+          <div class="echo-controls-row">
+            <button class="mic-record-btn" id="micRecordBtn">
+              <span id="micBtnIcon">🎤</span>
+              <span id="micBtnLabel">點我開始跟讀（4秒）</span>
+            </button>
+            <button class="soft-btn honey hidden" id="echoCompareBtn">🎧 聽老師＋我的回音</button>
+            <button class="soft-btn sage hidden" id="echoNextBtn">⭐ 念好了！下一句</button>
+          </div>
+        </div>
+      `;
+
+      const micBtn = document.getElementById('micRecordBtn');
+      const micLabel = document.getElementById('micBtnLabel');
+      const compareBtn = document.getElementById('echoCompareBtn');
+      const nextBtn = document.getElementById('echoNextBtn');
+
+      function playTeacherThenKidEcho() {
+        if (!recordedAudioUrl) return;
+        document.getElementById('helperFeedback').textContent = '👩‍🏫 先聽老師示範...';
+        speakText(target.sentence, () => {
+          setTimeout(() => {
+            document.getElementById('helperFeedback').textContent = '👧 換寶貝的可愛回音！';
+            const kidAudio = new Audio(recordedAudioUrl);
+            kidAudio.onended = () => {
+              document.getElementById('helperFeedback').textContent = '🐻 哇～念得超棒！可以再練一次或按「⭐ 念好了！」';
+            };
+            kidAudio.play().catch(() => {});
+          }, 300);
+        });
+      }
+
+      compareBtn.onclick = playTeacherThenKidEcho;
+
+      nextBtn.onclick = () => {
+        if (isLocked) return;
+        isLocked = true;
+        playCorrectChime();
+        currentQIndex++;
+        document.getElementById('helperFeedback').textContent = '';
+        if (currentQIndex < questionQueue.length) {
+          renderStage6EchoReadAloud();
+        } else {
+          recordStageCompleted(currentBookId, 6);
+          playStageFanfare();
+          renderBookCelebration();
+        }
+      };
+
+      micBtn.onclick = async () => {
+        if (isRecordingNow) {
+          stopEchoRecording(false);
+          return;
+        }
+        stopAllSpeech();
+        unlockAudio();
+
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          document.getElementById('helperFeedback').textContent = '💡 此瀏覽器不支援麥克風錄音，可直接跟著念並按「⭐ 念好了！」';
+          nextBtn.classList.remove('hidden');
+          return;
+        }
+
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          activeMicStream = stream;
+          recordedChunks = [];
+          mediaRecorder = new MediaRecorder(stream);
+
+          // 即時音量音波跳動
+          if (audioCtx) {
+            const source = audioCtx.createMediaStreamSource(stream);
+            const analyser = audioCtx.createAnalyser();
+            analyser.fftSize = 64;
+            source.connect(analyser);
+            const dataArr = new Uint8Array(analyser.frequencyBinCount);
+
+            const animateBars = () => {
+              if (!isRecordingNow) return;
+              analyser.getByteFrequencyData(dataArr);
+              for (let i = 0; i < 9; i++) {
+                const val = dataArr[i + 1] || 0;
+                const h = Math.max(8, Math.min(34, Math.round((val / 255) * 36) + 6));
+                const bar = document.getElementById(`vbar${i}`);
+                if (bar) bar.style.height = `${h}px`;
+              }
+              volumeAnimFrame = requestAnimationFrame(animateBars);
+            };
+            isRecordingNow = true;
+            animateBars();
+          } else {
+            isRecordingNow = true;
+          }
+
+          micBtn.classList.add('recording');
+          micLabel.textContent = '錄音中...（講完可點停止）';
+          document.getElementById('helperFeedback').textContent = '🐻 小熊正在認真聽你念喔！';
+
+          mediaRecorder.ondataavailable = (e) => {
+            if (e.data && e.data.size > 0) recordedChunks.push(e.data);
+          };
+
+          mediaRecorder.onstop = () => {
+            micBtn.classList.remove('recording');
+            micLabel.textContent = '🎤 再錄一次';
+            if (recordedChunks.length > 0) {
+              const blob = new Blob(recordedChunks, { type: mediaRecorder.mimeType || 'audio/mp4' });
+              if (recordedAudioUrl) URL.revokeObjectURL(recordedAudioUrl);
+              recordedAudioUrl = URL.createObjectURL(blob);
+              compareBtn.classList.remove('hidden');
+              nextBtn.classList.remove('hidden');
+              playTeacherThenKidEcho();
+            }
+          };
+
+          mediaRecorder.start();
+          recordingTimeout = setTimeout(() => {
+            if (isRecordingNow) stopEchoRecording(false);
+          }, 4200);
+        } catch (err) {
+          document.getElementById('helperFeedback').textContent = '⚠️ 請在 Safari 允許麥克風權限，或直接跟著念後按「⭐ 念好了！」';
+          nextBtn.classList.remove('hidden');
+        }
+      };
+
+      setTimeout(() => speakText(currentPromptSpeech), 250);
+    }
+
+
+    /* ---------- 6 關全數通關慶祝畫面 ---------- */
     function renderBookCelebration() {
       clearBubbleTimer();
-      updateStars(5, 5);
-      document.getElementById('promptTitle').textContent = '🎉 恭喜完成《Animal Babies》全部 5 關！';
+      updateStars(3, 3);
+      document.getElementById('promptTitle').textContent = '🎉 恭喜完成《Animal Babies》全部 6 關！';
       document.getElementById('replayBtn').classList.add('hidden');
       document.getElementById('helperFeedback').textContent = '';
 
@@ -2544,6 +3017,7 @@
       `;
     }
 
+    initEntryGate();
     preloadTeacherMp3s(selectedTeacher);
     refreshLibraryUI();
 
