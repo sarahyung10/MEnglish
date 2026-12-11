@@ -23,7 +23,6 @@
       --sky: #65A4D8;
       --honey: #F6C556;
       --blush: #F394B8;
-      --lavender: #A78BFA;
       --border-soft: 2.5px solid #4A3C31;
       --shadow-paper: 0 8px 20px rgba(74, 60, 49, 0.10), 0 3px 0 #4A3C31;
       --shadow-pill: 0 4px 0 #4A3C31;
@@ -49,7 +48,6 @@
       overflow-x: hidden;
     }
 
-    /* 頂部陽光木屋導覽列 */
     header {
       max-width: 1000px;
       margin: 0 auto;
@@ -71,20 +69,11 @@
       color: var(--ink);
     }
 
-    .brand-tag {
-      background: var(--wood-light);
-      border: 2px solid #4A3C31;
-      border-radius: 999px;
-      padding: 2px 10px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--ink-soft);
-    }
-
     .header-actions {
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .soft-btn {
@@ -143,6 +132,31 @@
       gap: 10px;
     }
 
+    /* ================= 多角色小讀者切換膠囊 ================= */
+    .profile-pill-btn {
+      background: #FFFDF9;
+      border: var(--border-soft);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 3px 0 #4A3C31;
+    }
+
+    .profile-pill-btn.kid-mode {
+      background: #FFF3CD;
+    }
+
+    .profile-pill-btn.guest-mode {
+      background: #E6F1FA;
+    }
+
     /* ================= 小熊木質閱讀角橫幅 ================= */
     .reading-nook-banner {
       background: linear-gradient(135deg, #FFFDF8 0%, #F7ECDA 100%);
@@ -157,18 +171,6 @@
       margin-bottom: 20px;
       position: relative;
       overflow: hidden;
-    }
-
-    .reading-nook-banner::after {
-      content: "";
-      position: absolute;
-      right: -30px;
-      top: -30px;
-      width: 140px;
-      height: 140px;
-      border-radius: 50%;
-      background: rgba(246, 197, 86, 0.22);
-      pointer-events: none;
     }
 
     .bear-companion {
@@ -190,7 +192,7 @@
 
     .nook-copy h1 {
       margin: 0 0 5px;
-      font-size: clamp(1.4rem, 3.2vw, 1.9rem);
+      font-size: clamp(1.38rem, 3.2vw, 1.88rem);
       font-weight: 900;
       line-height: 1.25;
       color: var(--ink);
@@ -198,7 +200,7 @@
 
     .nook-copy p {
       margin: 0;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 600;
       color: var(--ink-soft);
       line-height: 1.5;
@@ -275,7 +277,7 @@
 
     .book-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
       gap: 22px 18px;
       padding-bottom: 22px;
     }
@@ -318,7 +320,7 @@
       overflow: hidden;
       background: #fff;
       position: relative;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .completed-sticker {
@@ -342,23 +344,26 @@
       border: 2px solid #4A3C31;
       border-radius: 999px;
       padding: 2px 10px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 800;
       color: var(--ink);
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
 
     .book-title {
-      font-size: 1.32rem;
+      font-size: 1.3rem;
       font-weight: 900;
-      margin: 2px 0 3px;
+      margin: 2px 0 2px;
     }
 
-    .book-meta {
+    .book-progress-row {
       font-size: 0.85rem;
+      font-weight: 800;
       color: var(--ink-soft);
-      margin-bottom: 12px;
-      font-weight: 700;
+      margin-bottom: 10px;
+      background: #FAF3E6;
+      border-radius: 999px;
+      padding: 3px 10px;
     }
 
     .hardcover-book.coming-soon {
@@ -406,7 +411,6 @@
       }
     }
 
-    /* 關卡快速切換膠囊列（讓孩子與家長可自由跳玩喜歡的互動遊戲） */
     .stage-nav-bar {
       display: flex;
       align-items: center;
@@ -439,6 +443,12 @@
 
     .stage-dot-btn.active {
       background: var(--honey);
+    }
+
+    .stage-dot-btn.done::after {
+      content: " ✓";
+      color: #2B8A3E;
+      font-weight: 900;
     }
 
     .stars-bar {
@@ -489,7 +499,7 @@
       to { transform: scale(1.25); }
     }
 
-    /* ================= 互動遊戲 1：躲貓貓翻翻卡（Memory Peek-a-Boo） ================= */
+    /* ================= 互動遊戲 1：躲貓貓翻翻卡 ================= */
     .memory-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -531,13 +541,11 @@
       box-shadow: 0 5px 0 #4A3C31;
     }
 
-    /* 卡片背面：小熊繪本花紋 */
     .flip-front {
       background: linear-gradient(135deg, #F8D377 0%, #F2B84B 100%);
       font-size: 2.3rem;
     }
 
-    /* 卡片正面：動物插圖（不寫單字，靠耳朵聽） */
     .flip-back {
       background: #FFFDF8;
       transform: rotateY(180deg);
@@ -549,7 +557,7 @@
       animation: popWin 0.45s ease;
     }
 
-    /* ================= 互動遊戲 2：點草叢召喚一隻隻數數（Tap-to-Spawn） ================= */
+    /* ================= 互動遊戲 2：點草叢召喚一隻隻數數 ================= */
     .meadow-stage {
       max-width: 680px;
       margin: 0 auto;
@@ -643,7 +651,7 @@
       box-shadow: 0 1px 0 #4A3C31;
     }
 
-    /* ================= 互動遊戲 3：送玩具給動物朋友（Feed & Play Action） ================= */
+    /* ================= 互動遊戲 3：送玩具給動物朋友 ================= */
     .playdate-arena {
       max-width: 680px;
       margin: 0 auto;
@@ -812,7 +820,7 @@
       pointer-events: none;
     }
 
-    /* ================= 互動遊戲 5：自由繪本創造器（Story Maker） ================= */
+    /* ================= 互動遊戲 5：自由繪本創造器 ================= */
     .maker-panel {
       max-width: 720px;
       margin: 0 auto;
@@ -915,7 +923,7 @@
       75% { transform: translateX(8px); }
     }
 
-    /* 老師聲音設定彈窗 */
+    /* 彈窗樣式 */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -932,9 +940,11 @@
       border: var(--border-soft);
       border-radius: 28px;
       box-shadow: var(--shadow-paper);
-      max-width: 450px;
+      max-width: 460px;
       width: 100%;
       padding: 22px;
+      max-height: 90vh;
+      overflow-y: auto;
     }
 
     .modal-card h3 {
@@ -954,12 +964,12 @@
       font-size: 0.96rem;
     }
 
-    select, input[type="range"] {
+    select, input[type="range"], input[type="password"] {
       width: 100%;
       font-family: inherit;
     }
 
-    select {
+    select, input[type="password"] {
       padding: 10px 12px;
       border: 2.5px solid #4A3C31;
       border-radius: 14px;
@@ -969,13 +979,31 @@
       color: var(--ink);
     }
 
+    .profile-choice-card {
+      border: 2.5px solid #4A3C31;
+      border-radius: 20px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      background: #FFFDF8;
+      box-shadow: 0 4px 0 #4A3C31;
+    }
+
+    .profile-choice-card.active-profile {
+      background: #FFF3CD;
+    }
+
     .status-pill {
       display: inline-block;
       background: #E5F6EA;
       border: 2px solid #4A3C31;
       border-radius: 999px;
-      padding: 3px 10px;
-      font-size: 0.82rem;
+      padding: 4px 12px;
+      font-size: 0.84rem;
       font-weight: 800;
       margin-bottom: 10px;
     }
@@ -1006,11 +1034,14 @@
         <path d="M28 43 Q32 47 36 43" stroke="#4A3C31" stroke-width="2.8" stroke-linecap="round"/>
       </svg>
       <span>小寶貝英語故事屋</span>
-      <span class="brand-tag">Little Bear's Nook</span>
     </div>
 
     <div class="header-actions">
       <button id="homeBtn" class="soft-btn mini hidden" onclick="goHome()">📚 回木頭書櫃</button>
+      <!-- 多角色切換按鈕 -->
+      <button id="profileBtn" class="profile-pill-btn kid-mode" onclick="openProfileModal()">
+        <span id="profileBadgeText">👧 寶貝專屬進度</span>
+      </button>
       <button class="soft-btn mini blush" onclick="openVoiceModal()">🎙️ 換老師 / 試聽</button>
     </div>
   </header>
@@ -1047,13 +1078,13 @@
         </div>
 
         <div class="nook-copy">
-          <h1>小熊陪你讀繪本，把英文玩到熟！</h1>
-          <p>內建 5 種超好玩互動關卡：翻翻卡躲貓貓、點草叢叫動物、餵玩具交朋友、句子小火車與自由繪本創造器！</p>
+          <h1 id="nookWelcomeTitle">小熊陪你讀繪本，把英文玩到熟！</h1>
+          <p id="nookWelcomeSub">目前為「👧 寶貝專屬進度」，每關通關都會自動記錄；若有客人小朋友要玩，可點右上角切換成「🎈 訪客試玩」保護進度喔！</p>
         </div>
 
         <div class="sticker-counter">
           <div class="count-num" id="stickerCountDisplay">🐻 0 枚</div>
-          <div class="count-label">已收集完讀貼紙</div>
+          <div class="count-label" id="stickerCountLabel">寶貝完讀貼紙</div>
         </div>
       </div>
 
@@ -1159,7 +1190,7 @@
             </div>
             <span class="series-ribbon">JY Sight Words · Math 9</span>
             <div class="book-title">Animal Babies</div>
-            <div class="book-meta">I · play · with (5大互動關卡)</div>
+            <div class="book-progress-row" id="progress-animal-babies">關卡進度：0 / 5 關</div>
             <button class="soft-btn coral" style="width:100%" onclick="startBook('animal-babies')">📖 打開繪本</button>
           </div>
 
@@ -1170,7 +1201,7 @@
             </div>
             <span class="series-ribbon">JY Sight Word Readers</span>
             <div class="book-title">下一本繪本</div>
-            <div class="book-meta">傳照片給我即可上架</div>
+            <div class="book-progress-row">傳照片給我即可上架</div>
             <button class="soft-btn" style="width:100%;opacity:0.65;" disabled>準備中...</button>
           </div>
 
@@ -1181,7 +1212,7 @@
             </div>
             <span class="series-ribbon" style="background:#DFF2E5;">JY Phonics Readers</span>
             <div class="book-title">自然發音讀本</div>
-            <div class="book-meta">傳照片給我即可上架</div>
+            <div class="book-progress-row">傳照片給我即可上架</div>
             <button class="soft-btn" style="width:100%;opacity:0.65;" disabled>準備中...</button>
           </div>
 
@@ -1192,7 +1223,7 @@
             </div>
             <span class="series-ribbon" style="background:#DCECF9;">Oxford Reading Tree</span>
             <div class="book-title">牛津閱讀樹</div>
-            <div class="book-meta">傳照片給我即可上架</div>
+            <div class="book-progress-row">傳照片給我即可上架</div>
             <button class="soft-btn" style="width:100%;opacity:0.65;" disabled>準備中...</button>
           </div>
         </div>
@@ -1204,7 +1235,6 @@
     <section id="gameView" class="hidden">
       <div class="open-book-spread">
         <div>
-          <!-- 關卡導覽膠囊與星星進度 -->
           <div class="stage-nav-bar">
             <div class="stage-dots" id="stageDots">
               <button class="stage-dot-btn active" onclick="startStage(1)">1. 翻翻卡</button>
@@ -1234,20 +1264,59 @@
     </section>
   </main>
 
+  <!-- ================= 小讀者角色切換與家長鎖彈窗 ================= -->
+  <div id="profileModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeProfileModal()">
+    <div class="modal-card">
+      <h3>👨‍👩‍👧 切換閱讀檔案（進度隔離）</h3>
+
+      <div id="profileCardKid" class="profile-choice-card active-profile" onclick="selectProfile('kid')">
+        <div>
+          <div style="font-weight:900;font-size:1.12rem;">👧 寶貝專屬進度</div>
+          <div style="font-size:0.86rem;color:var(--ink-soft);font-weight:700;" id="kidSummaryText">獨立保存各關卡進度與完讀貼紙</div>
+        </div>
+        <span id="kidCheckIcon" style="font-size:1.3rem;">✅</span>
+      </div>
+
+      <div id="profileCardGuest" class="profile-choice-card" onclick="selectProfile('guest')">
+        <div>
+          <div style="font-weight:900;font-size:1.12rem;">🎈 訪客試玩模式</div>
+          <div style="font-size:0.86rem;color:var(--ink-soft);font-weight:700;">親戚朋友小孩試玩用，不會弄亂寶貝紀錄</div>
+        </div>
+        <span id="guestCheckIcon" style="font-size:1.3rem;"></span>
+      </div>
+
+      <!-- 選填 4 位數家長密碼鎖（防止誤切回寶貝檔案） -->
+      <div style="border-top:2px dashed rgba(74,60,49,0.2);padding-top:14px;margin-top:12px;">
+        <div class="control-group" style="margin-bottom:10px;">
+          <label for="pinInput">🔒 選填：設定 4 位數家長密碼（切回「寶貝專屬」時需輸入）：</label>
+          <input type="password" id="pinInput" maxlength="4" inputmode="numeric" placeholder="留空表示免密碼直接切換">
+        </div>
+        <div style="display:flex;gap:8px;justify-content:space-between;">
+          <button class="soft-btn mini honey" onclick="savePinSetting()">💾 儲存密碼設定</button>
+          <button class="soft-btn mini" onclick="resetCurrentProfileProgress()">🗑️ 清除目前角色進度</button>
+        </div>
+      </div>
+
+      <div style="text-align:right;margin-top:16px;">
+        <button class="soft-btn sage" style="width:100%;" onclick="closeProfileModal()">完成</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ================= 老師聲音與音調設定彈窗 ================= -->
   <div id="voiceModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeVoiceModal()">
     <div class="modal-card">
-      <h3>🎙️ 選擇美式女老師</h3>
-      <div class="status-pill" id="engineStatusPill">✨ 已啟用雲端自然真人女聲（跨裝置一致）</div>
+      <h3>🎙️ 選擇美式女老師（即時生效）</h3>
+      <div class="status-pill" id="engineStatusPill">準備就緒</div>
 
       <div class="control-group">
-        <label for="voiceSelect">選擇語音老師：</label>
-        <select id="voiceSelect" onchange="saveVoicePrefs()"></select>
+        <label for="voiceSelect">選擇語音老師（切換時會自動試聽一句）：</label>
+        <select id="voiceSelect" onchange="onVoiceChanged()"></select>
       </div>
 
       <div class="control-group">
-        <label for="pitchRange">聲音活潑度 / 音調微調：<span id="pitchVal">1.15</span></label>
-        <input type="range" id="pitchRange" min="0.95" max="1.45" step="0.05" value="1.15" oninput="updatePitchLabel(this.value)" onchange="saveVoicePrefs()">
+        <label for="pitchRange">聲音活潑度 / 音調：<span id="pitchVal">1.22</span></label>
+        <input type="range" id="pitchRange" min="0.90" max="1.60" step="0.05" value="1.22" oninput="updatePitchLabel(this.value)" onchange="saveVoicePrefs()">
       </div>
 
       <div class="control-group">
@@ -1256,18 +1325,156 @@
       </div>
 
       <div style="display:flex;gap:10px;justify-content:space-between;margin-top:16px;">
-        <button class="soft-btn sky" style="flex:1;" onclick="testTeacherVoice()">🔊 試聽老師聲音</button>
+        <button class="soft-btn sky" style="flex:1;" onclick="testTeacherVoice()">🔊 試聽目前老師</button>
         <button class="soft-btn sage" onclick="closeVoiceModal()">完成</button>
       </div>
 
-      <div class="tip-note">
-        🌟 <b>雲端真人女聲（預設）：</b>在 Windows 電腦與 iPad 上都會發出清亮年輕的美式幼兒園女老師聲音，並會自動快取加快播放速度；若無網路則自動切換為本機離線語音。
+      <div class="tip-note" id="voiceDebugNote">
+        💡 切換選單裡的老師時，系統會直接播報她的聲音；若裝置僅有單一內建英文語音，已內建「高音調活潑女老師」與「溫柔姐姐」雙聲線調校模式供切換！
       </div>
     </div>
   </div>
 
   <script>
-    /* ================= 音訊、清脆音效與可愛動物叫聲合成引擎 ================= */
+    /* ================= 1. 多角色本機進度隔離系統 ================= */
+    let activeProfile = localStorage.getItem('story_active_profile') || 'kid'; // 'kid' 或 'guest'
+    let parentPin = localStorage.getItem('story_parent_pin') || '';
+
+    function getStorageKey() {
+      return `story_progress_v1_${activeProfile}`;
+    }
+
+    function getProfileData() {
+      try {
+        return JSON.parse(localStorage.getItem(getStorageKey()) || '{"books":{}}');
+      } catch (e) {
+        return { books: {} };
+      }
+    }
+
+    function saveProfileData(data) {
+      try {
+        localStorage.setItem(getStorageKey(), JSON.stringify(data));
+      } catch (e) {}
+    }
+
+    function recordStageCompleted(bookId, stageNum) {
+      const data = getProfileData();
+      if (!data.books[bookId]) {
+        data.books[bookId] = { stages: [], completed: false, updatedAt: '' };
+      }
+      if (!data.books[bookId].stages.includes(stageNum)) {
+        data.books[bookId].stages.push(stageNum);
+        data.books[bookId].stages.sort((a, b) => a - b);
+      }
+      if (stageNum === 5 || data.books[bookId].stages.length >= 4) {
+        data.books[bookId].completed = true;
+      }
+      data.books[bookId].updatedAt = new Date().toLocaleDateString('zh-TW');
+      saveProfileData(data);
+      refreshLibraryUI();
+      refreshStageDotsUI();
+    }
+
+    function refreshLibraryUI() {
+      const data = getProfileData();
+      const isKid = activeProfile === 'kid';
+
+      const pillBtn = document.getElementById('profileBtn');
+      const badgeText = document.getElementById('profileBadgeText');
+      if (isKid) {
+        pillBtn.className = 'profile-pill-btn kid-mode';
+        badgeText.textContent = '👧 寶貝專屬進度';
+        document.getElementById('nookWelcomeTitle').textContent = '小熊陪你讀繪本，把英文玩到熟！';
+        document.getElementById('nookWelcomeSub').textContent =
+          '目前為「👧 寶貝專屬進度」，各關卡完成度會自動保存；若有客人小朋友要玩，點右上角可切換「🎈 訪客試玩」。';
+        document.getElementById('stickerCountLabel').textContent = '寶貝完讀貼紙';
+      } else {
+        pillBtn.className = 'profile-pill-btn guest-mode';
+        badgeText.textContent = '🎈 訪客試玩中';
+        document.getElementById('nookWelcomeTitle').textContent = '歡迎來到小熊閱讀角（訪客模式）';
+        document.getElementById('nookWelcomeSub').textContent =
+          '目前為「🎈 訪客試玩模式」，怎麼玩都不會影響寶貝的正式學習進度喔！';
+        document.getElementById('stickerCountLabel').textContent = '訪客試玩貼紙';
+      }
+
+      // 更新《Animal Babies》書本進度與貼紙
+      const bookInfo = data.books['animal-babies'] || { stages: [], completed: false };
+      const completedBooksCount = Object.values(data.books).filter(b => b.completed).length;
+      document.getElementById('stickerCountDisplay').textContent = `🐻 ${completedBooksCount} 枚`;
+
+      const stickerEl = document.getElementById('sticker-animal-babies');
+      if (stickerEl) {
+        if (bookInfo.completed) stickerEl.classList.remove('hidden');
+        else stickerEl.classList.add('hidden');
+      }
+
+      const progRow = document.getElementById('progress-animal-babies');
+      if (progRow) {
+        const doneCnt = bookInfo.stages ? bookInfo.stages.length : 0;
+        progRow.textContent = doneCnt > 0
+          ? `已完成：${doneCnt} / 5 關 ⭐`
+          : '關卡進度：0 / 5 關';
+      }
+    }
+
+    function openProfileModal() {
+      document.getElementById('pinInput').value = parentPin;
+      const kidData = JSON.parse(localStorage.getItem('story_progress_v1_kid') || '{"books":{}}');
+      const kidBook = kidData.books['animal-babies'];
+      const doneCnt = kidBook && kidBook.stages ? kidBook.stages.length : 0;
+      document.getElementById('kidSummaryText').textContent =
+        `《Animal Babies》已完成 ${doneCnt} / 5 關`;
+
+      document.getElementById('profileCardKid').classList.toggle('active-profile', activeProfile === 'kid');
+      document.getElementById('profileCardGuest').classList.toggle('active-profile', activeProfile === 'guest');
+      document.getElementById('kidCheckIcon').textContent = activeProfile === 'kid' ? '✅' : '';
+      document.getElementById('guestCheckIcon').textContent = activeProfile === 'guest' ? '✅' : '';
+      document.getElementById('profileModal').classList.remove('hidden');
+    }
+
+    function closeProfileModal() {
+      document.getElementById('profileModal').classList.add('hidden');
+    }
+
+    function selectProfile(targetProfile) {
+      if (targetProfile === activeProfile) return;
+      if (targetProfile === 'kid' && parentPin) {
+        const entered = prompt('請輸入 4 位數家長密碼以切回「👧 寶貝專屬進度」：');
+        if (entered !== parentPin) {
+          alert('密碼不正確，維持目前模式。');
+          return;
+        }
+      }
+      activeProfile = targetProfile;
+      localStorage.setItem('story_active_profile', activeProfile);
+      refreshLibraryUI();
+      refreshStageDotsUI();
+      openProfileModal();
+    }
+
+    function savePinSetting() {
+      const val = document.getElementById('pinInput').value.trim();
+      if (val && !/^\d{4}$/.test(val)) {
+        alert('請輸入 4 位數字（或留空取消密碼）。');
+        return;
+      }
+      parentPin = val;
+      localStorage.setItem('story_parent_pin', parentPin);
+      alert(parentPin ? '已設定家長密碼鎖！' : '已取消密碼鎖，可自由切換。');
+    }
+
+    function resetCurrentProfileProgress() {
+      const label = activeProfile === 'kid' ? '👧 寶貝專屬進度' : '🎈 訪客試玩模式';
+      if (confirm(`確定要清除「${label}」的所有關卡與貼紙紀錄嗎？`)) {
+        localStorage.removeItem(getStorageKey());
+        refreshLibraryUI();
+        refreshStageDotsUI();
+        openProfileModal();
+      }
+    }
+
+    /* ================= 2. 音訊、清脆音效與可愛動物叫聲引擎 ================= */
     let audioCtx = null;
     let currentCloudAudio = null;
 
@@ -1283,7 +1490,6 @@
       } catch (e) {}
     }
 
-    // 清脆叮咚答對音效
     function playCorrectChime() {
       unlockAudio();
       if (!audioCtx) return;
@@ -1294,11 +1500,9 @@
         const gain = audioCtx.createGain();
         osc.type = 'triangle';
         osc.frequency.setValueAtTime(freq, now + idx * 0.075);
-
         gain.gain.setValueAtTime(0.001, now + idx * 0.075);
         gain.gain.exponentialRampToValueAtTime(0.24, now + idx * 0.075 + 0.02);
         gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.075 + 0.36);
-
         osc.connect(gain);
         gain.connect(audioCtx.destination);
         osc.start(now + idx * 0.075);
@@ -1306,7 +1510,6 @@
       });
     }
 
-    // 輕快跳出泡泡音效（點草叢叫動物時播放）
     function playPopSpawn(stepIndex) {
       unlockAudio();
       if (!audioCtx) return;
@@ -1317,18 +1520,15 @@
       osc.type = 'sine';
       osc.frequency.setValueAtTime(baseFreq, now);
       osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.45, now + 0.12);
-
       gain.gain.setValueAtTime(0.001, now);
       gain.gain.exponentialRampToValueAtTime(0.22, now + 0.02);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
-
       osc.connect(gain);
       gain.connect(audioCtx.destination);
       osc.start(now);
       osc.stop(now + 0.16);
     }
 
-    // 翻卡片音效
     function playCardFlipSound() {
       unlockAudio();
       if (!audioCtx) return;
@@ -1346,7 +1546,6 @@
       osc.stop(now + 0.1);
     }
 
-    // 可愛動物音效（餵食玩具成功時）
     function playAnimalSound(animalId) {
       unlockAudio();
       if (!audioCtx) return;
@@ -1355,7 +1554,6 @@
       const gain = audioCtx.createGain();
 
       if (animalId === 'chick') {
-        // 啾啾兩聲
         osc.type = 'sine';
         osc.frequency.setValueAtTime(1650, now);
         osc.frequency.exponentialRampToValueAtTime(2100, now + 0.07);
@@ -1366,7 +1564,6 @@
         osc.connect(gain); gain.connect(audioCtx.destination);
         osc.start(now); osc.stop(now + 0.23);
       } else if (animalId === 'puppies') {
-        // 汪汪！
         osc.type = 'triangle';
         osc.frequency.setValueAtTime(340, now);
         osc.frequency.exponentialRampToValueAtTime(520, now + 0.06);
@@ -1376,7 +1573,6 @@
         osc.connect(gain); gain.connect(audioCtx.destination);
         osc.start(now); osc.stop(now + 0.18);
       } else if (animalId === 'kittens') {
-        // 喵嗚～
         osc.type = 'sine';
         osc.frequency.setValueAtTime(620, now);
         osc.frequency.exponentialRampToValueAtTime(880, now + 0.14);
@@ -1386,7 +1582,6 @@
         osc.connect(gain); gain.connect(audioCtx.destination);
         osc.start(now); osc.stop(now + 0.38);
       } else if (animalId === 'lambs') {
-        // 咩～
         osc.type = 'sawtooth';
         osc.frequency.setValueAtTime(420, now);
         osc.frequency.linearRampToValueAtTime(390, now + 0.32);
@@ -1395,7 +1590,6 @@
         osc.connect(gain); gain.connect(audioCtx.destination);
         osc.start(now); osc.stop(now + 0.35);
       } else {
-        // 兔子蹦跳音效
         osc.type = 'sine';
         osc.frequency.setValueAtTime(480, now);
         osc.frequency.exponentialRampToValueAtTime(920, now + 0.16);
@@ -1415,11 +1609,9 @@
       osc.type = 'sine';
       osc.frequency.setValueAtTime(320, now);
       osc.frequency.exponentialRampToValueAtTime(240, now + 0.22);
-
       gain.gain.setValueAtTime(0.001, now);
       gain.gain.exponentialRampToValueAtTime(0.18, now + 0.02);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
-
       osc.connect(gain);
       gain.connect(audioCtx.destination);
       osc.start(now);
@@ -1451,27 +1643,26 @@
       });
     }
 
-    /* ================= 雙引擎美式年輕活潑女老師語音系統 ================= */
+    /* ================= 3. 修正版多聲線語音引擎（解決切換無感問題） ================= */
+    // 內建 4 個有明顯聲線差異的美式自然女聲 + 2 個本機音調調校預設
     const CLOUD_TEACHERS = [
-      { id: 'cloud:en-US-AnaNeural',    label: '✨ Ana 老師（美式活潑童趣女聲 · 推薦）', voice: 'en-US-AnaNeural',    pitch: '+12Hz', rate: '-4%' },
-      { id: 'cloud:en-US-JennyNeural',  label: '✨ Jenny 老師（美式溫柔親切女聲）',      voice: 'en-US-JennyNeural',  pitch: '+16Hz', rate: '-4%' },
-      { id: 'cloud:en-US-AriaNeural',   label: '✨ Aria 老師（美式清亮活力女聲）',       voice: 'en-US-AriaNeural',   pitch: '+14Hz', rate: '-4%' },
-      { id: 'cloud:en-US-AvaNeural',    label: '✨ Ava 老師（美式自然美語女聲）',        voice: 'en-US-AvaNeural',    pitch: '+15Hz', rate: '-4%' }
+      { id: 'cloud:ana',   label: '✨ Ana 老師（美式活潑童趣小女孩聲）', voice: 'en-US-AnaNeural',   basePitchHz: 14, pitchMult: 1.38, rate: 0.96 },
+      { id: 'cloud:jenny', label: '✨ Jenny 老師（美式溫柔甜美女老師）',   voice: 'en-US-JennyNeural', basePitchHz: 18, pitchMult: 1.25, rate: 0.94 },
+      { id: 'cloud:aria',  label: '✨ Aria 老師（美式清亮有朝氣女聲）',    voice: 'en-US-AriaNeural',  basePitchHz: 16, pitchMult: 1.30, rate: 0.98 },
+      { id: 'cloud:ava',   label: '✨ Ava 老師（美式自然美語大姐姐）',     voice: 'en-US-AvaNeural',   basePitchHz: 10, pitchMult: 1.15, rate: 0.92 }
     ];
 
     let systemVoices = [];
-    let selectedVoiceId = localStorage.getItem('story_voice_id_v2') || 'cloud:en-US-AnaNeural';
-    let voicePitch = parseFloat(localStorage.getItem('story_voice_pitch_v2') || '1.15');
-    let voiceRate = parseFloat(localStorage.getItem('story_voice_rate_v2') || '0.94');
+    let selectedVoiceId = localStorage.getItem('story_voice_id_v3') || 'cloud:ana';
+    let voicePitch = parseFloat(localStorage.getItem('story_voice_pitch_v3') || '1.22');
+    let voiceRate = parseFloat(localStorage.getItem('story_voice_rate_v3') || '0.94');
     const audioBlobCache = new Map();
 
     const PREFERRED_FEMALE_KEYWORDS = [
-      'nicky', 'zoe', 'ava', 'allison', 'samantha', 'joelle',
-      'google us english', 'jenny', 'aria', 'zira', 'victoria', 'karen', 'tessa'
+      'zira', 'jenny', 'aria', 'ana', 'nicky', 'zoe', 'ava', 'allison', 'samantha', 'google us english', 'victoria', 'karen'
     ];
     const MALE_OR_LOW_KEYWORDS = [
-      'daniel', 'alex', 'arthur', 'aaron', 'fred', 'albert', 'bruce',
-      'junior', 'ralph', 'david', 'mark', 'guy', 'james', 'oliver', 'rishi'
+      'daniel', 'alex', 'arthur', 'aaron', 'fred', 'albert', 'bruce', 'david', 'mark', 'guy', 'james', 'oliver', 'rishi'
     ];
 
     function populateVoices() {
@@ -1501,7 +1692,7 @@
       selectEl.innerHTML = '';
 
       const cloudGroup = document.createElement('optgroup');
-      cloudGroup.label = '☁️ 雲端自然真人女聲（電腦/iPad 同步高音質）';
+      cloudGroup.label = '☁️ 雲端自然女聲（不同老師聲線）';
       CLOUD_TEACHERS.forEach(t => {
         const opt = document.createElement('option');
         opt.value = t.id;
@@ -1510,9 +1701,23 @@
       });
       selectEl.appendChild(cloudGroup);
 
+      // 本機高音調預設（就算離線或雲端受阻，切換這兩項也能立刻聽到明顯音高變化）
+      const presetGroup = document.createElement('optgroup');
+      presetGroup.label = '🎵 本機調校女聲（保證離線可切換音色）';
+      const p1 = document.createElement('option');
+      p1.value = 'preset:cheerful';
+      p1.textContent = '🌟 活潑高音小老師（音調 1.45 · 輕快）';
+      presetGroup.appendChild(p1);
+
+      const p2 = document.createElement('option');
+      p2.value = 'preset:sweet';
+      p2.textContent = '🌸 溫柔甜美大姐姐（音調 1.25 · 清晰）';
+      presetGroup.appendChild(p2);
+      selectEl.appendChild(presetGroup);
+
       if (systemVoices.length > 0) {
         const sysGroup = document.createElement('optgroup');
-        sysGroup.label = '💻 本機裝置內建語音（離線備援）';
+        sysGroup.label = '💻 裝置內建系統語音';
         systemVoices.forEach(v => {
           const opt = document.createElement('option');
           opt.value = 'sys:' + v.voiceURI;
@@ -1529,19 +1734,12 @@
         selectedVoiceId = CLOUD_TEACHERS[0].id;
         selectEl.value = selectedVoiceId;
       }
-      updateEngineBadge();
+      updateEngineBadge('準備就緒');
     }
 
-    function updateEngineBadge() {
+    function updateEngineBadge(statusText) {
       const pill = document.getElementById('engineStatusPill');
-      if (!pill) return;
-      if (selectedVoiceId.startsWith('cloud:')) {
-        pill.textContent = '✨ 已啟用雲端自然真人女聲（電腦與 iPad 一致）';
-        pill.style.background = '#E5F6EA';
-      } else {
-        pill.textContent = '💻 目前使用本機系統離線語音';
-        pill.style.background = '#E6F1FA';
-      }
+      if (pill && statusText) pill.textContent = statusText;
     }
 
     if ('speechSynthesis' in window) {
@@ -1566,7 +1764,22 @@
       if (icon) icon.classList.remove('speaking-wave');
     }
 
-    function speakWithSystemFallback(text, onDone) {
+    function pickBestFemaleSystemVoice() {
+      if (!systemVoices.length) populateVoices();
+      if (selectedVoiceId.startsWith('sys:')) {
+        const targetURI = selectedVoiceId.slice(4);
+        const exact = systemVoices.find(v => v.voiceURI === targetURI);
+        if (exact) return exact;
+      }
+      // 優先找 Zira / Jenny / Aria / Samantha / Nicky 等女聲，避開 David 男聲
+      const female = systemVoices.find(v => {
+        const n = v.name.toLowerCase();
+        return !MALE_OR_LOW_KEYWORDS.some(m => n.includes(m));
+      });
+      return female || systemVoices[0];
+    }
+
+    function speakWithSystemVoice(text, overridePitch, overrideRate, onDone) {
       if (!('speechSynthesis' in window)) {
         if (onDone) onDone();
         return;
@@ -1577,14 +1790,15 @@
       setTimeout(() => {
         const utter = new SpeechSynthesisUtterance(text);
         utter.lang = 'en-US';
-        utter.pitch = Math.min(1.6, voicePitch + 0.15);
-        utter.rate = voiceRate;
-        utter.volume = 1.0;
-
-        if (!systemVoices.length) populateVoices();
-        const targetURI = selectedVoiceId.startsWith('sys:') ? selectedVoiceId.slice(4) : '';
-        const chosen = systemVoices.find(v => v.voiceURI === targetURI) || systemVoices[0];
+        const chosen = pickBestFemaleSystemVoice();
         if (chosen) utter.voice = chosen;
+
+        // 若本機只剩男聲（例如 David），自動再額外拉高 pitch 補償
+        const isLikelyMale = chosen && MALE_OR_LOW_KEYWORDS.some(m => chosen.name.toLowerCase().includes(m));
+        const baseP = overridePitch || voicePitch;
+        utter.pitch = Math.min(1.8, isLikelyMale ? baseP + 0.35 : baseP);
+        utter.rate = overrideRate || voiceRate;
+        utter.volume = 1.0;
 
         utter.onend = () => {
           if (icon) icon.classList.remove('speaking-wave');
@@ -1595,16 +1809,15 @@
           if (onDone) onDone();
         };
         window.speechSynthesis.speak(utter);
-      }, 45);
+      }, 40);
     }
 
     async function speakWithCloudNeural(text, teacher, onDone) {
       const icon = document.getElementById('speakerIcon');
       if (icon) icon.classList.add('speaking-wave');
 
-      const pitchHzOffset = Math.round((voicePitch - 1.15) * 45);
-      const baseHz = parseInt(teacher.pitch, 10) || 12;
-      const finalHz = `${baseHz + pitchHzOffset >= 0 ? '+' : ''}${baseHz + pitchHzOffset}Hz`;
+      const pitchHzOffset = Math.round((voicePitch - 1.22) * 50);
+      const finalHz = `${teacher.basePitchHz + pitchHzOffset >= 0 ? '+' : ''}${teacher.basePitchHz + pitchHzOffset}Hz`;
       const ratePct = `${Math.round((voiceRate - 1.0) * 100)}%`;
       const cacheKey = `${teacher.voice}|${finalHz}|${ratePct}|${text}`;
 
@@ -1618,12 +1831,12 @@
             p: finalHz
           });
           const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), 3800);
+          const timer = setTimeout(() => controller.abort(), 3200);
           const res = await fetch(`https://tts.travisvn.com/api/tts?${params.toString()}`, {
             signal: controller.signal
           });
           clearTimeout(timer);
-          if (!res.ok) throw new Error('TTS HTTP ' + res.status);
+          if (!res.ok) throw new Error('HTTP ' + res.status);
           const blob = await res.blob();
           if (!blob || blob.size < 200) throw new Error('Empty audio');
           blobUrl = URL.createObjectURL(blob);
@@ -1632,17 +1845,20 @@
 
         const audio = new Audio(blobUrl);
         currentCloudAudio = audio;
+        updateEngineBadge(`☁️ 雲端自然女聲：${teacher.voice.replace('en-US-', '').replace('Neural', '')}`);
         audio.onended = () => {
           if (icon) icon.classList.remove('speaking-wave');
           if (onDone) onDone();
         };
         audio.onerror = () => {
           if (icon) icon.classList.remove('speaking-wave');
-          speakWithSystemFallback(text, onDone);
+          speakWithSystemVoice(text, teacher.pitchMult, teacher.rate, onDone);
         };
         await audio.play();
       } catch (err) {
-        speakWithSystemFallback(text, onDone);
+        // 若網路阻擋外部 TTS，仍會套用該位老師專屬的 pitchMult 與 rate，確保切換不同老師時音色明顯不同！
+        updateEngineBadge(`💻 本機調校聲線（音調 ${teacher.pitchMult}）`);
+        speakWithSystemVoice(text, teacher.pitchMult, teacher.rate, onDone);
       }
     }
 
@@ -1653,8 +1869,16 @@
       if (selectedVoiceId.startsWith('cloud:')) {
         const teacher = CLOUD_TEACHERS.find(t => t.id === selectedVoiceId) || CLOUD_TEACHERS[0];
         speakWithCloudNeural(text, teacher, onDone);
+      } else if (selectedVoiceId === 'preset:cheerful') {
+        updateEngineBadge('🌟 活潑高音小老師（音調 1.45）');
+        speakWithSystemVoice(text, 1.45, 0.98, onDone);
+      } else if (selectedVoiceId === 'preset:sweet') {
+        updateEngineBadge('🌸 溫柔甜美大姐姐（音調 1.25）');
+        speakWithSystemVoice(text, 1.25, 0.90, onDone);
       } else {
-        speakWithSystemFallback(text, onDone);
+        const chosen = pickBestFemaleSystemVoice();
+        updateEngineBadge(`💻 系統語音：${chosen ? chosen.name : '預設'}`);
+        speakWithSystemVoice(text, voicePitch, voiceRate, onDone);
       }
     }
 
@@ -1685,77 +1909,55 @@
       const sel = document.getElementById('voiceSelect');
       if (sel && sel.value) {
         selectedVoiceId = sel.value;
-        localStorage.setItem('story_voice_id_v2', selectedVoiceId);
+        localStorage.setItem('story_voice_id_v3', selectedVoiceId);
       }
-      localStorage.setItem('story_voice_pitch_v2', String(voicePitch));
-      localStorage.setItem('story_voice_rate_v2', String(voiceRate));
-      updateEngineBadge();
+      localStorage.setItem('story_voice_pitch_v3', String(voicePitch));
+      localStorage.setItem('story_voice_rate_v3', String(voiceRate));
+    }
+
+    // 切換選單時立刻自動試聽，馬上感受差異
+    function onVoiceChanged() {
+      saveVoicePrefs();
+      if (selectedVoiceId.startsWith('cloud:')) {
+        const t = CLOUD_TEACHERS.find(x => x.id === selectedVoiceId);
+        if (t) {
+          voicePitch = t.pitchMult;
+          voiceRate = t.rate;
+          document.getElementById('pitchRange').value = voicePitch;
+          document.getElementById('pitchVal').textContent = voicePitch.toFixed(2);
+          document.getElementById('rateRange').value = voiceRate;
+          document.getElementById('rateVal').textContent = voiceRate.toFixed(2);
+          saveVoicePrefs();
+        }
+      } else if (selectedVoiceId === 'preset:cheerful') {
+        voicePitch = 1.45; voiceRate = 0.98;
+        document.getElementById('pitchRange').value = voicePitch;
+        document.getElementById('pitchVal').textContent = '1.45';
+        saveVoicePrefs();
+      } else if (selectedVoiceId === 'preset:sweet') {
+        voicePitch = 1.25; voiceRate = 0.90;
+        document.getElementById('pitchRange').value = voicePitch;
+        document.getElementById('pitchVal').textContent = '1.25';
+        saveVoicePrefs();
+      }
+      testTeacherVoice();
     }
 
     function testTeacherVoice() {
       saveVoicePrefs();
-      speakText("Hi sweetie! Let's play with 5 cute kittens!");
+      speakText("Hi sweetie! I play with 5 cute kittens!");
     }
 
-    function preloadBookAudio() {
-      if (!selectedVoiceId.startsWith('cloud:')) return;
-      const teacher = CLOUD_TEACHERS.find(t => t.id === selectedVoiceId) || CLOUD_TEACHERS[0];
-      const phrases = [
-        ...ANIMAL_ITEMS.map(i => i.word),
-        ...ANIMAL_ITEMS.map(i => i.sentence),
-        '1', '2', '3', '4', '5',
-        'I', 'play', 'with'
-      ];
-      phrases.forEach((txt, idx) => {
-        setTimeout(() => {
-          const pitchHzOffset = Math.round((voicePitch - 1.15) * 45);
-          const baseHz = parseInt(teacher.pitch, 10) || 12;
-          const finalHz = `${baseHz + pitchHzOffset >= 0 ? '+' : ''}${baseHz + pitchHzOffset}Hz`;
-          const ratePct = `${Math.round((voiceRate - 1.0) * 100)}%`;
-          const cacheKey = `${teacher.voice}|${finalHz}|${ratePct}|${txt}`;
-          if (audioBlobCache.has(cacheKey)) return;
-          const params = new URLSearchParams({ t: txt, v: teacher.voice, r: ratePct, p: finalHz });
-          fetch(`https://tts.travisvn.com/api/tts?${params.toString()}`)
-            .then(r => r.ok ? r.blob() : null)
-            .then(b => { if (b && b.size >= 200) audioBlobCache.set(cacheKey, URL.createObjectURL(b)); })
-            .catch(() => {});
-        }, idx * 240);
-      });
-    }
-
-    /* ================= 完讀貼紙收集冊系統 ================= */
-    function loadStickers() {
-      try {
-        const list = JSON.parse(localStorage.getItem('story_completed_books') || '[]');
-        document.getElementById('stickerCountDisplay').textContent = `🐻 ${list.length} 枚`;
-        list.forEach(bookId => {
-          const badge = document.getElementById(`sticker-${bookId}`);
-          if (badge) badge.classList.remove('hidden');
-        });
-      } catch (e) {}
-    }
-
-    function markBookCompleted(bookId) {
-      try {
-        const list = JSON.parse(localStorage.getItem('story_completed_books') || '[]');
-        if (!list.includes(bookId)) {
-          list.push(bookId);
-          localStorage.setItem('story_completed_books', JSON.stringify(list));
-        }
-        loadStickers();
-      } catch (e) {}
-    }
-
-    /* ================= 繪本資料庫（含單複數與互動玩具） ================= */
+    /* ================= 4. 繪本資料庫 ================= */
     const ANIMAL_ITEMS = [
-      { id: 'chick',   singular: 'chick',  plural: 'chicks',  word: 'chick',   count: 1, emoji: '🐤', toy: '🌾', toyName: '玉米粒', sentence: 'I play with 1 chick.' },
-      { id: 'puppies', singular: 'puppy',  plural: 'puppies', word: 'puppies', count: 2, emoji: '🐶', toy: '🦴', toyName: '小骨頭', sentence: 'I play with 2 puppies.' },
-      { id: 'lambs',   singular: 'lamb',   plural: 'lambs',   word: 'lambs',   count: 3, emoji: '🐑', toy: '🍀', toyName: '四葉草', sentence: 'I play with 3 lambs.' },
-      { id: 'bunnies', singular: 'bunny',  plural: 'bunnies', word: 'bunnies', count: 4, emoji: '🐰', toy: '🥕', toyName: '紅蘿蔔', sentence: 'I play with 4 bunnies.' },
-      { id: 'kittens', singular: 'kitten', plural: 'kittens', word: 'kittens', count: 5, emoji: '🐱', toy: '🧶', toyName: '毛線球', sentence: 'I play with 5 kittens.' }
+      { id: 'chick',   singular: 'chick',  plural: 'chicks',  word: 'chick',   count: 1, emoji: '🐤', toy: '🌾', sentence: 'I play with 1 chick.' },
+      { id: 'puppies', singular: 'puppy',  plural: 'puppies', word: 'puppies', count: 2, emoji: '🐶', toy: '🦴', sentence: 'I play with 2 puppies.' },
+      { id: 'lambs',   singular: 'lamb',   plural: 'lambs',   word: 'lambs',   count: 3, emoji: '🐑', toy: '🍀', sentence: 'I play with 3 lambs.' },
+      { id: 'bunnies', singular: 'bunny',  plural: 'bunnies', word: 'bunnies', count: 4, emoji: '🐰', toy: '🥕', sentence: 'I play with 4 bunnies.' },
+      { id: 'kittens', singular: 'kitten', plural: 'kittens', word: 'kittens', count: 5, emoji: '🐱', toy: '🧶', sentence: 'I play with 5 kittens.' }
     ];
 
-    /* ================= 遊戲狀態管理 ================= */
+    /* ================= 5. 遊戲狀態與 5 大互動關卡 ================= */
     let currentBookId = 'animal-babies';
     let currentStage = 1;
     let questionQueue = [];
@@ -1763,17 +1965,10 @@
     let currentPromptSpeech = '';
     let isLocked = false;
 
-    // 關卡 1 狀態（翻翻卡）
     let flippedCards = [];
     let matchedPairs = 0;
-
-    // 關卡 2 狀態（點草叢召喚數數）
     let spawnedAnimals = [];
-
-    // 關卡 4 狀態（句子小火車）
     let trainProgress = [];
-
-    // 關卡 5 狀態（自由繪本創造器）
     let makerCount = 3;
     let makerAnimalId = 'kittens';
 
@@ -1800,7 +1995,7 @@
 
     function goHome() {
       stopAllSpeech();
-      loadStickers();
+      refreshLibraryUI();
       document.getElementById('gameView').classList.add('hidden');
       document.getElementById('libraryView').classList.remove('hidden');
       document.getElementById('homeBtn').classList.add('hidden');
@@ -1809,7 +2004,6 @@
     function startBook(bookId) {
       currentBookId = bookId;
       unlockAudio();
-      preloadBookAudio();
       document.getElementById('libraryView').classList.add('hidden');
       document.getElementById('gameView').classList.remove('hidden');
       document.getElementById('homeBtn').classList.remove('hidden');
@@ -1824,11 +2018,14 @@
       document.getElementById('starsBar').textContent = str;
     }
 
-    function updateStageNav(stage) {
+    function refreshStageDotsUI() {
+      const data = getProfileData();
+      const completedStages = (data.books[currentBookId] && data.books[currentBookId].stages) || [];
       const btns = document.querySelectorAll('#stageDots .stage-dot-btn');
       btns.forEach((b, idx) => {
-        if (idx + 1 === stage) b.classList.add('active');
-        else b.classList.remove('active');
+        const stg = idx + 1;
+        b.classList.toggle('active', stg === currentStage);
+        b.classList.toggle('done', completedStages.includes(stg));
       });
     }
 
@@ -1843,34 +2040,29 @@
       currentQIndex = 0;
       isLocked = false;
       document.getElementById('helperFeedback').textContent = '';
-      updateStageNav(stage);
+      refreshStageDotsUI();
 
       if (stage === 1) {
-        // 互動 1：躲貓貓翻翻卡（3 組 6 張牌，適合 4.5 歲記憶負荷）
         document.getElementById('promptTitle').textContent = '翻翻卡躲貓貓：幫動物找一樣的好朋友！';
         document.getElementById('replayBtn').classList.add('hidden');
         renderStage1Memory();
       } else if (stage === 2) {
-        // 互動 2：點草叢一隻隻把動物叫出來數數
         document.getElementById('promptTitle').textContent = '聽句子，點草叢把動物一隻一隻叫出來！';
         document.getElementById('replayBtn').classList.remove('hidden');
         questionQueue = shuffle(ANIMAL_ITEMS).slice(0, 3);
         renderStage2TapSpawn();
       } else if (stage === 3) {
-        // 互動 3：送玩具給動物朋友（點擊或拖曳）
         document.getElementById('promptTitle').textContent = '聽聽看要跟誰玩，把玩具送給牠！';
         document.getElementById('replayBtn').classList.remove('hidden');
         questionQueue = shuffle(ANIMAL_ITEMS).slice(0, 3);
         renderStage3Playdate();
       } else if (stage === 4) {
-        // 互動 4：Sight Words 句子小火車
         document.getElementById('promptTitle').textContent = '照順序點車廂，拼出 I play with！';
         document.getElementById('replayBtn').classList.remove('hidden');
         questionQueue = shuffle(ANIMAL_ITEMS).slice(0, 3);
         renderStage4SentenceTrain();
       } else {
-        // 互動 5：過關獎勵 · 自由繪本創造器
-        markBookCompleted(currentBookId);
+        recordStageCompleted(currentBookId, 5);
         document.getElementById('promptTitle').textContent = '🐻 小作家時間！選數字和動物，做出你的繪本頁：';
         document.getElementById('replayBtn').classList.add('hidden');
         updateStars(5, 5);
@@ -1878,9 +2070,7 @@
       }
     }
 
-    /* =====================================================================
-       第 1 關：躲貓貓翻翻卡（3 組配對，翻開自動念英文單字）
-       ===================================================================== */
+    /* ---------- 第 1 關：翻翻卡躲貓貓 ---------- */
     function renderStage1Memory() {
       flippedCards = [];
       matchedPairs = 0;
@@ -1893,10 +2083,9 @@
       const grid = document.createElement('div');
       grid.className = 'memory-grid';
 
-      deck.forEach((item, idx) => {
+      deck.forEach(item => {
         const card = document.createElement('div');
         card.className = 'flip-card';
-        card.dataset.id = item.id;
         card.innerHTML = `
           <div class="flip-inner">
             <div class="flip-front">🐻</div>
@@ -1928,6 +2117,7 @@
                 isLocked = false;
 
                 if (matchedPairs === 3) {
+                  recordStageCompleted(currentBookId, 1);
                   playStageFanfare();
                   setTimeout(() => startStage(2), 1100);
                 }
@@ -1952,9 +2142,7 @@
       container.appendChild(grid);
     }
 
-    /* =====================================================================
-       第 2 關：點草叢把動物一隻一隻叫出來（Tap-to-Count & Spawn）
-       ===================================================================== */
+    /* ---------- 第 2 關：點草叢召喚一隻隻數數 ---------- */
     function renderStage2TapSpawn() {
       isLocked = false;
       spawnedAnimals = [];
@@ -2036,6 +2224,7 @@
               if (currentQIndex < questionQueue.length) {
                 renderStage2TapSpawn();
               } else {
+                recordStageCompleted(currentBookId, 2);
                 playStageFanfare();
                 setTimeout(() => startStage(3), 750);
               }
@@ -2054,9 +2243,7 @@
       setTimeout(() => speakText(currentPromptSpeech), 250);
     }
 
-    /* =====================================================================
-       第 3 關：送玩具給動物朋友（支援 iPad 點擊送禮與手指拖曳）
-       ===================================================================== */
+    /* ---------- 第 3 關：送玩具給動物朋友 ---------- */
     function renderStage3Playdate() {
       isLocked = false;
       updateStars(currentQIndex, questionQueue.length);
@@ -2112,6 +2299,7 @@
                   if (currentQIndex < questionQueue.length) {
                     renderStage3Playdate();
                   } else {
+                    recordStageCompleted(currentBookId, 3);
                     playStageFanfare();
                     setTimeout(() => startStage(4), 700);
                   }
@@ -2144,9 +2332,7 @@
       setTimeout(() => speakText(currentPromptSpeech), 250);
     }
 
-    /* =====================================================================
-       第 4 關：Sight Words 句子小火車 (I -> play -> with)
-       ===================================================================== */
+    /* ---------- 第 4 關：Sight Words 句子小火車 ---------- */
     function renderStage4SentenceTrain() {
       isLocked = false;
       updateStars(currentQIndex, questionQueue.length);
@@ -2202,6 +2388,7 @@
                     if (currentQIndex < questionQueue.length) {
                       renderStage4SentenceTrain();
                     } else {
+                      recordStageCompleted(currentBookId, 4);
                       playStageFanfare();
                       setTimeout(() => startStage(5), 650);
                     }
@@ -2222,9 +2409,7 @@
       setTimeout(() => speakText(currentPromptSpeech), 250);
     }
 
-    /* =====================================================================
-       第 5 關：過關獎勵 · 自由繪本創造器（任意搭配 1~5 與 5 種動物）
-       ===================================================================== */
+    /* ---------- 第 5 關：自由繪本創造器 ---------- */
     function renderStage5StoryMaker() {
       const container = document.getElementById('stageContent');
       container.innerHTML = `
@@ -2283,7 +2468,6 @@
       });
 
       document.getElementById('makerReadBtn').onclick = () => updateMakerPreview(true);
-
       updateMakerPreview(true);
     }
 
@@ -2312,7 +2496,7 @@
       }
     }
 
-    loadStickers();
+    refreshLibraryUI();
 
     (function checkInAppBrowser() {
       const ua = navigator.userAgent || '';
