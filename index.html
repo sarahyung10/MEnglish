@@ -7,6 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>Little Bear's Reading Corner</title>
   <link rel="preload" as="image" href="images/JYSW_09_cover_animal_babies.jpeg">
+  <link rel="preload" as="image" href="images/dear-santa.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
@@ -24,6 +25,7 @@
       --sky: #65A4D8;
       --honey: #F6C556;
       --blush: #F394B8;
+      --crimson: #D9483B;
       --border-soft: 2.5px solid #4A3C31;
       --shadow-paper: 0 8px 20px rgba(74, 60, 49, 0.10), 0 3px 0 #4A3C31;
       --shadow-pill: 0 4px 0 #4A3C31;
@@ -110,6 +112,7 @@
     .soft-btn.sky { background: var(--sky); color: #fff; }
     .soft-btn.honey { background: var(--honey); }
     .soft-btn.blush { background: var(--blush); color: #fff; }
+    .soft-btn.crimson { background: var(--crimson); color: #fff; }
 
     main {
       max-width: 1000px;
@@ -275,8 +278,8 @@
 
     .bookmark-tab.active[data-filter="all"] { background: var(--honey); }
     .bookmark-tab.active[data-filter="jy-sight"] { background: var(--coral); color: #fff; }
+    .bookmark-tab.active[data-filter="christmas"] { background: var(--crimson); color: #fff; }
     .bookmark-tab.active[data-filter="jy-phonics"] { background: var(--sage); color: #fff; }
-    .bookmark-tab.active[data-filter="ort"] { background: var(--sky); color: #fff; }
 
     /* ================= 原木繪本展示架 ================= */
     .bookshelf-unit {
@@ -376,6 +379,11 @@
       margin-bottom: 4px;
     }
 
+    .series-ribbon.xmas {
+      background: #FDE4E1;
+      color: #A6261B;
+    }
+
     .book-title {
       font-size: 1.3rem;
       font-weight: 900;
@@ -405,7 +413,7 @@
       border-radius: 0 0 26px 26px;
     }
 
-    /* ================= 攤開的跨頁精裝繪本 5 合 1 互動舞台 ================= */
+    /* ================= 攤開的跨頁精裝繪本互動舞台 ================= */
     .open-book-spread {
       background: var(--bg-paper);
       border: var(--border-soft);
@@ -522,7 +530,7 @@
       to { transform: scale(1.25); }
     }
 
-    /* ================= 手繪繪本風動物 SVG 插畫樣式 ================= */
+    /* ================= 手繪繪本風 SVG 插畫通用樣式 ================= */
     .animal-svg-unit {
       display: inline-flex;
       align-items: center;
@@ -550,16 +558,7 @@
       gap: 3px;
     }
 
-    .toy-svg-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 34px;
-      height: 34px;
-      vertical-align: middle;
-    }
-
-    /* ================= 互動遊戲 1：躲貓貓翻翻卡 ================= */
+    /* ================= 共用：翻翻卡 / 拆禮物翻翻樂 ================= */
     .memory-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -617,7 +616,7 @@
       animation: popWin 0.45s ease;
     }
 
-    /* ================= 互動遊戲 2：點草叢召喚一隻隻數數 ================= */
+    /* ================= 《Animal Babies》第 2 關：點草叢數數 ================= */
     .meadow-stage {
       max-width: 680px;
       margin: 0 auto;
@@ -711,7 +710,7 @@
       box-shadow: 0 1px 0 #4A3C31;
     }
 
-    /* ================= 互動遊戲 3：送玩具給動物朋友 ================= */
+    /* ================= 《Animal Babies》第 3 關 & 《Dear Santa》第 2 關卡片 ================= */
     .playdate-arena {
       max-width: 680px;
       margin: 0 auto;
@@ -801,7 +800,7 @@
       animation: hopIn 0.35s ease;
     }
 
-    /* ================= 互動遊戲 4：Sight Words 句子小火車 ================= */
+    /* ================= 共用：句子小火車 Word Train ================= */
     .train-track {
       display: flex;
       flex-wrap: wrap;
@@ -813,21 +812,21 @@
       border-radius: 24px;
       padding: 18px 14px;
       margin: 8px auto 18px;
-      max-width: 720px;
+      max-width: 740px;
       min-height: 106px;
     }
 
     .train-slot {
-      min-width: 94px;
-      height: 64px;
-      padding: 0 16px;
+      min-width: 84px;
+      height: 60px;
+      padding: 0 14px;
       background: #FFFDF9;
       border: 2.5px dashed rgba(74, 60, 49, 0.4);
       border-radius: 18px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.5rem;
+      font-size: 1.38rem;
       font-weight: 800;
     }
 
@@ -845,7 +844,7 @@
       border: 2.5px solid #4A3C31;
       border-radius: 18px;
       padding: 8px 16px;
-      font-size: 1.32rem;
+      font-size: 1.28rem;
       font-weight: 800;
       box-shadow: 0 3px 0 #4A3C31;
     }
@@ -854,7 +853,7 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 14px;
+      gap: 12px;
       margin-top: 8px;
     }
 
@@ -863,8 +862,8 @@
       color: #fff;
       border: var(--border-soft);
       border-radius: 20px;
-      padding: 13px 28px;
-      font-size: 1.58rem;
+      padding: 12px 24px;
+      font-size: 1.48rem;
       font-weight: 800;
       box-shadow: var(--shadow-pill);
       cursor: pointer;
@@ -880,7 +879,7 @@
       pointer-events: none;
     }
 
-    /* ================= 互動遊戲 5：泡泡派對（聽聲辨位戳泡泡） ================= */
+    /* ================= 共用：泡泡派對 / 雪花球聽音辨物 ================= */
     .bubble-arena {
       max-width: 680px;
       margin: 0 auto;
@@ -892,6 +891,10 @@
       position: relative;
       overflow: hidden;
       box-shadow: inset 0 -6px 0 rgba(101, 164, 216, 0.2);
+    }
+
+    .bubble-arena.christmas-sky {
+      background: linear-gradient(180deg, #274472 0%, #41729F 65%, #E8F4F8 100%);
     }
 
     .bubble-node {
@@ -949,21 +952,6 @@
       0% { transform: scale(1); opacity: 1; }
       50% { transform: scale(1.32); opacity: 0.9; }
       100% { transform: scale(0.1); opacity: 0; }
-    }
-
-    .bubble-animals-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      padding: 8px;
-      font-size: 2.15rem;
-      line-height: 1.05;
-    }
-
-    .bubble-animals-wrap.many {
-      font-size: 1.72rem;
     }
 
     /* ================= 故事屋大門密碼鎖 ================= */
@@ -1049,7 +1037,7 @@
       font-size: 1.05rem;
     }
 
-    /* ================= 第 6 關：小熊回音跟讀機 ================= */
+    /* ================= 共用：小熊回音跟讀機 ================= */
     .echo-studio-box {
       max-width: 640px;
       margin: 0 auto;
@@ -1079,7 +1067,7 @@
       border: 2.5px solid #4A3C31;
       border-radius: 999px;
       padding: 8px 20px;
-      font-size: clamp(1.2rem, 3.5vw, 1.55rem);
+      font-size: clamp(1.08rem, 3.2vw, 1.42rem);
       font-weight: 900;
       color: var(--ink);
       box-shadow: 0 3px 0 #4A3C31;
@@ -1394,8 +1382,8 @@
       <div class="bookmark-tabs">
         <button class="bookmark-tab active" data-filter="all" onclick="filterBooks('all', this)">📚 All Books</button>
         <button class="bookmark-tab" data-filter="jy-sight" onclick="filterBooks('jy-sight', this)">⭐ JY Sight Word Readers</button>
+        <button class="bookmark-tab" data-filter="christmas" onclick="filterBooks('christmas', this)">🎄 Christmas Books</button>
         <button class="bookmark-tab" data-filter="jy-phonics" onclick="filterBooks('jy-phonics', this)">🔤 JY Phonics Readers</button>
-        <button class="bookmark-tab" data-filter="ort" onclick="filterBooks('ort', this)">🐶 Oxford Reading Tree</button>
       </div>
 
       <!-- 原木繪本展示書架 -->
@@ -1411,6 +1399,18 @@
             <div class="book-title">Animal Babies</div>
             <div class="book-progress-row" id="progress-animal-babies">Progress: 0 / 6 Stages</div>
             <button class="soft-btn coral" style="width:100%" onclick="startBook('animal-babies')">📖 Open Book</button>
+          </div>
+
+          <!-- Book 2: Dear Santa (Rod Campbell) -->
+          <div class="hardcover-book" data-series="christmas">
+            <div class="book-cover-frame">
+              <div id="sticker-dear-santa" class="completed-sticker hidden">🐻 Completed!</div>
+              <img src="images/dear-santa.jpg" alt="Dear Santa" decoding="async" onload="this.classList.add('loaded')" onerror="this.style.opacity=1">
+            </div>
+            <span class="series-ribbon xmas">🎄 Christmas · Rod Campbell</span>
+            <div class="book-title">Dear Santa</div>
+            <div class="book-progress-row" id="progress-dear-santa">Progress: 0 / 5 Stages</div>
+            <button class="soft-btn crimson" style="width:100%" onclick="startBook('dear-santa')">🎁 Open Book</button>
           </div>
 
           <!-- 預留擴充卡片 1 -->
@@ -1434,35 +1434,17 @@
             <div class="book-progress-row">Coming to the shelf soon</div>
             <button class="soft-btn" style="width:100%;opacity:0.65;" disabled>Coming Soon</button>
           </div>
-
-          <!-- 預留擴充卡片 3 -->
-          <div class="hardcover-book coming-soon" data-series="ort">
-            <div class="book-cover-frame" style="display:flex;align-items:center;justify-content:center;background:#E6F1FA;font-size:3.6rem;">
-              🐶
-            </div>
-            <span class="series-ribbon" style="background:#DCECF9;">Oxford Reading Tree</span>
-            <div class="book-title">Oxford Story</div>
-            <div class="book-progress-row">Coming to the shelf soon</div>
-            <button class="soft-btn" style="width:100%;opacity:0.65;" disabled>Coming Soon</button>
-          </div>
         </div>
         <div class="wood-plank"></div>
       </div>
     </section>
 
-    <!-- ================= 攤開精裝繪本 5 合 1 互動遊戲舞台 ================= -->
+    <!-- ================= 攤開精裝繪本互動遊戲舞台 ================= -->
     <section id="gameView" class="hidden">
       <div class="open-book-spread">
         <div>
           <div class="stage-nav-bar">
-            <div class="stage-dots" id="stageDots">
-              <button class="stage-dot-btn active" onclick="startStage(1)">1. Flip Cards</button>
-              <button class="stage-dot-btn" onclick="startStage(2)">2. Count</button>
-              <button class="stage-dot-btn" onclick="startStage(3)">3. Playdate</button>
-              <button class="stage-dot-btn" onclick="startStage(4)">4. Word Train</button>
-              <button class="stage-dot-btn" onclick="startStage(5)">5. Bubbles</button>
-              <button class="stage-dot-btn" onclick="startStage(6)">6. Echo Mic</button>
-            </div>
+            <div class="stage-dots" id="stageDots"></div>
             <div class="stars-bar" id="starsBar">☆☆☆</div>
           </div>
 
@@ -1553,11 +1535,6 @@
   </div>
 
   <script>
-    /* ================= 1. 多角色本機進度隔離系統 ================= */
-    let activeProfile = localStorage.getItem('story_active_profile') || 'kid';
-    let parentPin = localStorage.getItem('story_parent_pin') || '';
-    const TOTAL_STAGES = 6;
-
     /* ================= 0. 故事屋入口通行密碼設定（未來想取消只要把 true 改成 false） ================= */
     const REQUIRE_ENTRY_PIN = true;
     const ENTRY_PIN_CODE = '0623';
@@ -1615,8 +1592,25 @@
       updateGateDots();
     }
 
+    /* ================= 1. 多角色本機進度隔離系統 ================= */
+    let activeProfile = localStorage.getItem('story_active_profile') || 'kid';
+    let parentPin = localStorage.getItem('story_parent_pin') || '';
+
+    const BOOKS_META = {
+      'animal-babies': {
+        title: 'Animal Babies',
+        totalStages: 6,
+        stageLabels: ['1. Flip Cards', '2. Count', '3. Playdate', '4. Word Train', '5. Bubbles', '6. Echo Mic']
+      },
+      'dear-santa': {
+        title: 'Dear Santa',
+        totalStages: 5,
+        stageLabels: ['1. Unwrap Gift', '2. Santa Clues', '3. Snow Globes', '4. Word Train', '5. Echo Mic']
+      }
+    };
+
     function getStorageKey() {
-      return `story_progress_v3_${activeProfile}`;
+      return `story_progress_v4_${activeProfile}`;
     }
 
     function getProfileData() {
@@ -1635,6 +1629,7 @@
 
     function recordStageCompleted(bookId, stageNum) {
       const data = getProfileData();
+      const meta = BOOKS_META[bookId];
       if (!data.books[bookId]) {
         data.books[bookId] = { stages: [], completed: false, updatedAt: '' };
       }
@@ -1642,7 +1637,7 @@
         data.books[bookId].stages.push(stageNum);
         data.books[bookId].stages.sort((a, b) => a - b);
       }
-      if (data.books[bookId].stages.length >= TOTAL_STAGES) {
+      if (meta && data.books[bookId].stages.length >= meta.totalStages) {
         data.books[bookId].completed = true;
       }
       data.books[bookId].updatedAt = new Date().toLocaleDateString('zh-TW');
@@ -1667,38 +1662,40 @@
       } else {
         pillBtn.className = 'profile-pill-btn guest-mode';
         badgeText.textContent = '🎈 Guest Play';
-        document.getElementById('nookWelcomeTitle').textContent = 'Welcome to Little Bear\'s Corner (Guest)';
+        document.getElementById('nookWelcomeTitle').textContent = 'Welcome to Little Bear's Corner (Guest)';
         document.getElementById('nookWelcomeSub').textContent =
           'Currently in "🎈 Guest Play Mode" — have fun exploring without changing My Progress!';
         document.getElementById('stickerCountLabel').textContent = 'Guest Stickers';
       }
 
-      const bookInfo = data.books['animal-babies'] || { stages: [], completed: false };
       const completedBooksCount = Object.values(data.books).filter(b => b.completed).length;
       document.getElementById('stickerCountDisplay').textContent = `🐻 ${completedBooksCount}`;
 
-      const stickerEl = document.getElementById('sticker-animal-babies');
-      if (stickerEl) {
-        if (bookInfo.completed) stickerEl.classList.remove('hidden');
-        else stickerEl.classList.add('hidden');
-      }
-
-      const progRow = document.getElementById('progress-animal-babies');
-      if (progRow) {
-        const doneCnt = bookInfo.stages ? bookInfo.stages.length : 0;
-        progRow.textContent = doneCnt > 0
-          ? `Completed: ${doneCnt} / ${TOTAL_STAGES} Stages ⭐`
-          : `Progress: 0 / ${TOTAL_STAGES} Stages`;
-      }
+      Object.keys(BOOKS_META).forEach(bookId => {
+        const meta = BOOKS_META[bookId];
+        const bookInfo = data.books[bookId] || { stages: [], completed: false };
+        const stickerEl = document.getElementById(`sticker-${bookId}`);
+        if (stickerEl) {
+          if (bookInfo.completed) stickerEl.classList.remove('hidden');
+          else stickerEl.classList.add('hidden');
+        }
+        const progRow = document.getElementById(`progress-${bookId}`);
+        if (progRow) {
+          const doneCnt = bookInfo.stages ? bookInfo.stages.length : 0;
+          progRow.textContent = doneCnt > 0
+            ? `Completed: ${doneCnt} / ${meta.totalStages} Stages ⭐`
+            : `Progress: 0 / ${meta.totalStages} Stages`;
+        }
+      });
     }
 
     function openProfileModal() {
       document.getElementById('pinInput').value = parentPin;
-      const kidData = JSON.parse(localStorage.getItem('story_progress_v3_kid') || '{"books":{}}');
-      const kidBook = kidData.books['animal-babies'];
-      const doneCnt = kidBook && kidBook.stages ? kidBook.stages.length : 0;
+      const kidData = JSON.parse(localStorage.getItem('story_progress_v4_kid') || '{"books":{}}');
+      const abDone = (kidData.books['animal-babies'] && kidData.books['animal-babies'].stages.length) || 0;
+      const dsDone = (kidData.books['dear-santa'] && kidData.books['dear-santa'].stages.length) || 0;
       document.getElementById('kidSummaryText').textContent =
-        `Animal Babies: ${doneCnt} / ${TOTAL_STAGES} Stages done`;
+        `Animal Babies (${abDone}/6) · Dear Santa (${dsDone}/5)`;
 
       document.getElementById('profileCardKid').classList.toggle('active-profile', activeProfile === 'kid');
       document.getElementById('profileCardGuest').classList.toggle('active-profile', activeProfile === 'guest');
@@ -1748,7 +1745,7 @@
       }
     }
 
-    /* ================= 2. 音訊、清脆音效與可愛動物叫聲引擎 ================= */
+    /* ================= 2. 音訊、清脆音效與可愛動物/禮物音效引擎 ================= */
     let audioCtx = null;
     let currentMp3Audio = null;
 
@@ -1784,7 +1781,6 @@
       });
     }
 
-    // 戳破泡泡「啵！」清脆音效
     function playBubblePopSound() {
       unlockAudio();
       if (!audioCtx) return;
@@ -1882,10 +1878,19 @@
         gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
         osc.connect(gain); gain.connect(audioCtx.destination);
         osc.start(now); osc.stop(now + 0.35);
+      } else if (animalId === 'trumpet') {
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(466.16, now);
+        osc.frequency.setValueAtTime(587.33, now + 0.12);
+        osc.frequency.setValueAtTime(698.46, now + 0.24);
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(now); osc.stop(now + 0.46);
       } else {
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(480, now);
-        osc.frequency.exponentialRampToValueAtTime(920, now + 0.16);
+        osc.frequency.setValueAtTime(580, now);
+        osc.frequency.exponentialRampToValueAtTime(980, now + 0.16);
         gain.gain.setValueAtTime(0.2, now);
         gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
         osc.connect(gain); gain.connect(audioCtx.destination);
@@ -1936,12 +1941,13 @@
       });
     }
 
-    /* ================= 3. 純本地 MP3 語音引擎（預載快取＋重試，杜絕成年女聲混入） ================= */
+    /* ================= 3. 純本地 MP3 語音引擎（涵蓋 Animal Babies 與 Dear Santa 全音檔） ================= */
     let selectedTeacher = localStorage.getItem('story_mp3_teacher') || 'ana';
     let playbackRate = parseFloat(localStorage.getItem('story_mp3_rate') || '1.00');
     const mp3Pool = new Map();
 
     const TEXT_TO_MP3_KEY = {
+      // Book 1: Animal Babies
       '1': '1',
       '2': '2',
       '3': '3',
@@ -1961,7 +1967,30 @@
       'I play with 4 bunnies.': 's_bunnies_4',
       'I play with 5 kittens.': 's_kittens_5',
       'Hi sweetie! I play with 5 cute kittens!': 'welcome',
-      "Hi sweetie! Let's play with 5 cute kittens!": 'welcome'
+
+      // Book 2: Dear Santa
+      'So': 'So',
+      'he': 'he',
+      'wrapped': 'wrapped',
+      'up': 'up',
+      'kite': 'kite',
+      'ball': 'ball',
+      'mask': 'mask',
+      'finger paint': 'finger_paint',
+      'trumpet': 'trumpet',
+      'snowman': 'snowman',
+      'Too big!': 'adj_kite',
+      'Too bouncy!': 'adj_ball',
+      'Too scary!': 'adj_mask',
+      'Too messy!': 'adj_finger_paint',
+      'Too noisy!': 'adj_trumpet',
+      'Just right!': 'adj_snowman',
+      'So he wrapped up a kite. Too big, thought Santa.': 'ds_kite',
+      'So he wrapped up a ball. Too bouncy, thought Santa.': 'ds_ball',
+      'So he wrapped up a mask. Too scary, thought Santa.': 'ds_mask',
+      'So he wrapped up some finger paint. Too messy, thought Santa.': 'ds_finger_paint',
+      'So he wrapped up a trumpet. Too noisy, thought Santa.': 'ds_trumpet',
+      'So he wrapped up a snowman. Just right! Merry Christmas!': 'ds_snowman'
     };
 
     function preloadTeacherMp3s(teacher) {
@@ -2034,12 +2063,12 @@
           currentMp3Audio = retryAudio;
           retryAudio.onended = finish;
           retryAudio.onerror = () => {
-            updateVoiceStatus(`⚠️ Missing ${mp3Path} — check GitHub audio folder`);
+            updateVoiceStatus(`⚠️ Missing ${mp3Path} — run python make_audio.py & upload`);
             finish();
           };
           retryAudio.play().catch(finish);
         } else {
-          updateVoiceStatus(`⚠️ Missing ${mp3Path} — check GitHub audio folder`);
+          updateVoiceStatus(`⚠️ Missing ${mp3Path} — run python make_audio.py & upload`);
           finish();
         }
       };
@@ -2088,9 +2117,10 @@
       speakText("Hi sweetie! I play with 5 cute kittens!");
     }
 
-    /* ================= 手繪繪本風動物 SVG 插畫庫 ================= */
-    function getAnimalSVG(id, sizePx = 74) {
+    /* ================= 4. 手繪繪本風 SVG 插畫庫（動物 + 聖誕禮物 + 聖誕包裝盒） ================= */
+    function getIllustrationSVG(id, sizePx = 74) {
       const svgs = {
+        /* --- Book 1: Animal Babies --- */
         chick: `
           <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
             <defs>
@@ -2099,29 +2129,20 @@
                 <stop offset="100%" stop-color="#FFD038"/>
               </radialGradient>
             </defs>
-            <!-- 小腳丫 -->
             <path d="M38 82 L34 91 M34 91 L28 91 M34 91 L39 93" stroke="#E87A24" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M62 82 L66 91 M66 91 L61 93 M66 91 L72 91" stroke="#E87A24" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-            <!-- 頭頂翹毛 -->
             <path d="M46 19 Q43 9 50 14 Q54 7 56 18" fill="#FFD038" stroke="#4A3C31" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-            <!-- 圓滾滾身體 -->
             <ellipse cx="50" cy="54" rx="33" ry="31" fill="url(#chickGrad)" stroke="#4A3C31" stroke-width="3.2"/>
-            <!-- 小翅膀 -->
             <path d="M20 53 Q12 46 18 39 Q25 43 26 54 Z" fill="#FFC42E" stroke="#4A3C31" stroke-width="2.8" stroke-linejoin="round"/>
             <path d="M80 53 Q88 46 82 39 Q75 43 74 54 Z" fill="#FFC42E" stroke="#4A3C31" stroke-width="2.8" stroke-linejoin="round"/>
-            <!-- 肚肚高光 -->
             <ellipse cx="50" cy="64" rx="18" ry="13" fill="#FFF8CC" opacity="0.75"/>
-            <!-- 水汪汪大眼 -->
             <circle cx="38" cy="43" r="4.5" fill="#4A3C31"/>
             <circle cx="36.5" cy="41.5" r="1.6" fill="#FFFFFF"/>
             <circle cx="62" cy="43" r="4.5" fill="#4A3C31"/>
             <circle cx="60.5" cy="41.5" r="1.6" fill="#FFFFFF"/>
-            <!-- 粉嫩腮紅 -->
             <ellipse cx="29" cy="51" rx="5.5" ry="3.5" fill="#FF9AA2" opacity="0.75"/>
             <ellipse cx="71" cy="51" rx="5.5" ry="3.5" fill="#FF9AA2" opacity="0.75"/>
-            <!-- 菱形小尖嘴 -->
             <polygon points="44,50 56,50 50,58" fill="#FF8C3B" stroke="#4A3C31" stroke-width="2.6" stroke-linejoin="round"/>
-            <path d="M45 51 L55 51" stroke="#FFB870" stroke-width="1.5" stroke-linecap="round"/>
           </svg>
         `,
         puppies: `
@@ -2132,78 +2153,56 @@
                 <stop offset="100%" stop-color="#E7BE92"/>
               </linearGradient>
             </defs>
-            <!-- 垂垂大耳朵 -->
             <path d="M23 34 Q8 42 12 65 Q16 74 25 66 Q29 54 27 40 Z" fill="#9E6B43" stroke="#4A3C31" stroke-width="3.2" stroke-linejoin="round"/>
             <path d="M77 34 Q92 42 88 65 Q84 74 75 66 Q71 54 73 40 Z" fill="#9E6B43" stroke="#4A3C31" stroke-width="3.2" stroke-linejoin="round"/>
-            <!-- 圓臉 -->
             <ellipse cx="50" cy="54" rx="31" ry="29" fill="url(#pupGrad)" stroke="#4A3C31" stroke-width="3.2"/>
-            <!-- 右眼咖啡色斑塊 -->
             <ellipse cx="64" cy="46" rx="11" ry="12" fill="#B57E52" opacity="0.85"/>
-            <!-- 紅色小項圈與鈴鐺 -->
             <path d="M31 78 Q50 86 69 78" fill="none" stroke="#EE7B62" stroke-width="5.5" stroke-linecap="round"/>
             <circle cx="50" cy="84" r="4.5" fill="#FFD43B" stroke="#4A3C31" stroke-width="2"/>
-            <!-- 嘴套區 -->
             <ellipse cx="50" cy="62" rx="14" ry="10.5" fill="#FFFDF9"/>
-            <!-- 眼睛 -->
             <circle cx="37" cy="46" r="4.5" fill="#4A3C31"/>
             <circle cx="35.5" cy="44.5" r="1.6" fill="#FFFFFF"/>
             <circle cx="63" cy="46" r="4.5" fill="#4A3C31"/>
             <circle cx="61.5" cy="44.5" r="1.6" fill="#FFFFFF"/>
-            <!-- 腮紅 -->
             <ellipse cx="28" cy="55" rx="5" ry="3.2" fill="#FF9AA2" opacity="0.75"/>
             <ellipse cx="72" cy="55" rx="5" ry="3.2" fill="#FF9AA2" opacity="0.75"/>
-            <!-- 小黑鼻與吐舌微笑 -->
             <ellipse cx="50" cy="57" rx="5" ry="3.6" fill="#4A3C31"/>
-            <circle cx="48.5" cy="56" r="1.2" fill="#FFFFFF"/>
             <path d="M43 64 Q50 69 50 61 Q50 69 57 64" fill="none" stroke="#4A3C31" stroke-width="2.5" stroke-linecap="round"/>
             <path d="M47 66 Q50 73 53 66" fill="#FF8787" stroke="#4A3C31" stroke-width="2"/>
           </svg>
         `,
         lambs: `
           <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-            <!-- 兩側小垂耳 -->
             <ellipse cx="20" cy="48" rx="9" ry="5.5" transform="rotate(-22 20 48)" fill="#FAD6C8" stroke="#4A3C31" stroke-width="3"/>
             <ellipse cx="80" cy="48" rx="9" ry="5.5" transform="rotate(22 80 48)" fill="#FAD6C8" stroke="#4A3C31" stroke-width="3"/>
-            <!-- 蓬鬆雲朵羊毛外圈 -->
             <path d="M26 36 C20 26 32 16 42 22 C47 13 59 13 64 22 C74 16 86 26 80 36 C89 43 87 58 77 63 C81 74 70 84 59 79 C54 87 44 87 39 79 C28 84 17 74 21 63 C11 58 13 43 26 36 Z"
                   fill="#FFFDF9" stroke="#4A3C31" stroke-width="3.2" stroke-linejoin="round"/>
-            <!-- 暖粉膚色小臉 -->
             <ellipse cx="50" cy="54" rx="23" ry="20" fill="#FDE6DC" stroke="#4A3C31" stroke-width="2.8"/>
-            <!-- 頭頂一朵小羊毛瀏海 -->
             <path d="M36 36 Q42 28 50 34 Q58 28 64 36 Q56 41 50 38 Q44 41 36 36 Z" fill="#FFFDF9" stroke="#4A3C31" stroke-width="2.4" stroke-linejoin="round"/>
-            <!-- 眼睛 -->
             <circle cx="41" cy="51" r="4" fill="#4A3C31"/>
             <circle cx="39.8" cy="49.8" r="1.4" fill="#FFFFFF"/>
             <circle cx="59" cy="51" r="4" fill="#4A3C31"/>
             <circle cx="57.8" cy="49.8" r="1.4" fill="#FFFFFF"/>
-            <!-- 腮紅 -->
             <ellipse cx="34" cy="57" rx="4.5" ry="2.8" fill="#FF9AA2" opacity="0.75"/>
             <ellipse cx="66" cy="57" rx="4.5" ry="2.8" fill="#FF9AA2" opacity="0.75"/>
-            <!-- 粉紅小鼻與微笑 -->
             <polygon points="47,57 53,57 50,61" fill="#F28B9C"/>
             <path d="M45 64 Q50 68 55 64" fill="none" stroke="#4A3C31" stroke-width="2.4" stroke-linecap="round"/>
           </svg>
         `,
         bunnies: `
           <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-            <!-- 長長兔耳朵（一隻直立、一隻微彎超可愛） -->
             <ellipse cx="37" cy="24" rx="8.5" ry="21" transform="rotate(-8 37 24)" fill="#FFFDF9" stroke="#4A3C31" stroke-width="3.2"/>
             <ellipse cx="37" cy="25" rx="4.2" ry="14" transform="rotate(-8 37 25)" fill="#FFC2D1"/>
             <ellipse cx="63" cy="24" rx="8.5" ry="21" transform="rotate(10 63 24)" fill="#FFFDF9" stroke="#4A3C31" stroke-width="3.2"/>
             <ellipse cx="63" cy="25" rx="4.2" ry="14" transform="rotate(10 63 25)" fill="#FFC2D1"/>
-            <!-- 圓潤白兔臉 -->
             <ellipse cx="50" cy="61" rx="30" ry="26" fill="#FFFDF9" stroke="#4A3C31" stroke-width="3.2"/>
-            <!-- 額頭小絨毛 -->
             <path d="M45 36 Q50 31 55 36" fill="none" stroke="#4A3C31" stroke-width="2.4" stroke-linecap="round"/>
-            <!-- 水亮大眼 -->
             <circle cx="38" cy="56" r="4.5" fill="#4A3C31"/>
             <circle cx="36.5" cy="54.5" r="1.6" fill="#FFFFFF"/>
             <circle cx="62" cy="56" r="4.5" fill="#4A3C31"/>
             <circle cx="60.5" cy="54.5" r="1.6" fill="#FFFFFF"/>
-            <!-- 粉紅腮紅 -->
             <ellipse cx="29" cy="64" rx="5.5" ry="3.4" fill="#FF9AA2" opacity="0.8"/>
             <ellipse cx="71" cy="64" rx="5.5" ry="3.4" fill="#FF9AA2" opacity="0.8"/>
-            <!-- 粉紅Y字小鼻嘴＋小門牙 -->
             <ellipse cx="50" cy="63" rx="4" ry="2.8" fill="#FF8FA3"/>
             <path d="M44 69 Q50 73 50 66 Q50 73 56 69" fill="none" stroke="#4A3C31" stroke-width="2.4" stroke-linecap="round"/>
             <rect x="47.5" y="70" width="5" height="4" rx="1.2" fill="#FFFFFF" stroke="#4A3C31" stroke-width="1.6"/>
@@ -2217,32 +2216,143 @@
                 <stop offset="100%" stop-color="#F0932B"/>
               </linearGradient>
             </defs>
-            <!-- 尖尖貓耳朵 -->
             <polygon points="22,42 18,14 44,28" fill="url(#catGrad)" stroke="#4A3C31" stroke-width="3.2" stroke-linejoin="round"/>
             <polygon points="25,37 23,21 39,29" fill="#FFB8C6"/>
             <polygon points="78,42 82,14 56,28" fill="url(#catGrad)" stroke="#4A3C31" stroke-width="3.2" stroke-linejoin="round"/>
             <polygon points="75,37 77,21 61,29" fill="#FFB8C6"/>
-            <!-- 圓圓橘貓臉 -->
             <ellipse cx="50" cy="56" rx="32" ry="27" fill="url(#catGrad)" stroke="#4A3C31" stroke-width="3.2"/>
-            <!-- 白色下巴嘴套 -->
             <ellipse cx="50" cy="65" rx="17" ry="12" fill="#FFFDF9"/>
-            <!-- 額頭三道虎斑紋 -->
             <path d="M43 30 L45 38 M50 29 L50 38 M57 30 L55 38" stroke="#B85D19" stroke-width="2.6" stroke-linecap="round"/>
-            <!-- 藍寶石大眼 -->
             <circle cx="37" cy="52" r="5" fill="#4DABF7" stroke="#4A3C31" stroke-width="2"/>
             <circle cx="37" cy="52" r="2.4" fill="#2C221E"/>
             <circle cx="35.5" cy="50.5" r="1.4" fill="#FFFFFF"/>
             <circle cx="63" cy="52" r="5" fill="#4DABF7" stroke="#4A3C31" stroke-width="2"/>
             <circle cx="63" cy="52" r="2.4" fill="#2C221E"/>
             <circle cx="61.5" cy="50.5" r="1.4" fill="#FFFFFF"/>
-            <!-- 腮紅 -->
             <ellipse cx="27" cy="60" rx="5" ry="3.2" fill="#FF8FA3" opacity="0.75"/>
             <ellipse cx="73" cy="60" rx="5" ry="3.2" fill="#FF8FA3" opacity="0.75"/>
-            <!-- 小粉鼻與貓咪W嘴 -->
             <polygon points="46.5,59 53.5,59 50,63.5" fill="#FF758F"/>
             <path d="M43 66 Q50 71 50 63.5 Q50 71 57 66" fill="none" stroke="#4A3C31" stroke-width="2.4" stroke-linecap="round"/>
-            <!-- 兩側小鬍鬚 -->
             <path d="M11 54 L23 56 M10 61 L23 61 M89 54 L77 56 M90 61 L77 61" stroke="#4A3C31" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        `,
+
+        /* --- Book 2: Dear Santa (6 Christmas Gifts matching Rod Campbell's book) --- */
+        kite: `
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <!-- 飄逸綠色尾巴 -->
+            <path d="M50 74 Q64 82 54 88 Q44 93 66 95" fill="none" stroke="#73B283" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M50 74 Q64 82 54 88 Q44 93 66 95" fill="none" stroke="#4A3C31" stroke-width="2" stroke-linecap="round"/>
+            <!-- 風箏四色菱形扇面 -->
+            <polygon points="50,12 22,42 50,42" fill="#D9659B" stroke="#4A3C31" stroke-width="2.8" stroke-linejoin="round"/>
+            <polygon points="50,12 78,42 50,42" fill="#3B6998" stroke="#4A3C31" stroke-width="2.8" stroke-linejoin="round"/>
+            <path d="M22 42 Q34 66 50 74 L50 42 Z" fill="#77B942" stroke="#4A3C31" stroke-width="2.8" stroke-linejoin="round"/>
+            <path d="M78 42 Q66 66 50 74 L50 42 Z" fill="#6BB9E8" stroke="#4A3C31" stroke-width="2.8" stroke-linejoin="round"/>
+            <!-- 左右小蝴蝶結流蘇 -->
+            <polygon points="22,42 12,37 14,47" fill="#6BB9E8" stroke="#4A3C31" stroke-width="2"/>
+            <polygon points="78,42 88,37 86,47" fill="#D9659B" stroke="#4A3C31" stroke-width="2"/>
+          </svg>
+        `,
+        ball: `
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <!-- 圓形海灘球底色 -->
+            <circle cx="50" cy="50" r="35" fill="#F7B731" stroke="#4A3C31" stroke-width="3.2"/>
+            <!-- 綠色與粉紅側邊弧片 -->
+            <path d="M35 18 Q18 50 35 82 A35 35 0 0 1 35 18 Z" fill="#88C440" stroke="#4A3C31" stroke-width="2.6"/>
+            <path d="M65 18 Q82 50 65 82 A35 35 0 0 0 65 18 Z" fill="#88C440" stroke="#4A3C31" stroke-width="2.6"/>
+            <!-- 中央藍紫色條紋 -->
+            <ellipse cx="50" cy="50" rx="15" ry="35" fill="#6878B8" stroke="#4A3C31" stroke-width="2.8"/>
+            <!-- 高光反光 -->
+            <path d="M33 28 Q42 22 52 24" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity="0.75"/>
+          </svg>
+        `,
+        mask: `
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <!-- 面具綁帶 -->
+            <path d="M22 44 Q10 20 50 18 Q90 20 78 44" fill="none" stroke="#4A3C31" stroke-width="2.6"/>
+            <!-- 圓耳朵 -->
+            <circle cx="26" cy="34" r="9" fill="#F29F3D" stroke="#4A3C31" stroke-width="3"/>
+            <circle cx="26" cy="34" r="4.5" fill="#FFE0A3"/>
+            <circle cx="74" cy="34" r="9" fill="#F29F3D" stroke="#4A3C31" stroke-width="3"/>
+            <circle cx="74" cy="34" r="4.5" fill="#FFE0A3"/>
+            <!-- 老虎鬃毛臉 -->
+            <circle cx="50" cy="56" r="30" fill="#F29F3D" stroke="#4A3C31" stroke-width="3.2"/>
+            <!-- 額頭虎斑 -->
+            <path d="M43 28 L45 36 M50 27 L50 36 M57 28 L55 36" stroke="#4A3C31" stroke-width="2.6" stroke-linecap="round"/>
+            <!-- 挖空大眼孔 -->
+            <circle cx="38" cy="49" r="6.5" fill="#FFFDF9" stroke="#4A3C31" stroke-width="2.8"/>
+            <circle cx="62" cy="49" r="6.5" fill="#FFFDF9" stroke="#4A3C31" stroke-width="2.8"/>
+            <!-- 鼻頭與張嘴露牙 -->
+            <polygon points="45,57 55,57 50,62" fill="#4A3C31"/>
+            <path d="M35 67 Q50 83 65 67 Q50 62 35 67 Z" fill="#D9534F" stroke="#4A3C31" stroke-width="2.5" stroke-linejoin="round"/>
+            <polygon points="40,66 44,66 42,72" fill="#FFFFFF"/>
+            <polygon points="56,66 60,66 58,72" fill="#FFFFFF"/>
+          </svg>
+        `,
+        finger_paint: `
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <!-- 左邊紅色顏料罐 -->
+            <g transform="translate(8, 22)">
+              <rect x="4" y="14" width="22" height="38" rx="3" fill="#D9483B" stroke="#4A3C31" stroke-width="2.5"/>
+              <rect x="2" y="8" width="26" height="8" rx="3" fill="#F5F5F5" stroke="#4A3C31" stroke-width="2.5"/>
+              <circle cx="15" cy="37" r="4.5" fill="#FFFDF9"/>
+              <path d="M11 35 L10 28 M14 34 L14 27 M17 34 L18 28 M20 36 L21 30" stroke="#FFFDF9" stroke-width="2" stroke-linecap="round"/>
+            </g>
+            <!-- 中間紫紅顏料罐 -->
+            <g transform="translate(37, 22)">
+              <rect x="4" y="14" width="22" height="38" rx="3" fill="#B84B8A" stroke="#4A3C31" stroke-width="2.5"/>
+              <rect x="2" y="8" width="26" height="8" rx="3" fill="#F5F5F5" stroke="#4A3C31" stroke-width="2.5"/>
+              <circle cx="15" cy="37" r="4.5" fill="#FFFDF9"/>
+              <path d="M11 35 L10 28 M14 34 L14 27 M17 34 L18 28 M20 36 L21 30" stroke="#FFFDF9" stroke-width="2" stroke-linecap="round"/>
+            </g>
+            <!-- 右邊薄荷綠顏料罐 -->
+            <g transform="translate(66, 22)">
+              <rect x="4" y="14" width="22" height="38" rx="3" fill="#6BBF9B" stroke="#4A3C31" stroke-width="2.5"/>
+              <rect x="2" y="8" width="26" height="8" rx="3" fill="#F5F5F5" stroke="#4A3C31" stroke-width="2.5"/>
+              <circle cx="15" cy="37" r="4.5" fill="#FFFDF9"/>
+              <path d="M11 35 L10 28 M14 34 L14 27 M17 34 L18 28 M20 36 L21 30" stroke="#FFFDF9" stroke-width="2" stroke-linecap="round"/>
+            </g>
+          </svg>
+        `,
+        trumpet: `
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <!-- 吹嘴 -->
+            <polygon points="10,43 18,46 18,52 10,55" fill="#D9659B" stroke="#4A3C31" stroke-width="2.5" stroke-linejoin="round"/>
+            <!-- 主管身與大喇叭口 -->
+            <path d="M18 47 L66 47 L88 33 L88 65 L66 51 L18 51 Z" fill="#F29F4B" stroke="#4A3C31" stroke-width="2.8" stroke-linejoin="round"/>
+            <!-- 下方彎管 -->
+            <path d="M34 51 L34 62 Q34 67 40 67 L58 67 Q64 67 64 62 L64 51" fill="none" stroke="#F29F4B" stroke-width="5.5"/>
+            <path d="M34 51 L34 62 Q34 67 40 67 L58 67 Q64 67 64 62 L64 51" fill="none" stroke="#4A3C31" stroke-width="2.4"/>
+            <!-- 三個綠色按鍵閥 -->
+            <rect x="41" y="38" width="4.5" height="30" rx="2" fill="#73B283" stroke="#4A3C31" stroke-width="2"/>
+            <rect x="48" y="38" width="4.5" height="30" rx="2" fill="#73B283" stroke="#4A3C31" stroke-width="2"/>
+            <rect x="55" y="38" width="4.5" height="30" rx="2" fill="#73B283" stroke="#4A3C31" stroke-width="2"/>
+            <!-- 音符裝飾 -->
+            <text x="80" y="26" font-size="16" font-weight="900" fill="#EE7B62">♪</text>
+          </svg>
+        `,
+        snowman: `
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <!-- 樹枝小手臂 -->
+            <path d="M27 56 L12 45 M16 48 L12 40" stroke="#7D5A3C" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M73 56 L88 45 M84 48 L88 40" stroke="#7D5A3C" stroke-width="3.2" stroke-linecap="round"/>
+            <!-- 雪人身體與頭部 -->
+            <circle cx="50" cy="67" r="24" fill="#FFFDF9" stroke="#4A3C31" stroke-width="3.2"/>
+            <circle cx="50" cy="36" r="17" fill="#FFFDF9" stroke="#4A3C31" stroke-width="3.2"/>
+            <!-- 紅色聖誕毛線帽 -->
+            <path d="M34 27 Q50 10 66 27 Z" fill="#D9483B" stroke="#4A3C31" stroke-width="2.8" stroke-linejoin="round"/>
+            <rect x="32" y="25" width="36" height="6" rx="3" fill="#FFFDF9" stroke="#4A3C31" stroke-width="2.4"/>
+            <circle cx="50" cy="13" r="4.5" fill="#FFFDF9" stroke="#4A3C31" stroke-width="2.2"/>
+            <!-- 眼睛與紅蘿蔔鼻子 -->
+            <circle cx="44" cy="35" r="2.6" fill="#4A3C31"/>
+            <circle cx="56" cy="35" r="2.6" fill="#4A3C31"/>
+            <polygon points="50,37 62,40 50,42" fill="#FF8C3B" stroke="#4A3C31" stroke-width="1.8" stroke-linejoin="round"/>
+            <!-- 綠紅條紋圍巾 -->
+            <path d="M35 49 Q50 55 65 49" fill="none" stroke="#73B283" stroke-width="6.5" stroke-linecap="round"/>
+            <path d="M56 50 L58 65" stroke="#D9483B" stroke-width="6" stroke-linecap="round"/>
+            <!-- 鈕扣 -->
+            <circle cx="50" cy="63" r="2.6" fill="#4A3C31"/>
+            <circle cx="50" cy="73" r="2.6" fill="#4A3C31"/>
           </svg>
         `
       };
@@ -2250,24 +2360,98 @@
       return `<span class="animal-svg-unit" style="width:${sizePx}px;height:${sizePx}px;">${raw}</span>`;
     }
 
-    function renderAnimalCluster(item, baseSize = 72) {
-      const size = item.count === 1 ? Math.round(baseSize * 1.18)
-                 : item.count <= 3 ? baseSize
-                 : Math.round(baseSize * 0.78);
-      const icons = Array(item.count).fill(0).map(() => getAnimalSVG(item.id, size)).join('');
-      return `<div class="animal-group-wrap ${item.count >= 4 ? 'dense' : ''}">${icons}</div>`;
+    function getGiftBoxSVG(boxColor, ribbonColor, sizePx = 82) {
+      return `
+        <span class="animal-svg-unit" style="width:${sizePx}px;height:${sizePx}px;">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <rect x="16" y="30" width="68" height="56" rx="10" fill="${boxColor}" stroke="#4A3C31" stroke-width="3.2"/>
+            <rect x="12" y="22" width="76" height="14" rx="6" fill="${boxColor}" stroke="#4A3C31" stroke-width="3.2"/>
+            <rect x="44" y="22" width="12" height="64" fill="${ribbonColor}" stroke="#4A3C31" stroke-width="2.4"/>
+            <rect x="16" y="52" width="68" height="11" fill="${ribbonColor}" stroke="#4A3C31" stroke-width="2.4"/>
+            <path d="M50 22 C35 8 22 14 34 22 Z" fill="${ribbonColor}" stroke="#4A3C31" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M50 22 C65 8 78 14 66 22 Z" fill="${ribbonColor}" stroke="#4A3C31" stroke-width="2.6" stroke-linejoin="round"/>
+            <circle cx="50" cy="22" r="5" fill="#FFD43B" stroke="#4A3C31" stroke-width="2.2"/>
+          </svg>
+        </span>
+      `;
     }
 
-    /* ================= 4. 繪本資料庫 ================= */
+    function renderAnimalCluster(item, baseSize = 72) {
+      const cnt = item.count || 1;
+      const size = cnt === 1 ? Math.round(baseSize * 1.18)
+                 : cnt <= 3 ? baseSize
+                 : Math.round(baseSize * 0.78);
+      const icons = Array(cnt).fill(0).map(() => getIllustrationSVG(item.id, size)).join('');
+      return `<div class="animal-group-wrap ${cnt >= 4 ? 'dense' : ''}">${icons}</div>`;
+    }
+
+    /* ================= 5. 兩本繪本資料庫 ================= */
     const ANIMAL_ITEMS = [
-      { id: 'chick',   word: 'chick',   count: 1, emoji: '🐤', toy: '🌾', sentence: 'I play with 1 chick.' },
-      { id: 'puppies', word: 'puppies', count: 2, emoji: '🐶', toy: '🦴', sentence: 'I play with 2 puppies.' },
-      { id: 'lambs',   word: 'lambs',   count: 3, emoji: '🐑', toy: '🍀', sentence: 'I play with 3 lambs.' },
-      { id: 'bunnies', word: 'bunnies', count: 4, emoji: '🐰', toy: '🥕', sentence: 'I play with 4 bunnies.' },
-      { id: 'kittens', word: 'kittens', count: 5, emoji: '🐱', toy: '🧶', sentence: 'I play with 5 kittens.' }
+      { id: 'chick',   word: 'chick',   count: 1, toy: '🌾', sentence: 'I play with 1 chick.' },
+      { id: 'puppies', word: 'puppies', count: 2, toy: '🦴', sentence: 'I play with 2 puppies.' },
+      { id: 'lambs',   word: 'lambs',   count: 3, toy: '🍀', sentence: 'I play with 3 lambs.' },
+      { id: 'bunnies', word: 'bunnies', count: 4, toy: '🥕', sentence: 'I play with 4 bunnies.' },
+      { id: 'kittens', word: 'kittens', count: 5, toy: '🧶', sentence: 'I play with 5 kittens.' }
     ];
 
-    /* ================= 5. 遊戲狀態與 5 大互動關卡 ================= */
+    const SANTA_ITEMS = [
+      {
+        id: 'kite',
+        word: 'kite',
+        article: 'a',
+        clue: 'Too big!',
+        boxColor: '#F6B977',
+        ribbonColor: '#D9659B',
+        sentence: 'So he wrapped up a kite. Too big, thought Santa.'
+      },
+      {
+        id: 'ball',
+        word: 'ball',
+        article: 'a',
+        clue: 'Too bouncy!',
+        boxColor: '#6BA5D8',
+        ribbonColor: '#F6C556',
+        sentence: 'So he wrapped up a ball. Too bouncy, thought Santa.'
+      },
+      {
+        id: 'mask',
+        word: 'mask',
+        article: 'a',
+        clue: 'Too scary!',
+        boxColor: '#C88EA7',
+        ribbonColor: '#73B283',
+        sentence: 'So he wrapped up a mask. Too scary, thought Santa.'
+      },
+      {
+        id: 'finger_paint',
+        word: 'finger paint',
+        article: 'some',
+        clue: 'Too messy!',
+        boxColor: '#F29F67',
+        ribbonColor: '#8B6F9E',
+        sentence: 'So he wrapped up some finger paint. Too messy, thought Santa.'
+      },
+      {
+        id: 'trumpet',
+        word: 'trumpet',
+        article: 'a',
+        clue: 'Too noisy!',
+        boxColor: '#88C48A',
+        ribbonColor: '#EE7B62',
+        sentence: 'So he wrapped up a trumpet. Too noisy, thought Santa.'
+      },
+      {
+        id: 'snowman',
+        word: 'snowman',
+        article: 'a',
+        clue: 'Just right!',
+        boxColor: '#D9483B',
+        ribbonColor: '#FFD43B',
+        sentence: 'So he wrapped up a snowman. Just right! Merry Christmas!'
+      }
+    ];
+
+    /* ================= 6. 遊戲狀態機與兩本繪本關卡路由 ================= */
     let currentBookId = 'animal-babies';
     let currentStage = 1;
     let questionQueue = [];
@@ -2319,6 +2503,21 @@
       document.getElementById('homeBtn').classList.add('hidden');
     }
 
+    function renderStageDotsForCurrentBook() {
+      const meta = BOOKS_META[currentBookId];
+      const dotsEl = document.getElementById('stageDots');
+      dotsEl.innerHTML = '';
+      meta.stageLabels.forEach((label, idx) => {
+        const stg = idx + 1;
+        const btn = document.createElement('button');
+        btn.className = 'stage-dot-btn';
+        btn.textContent = label;
+        btn.onclick = () => startStage(stg);
+        dotsEl.appendChild(btn);
+      });
+      refreshStageDotsUI();
+    }
+
     function startBook(bookId) {
       currentBookId = bookId;
       unlockAudio();
@@ -2326,6 +2525,7 @@
       document.getElementById('libraryView').classList.add('hidden');
       document.getElementById('gameView').classList.remove('hidden');
       document.getElementById('homeBtn').classList.remove('hidden');
+      renderStageDotsForCurrentBook();
       startStage(1);
     }
 
@@ -2363,46 +2563,74 @@
       document.getElementById('helperFeedback').textContent = '';
       refreshStageDotsUI();
 
-      if (stage === 1) {
-        document.getElementById('promptTitle').textContent = 'Flip the cards and match the animal friends!';
-        document.getElementById('replayBtn').classList.add('hidden');
-        renderStage1Memory();
-      } else if (stage === 2) {
-        document.getElementById('promptTitle').textContent = 'Listen and tap the grass to call the animals!';
-        document.getElementById('replayBtn').classList.remove('hidden');
-        questionQueue = shuffle(ANIMAL_ITEMS).slice(0, 3);
-        renderStage2TapSpawn();
-      } else if (stage === 3) {
-        document.getElementById('promptTitle').textContent = 'Listen! Who wants to play? Give them the toy!';
-        document.getElementById('replayBtn').classList.remove('hidden');
-        questionQueue = shuffle(ANIMAL_ITEMS).slice(0, 3);
-        renderStage3Playdate();
-      } else if (stage === 4) {
-        document.getElementById('promptTitle').textContent = 'Tap the words in order: I play with!';
-        document.getElementById('replayBtn').classList.remove('hidden');
-        questionQueue = shuffle(ANIMAL_ITEMS).slice(0, 3);
-        renderStage4SentenceTrain();
-      } else if (stage === 5) {
-        document.getElementById('promptTitle').textContent = '🫧 Bubble Party: Listen and pop the right bubble!';
-        document.getElementById('replayBtn').classList.remove('hidden');
-        questionQueue = shuffle(ANIMAL_ITEMS);
-        renderStage5BubbleParty();
-      } else {
-        document.getElementById('promptTitle').textContent = '🎤 Bear Echo Mic: Listen, then say it out loud!';
-        document.getElementById('replayBtn').classList.remove('hidden');
-        questionQueue = shuffle(ANIMAL_ITEMS).slice(0, 3);
-        renderStage6EchoReadAloud();
+      if (currentBookId === 'animal-babies') {
+        if (stage === 1) {
+          document.getElementById('promptTitle').textContent = 'Flip the cards and match the animal friends!';
+          document.getElementById('replayBtn').classList.add('hidden');
+          renderStage1Memory(ANIMAL_ITEMS, null, 2);
+        } else if (stage === 2) {
+          document.getElementById('promptTitle').textContent = 'Listen and tap the grass to call the animals!';
+          document.getElementById('replayBtn').classList.remove('hidden');
+          questionQueue = shuffle(ANIMAL_ITEMS).slice(0, 3);
+          renderStage2TapSpawn();
+        } else if (stage === 3) {
+          document.getElementById('promptTitle').textContent = 'Listen! Who wants to play? Give them the toy!';
+          document.getElementById('replayBtn').classList.remove('hidden');
+          questionQueue = shuffle(ANIMAL_ITEMS).slice(0, 3);
+          renderStage3Playdate();
+        } else if (stage === 4) {
+          document.getElementById('promptTitle').textContent = 'Tap the words in order: I play with!';
+          document.getElementById('replayBtn').classList.remove('hidden');
+          questionQueue = shuffle(ANIMAL_ITEMS).slice(0, 3);
+          renderWordTrain(['I', 'play', 'with'], ANIMAL_ITEMS, 5);
+        } else if (stage === 5) {
+          document.getElementById('promptTitle').textContent = '🫧 Bubble Party: Listen and pop the right bubble!';
+          document.getElementById('replayBtn').classList.remove('hidden');
+          questionQueue = shuffle(ANIMAL_ITEMS);
+          renderBubbleParty(ANIMAL_ITEMS, false, 6);
+        } else {
+          document.getElementById('promptTitle').textContent = '🎤 Bear Echo Mic: Listen, then say it out loud!';
+          document.getElementById('replayBtn').classList.remove('hidden');
+          questionQueue = shuffle(ANIMAL_ITEMS).slice(0, 3);
+          renderEchoReadAloud(6);
+        }
+      } else if (currentBookId === 'dear-santa') {
+        if (stage === 1) {
+          document.getElementById('promptTitle').textContent = '🎁 Lift the flap! Unwrap & match Santa's gifts!';
+          document.getElementById('replayBtn').classList.add('hidden');
+          renderStage1Memory(SANTA_ITEMS, true, 2);
+        } else if (stage === 2) {
+          document.getElementById('promptTitle').textContent = '🎅 Listen to Santa! Which gift fits his clue?';
+          document.getElementById('replayBtn').classList.remove('hidden');
+          questionQueue = shuffle(SANTA_ITEMS).slice(0, 4);
+          renderSantaClueMatch();
+        } else if (stage === 3) {
+          document.getElementById('promptTitle').textContent = '❄️ Snow Globes: Listen and pop the right gift!';
+          document.getElementById('replayBtn').classList.remove('hidden');
+          questionQueue = shuffle(SANTA_ITEMS).slice(0, 4);
+          renderBubbleParty(SANTA_ITEMS, true, 4);
+        } else if (stage === 4) {
+          document.getElementById('promptTitle').textContent = '🚂 Tap the words in order: So he wrapped up!';
+          document.getElementById('replayBtn').classList.remove('hidden');
+          questionQueue = shuffle(SANTA_ITEMS).slice(0, 3);
+          renderWordTrain(['So', 'he', 'wrapped', 'up'], SANTA_ITEMS, 5);
+        } else {
+          document.getElementById('promptTitle').textContent = '🎤 Bear Echo Mic: Read Santa's story out loud!';
+          document.getElementById('replayBtn').classList.remove('hidden');
+          questionQueue = shuffle(SANTA_ITEMS).slice(0, 3);
+          renderEchoReadAloud(5);
+        }
       }
     }
 
-    /* ---------- 第 1 關：翻翻卡躲貓貓 ---------- */
-    function renderStage1Memory() {
+    /* ---------- 共用第 1 關：翻翻卡 / 拆聖誕禮物翻翻樂 ---------- */
+    function renderStage1Memory(itemPool, isGiftWrap, nextStageNum) {
       flippedCards = [];
       matchedPairs = 0;
       isLocked = false;
       updateStars(0, 3);
 
-      const chosenThree = shuffle(ANIMAL_ITEMS).slice(0, 3);
+      const chosenThree = shuffle(itemPool).slice(0, 3);
       const deck = shuffle([...chosenThree, ...chosenThree]);
 
       const grid = document.createElement('div');
@@ -2411,10 +2639,17 @@
       deck.forEach(item => {
         const card = document.createElement('div');
         card.className = 'flip-card';
+        const frontFace = isGiftWrap
+          ? getGiftBoxSVG(item.boxColor, item.ribbonColor, 82)
+          : '🐻';
+        const frontBgStyle = isGiftWrap
+          ? 'background: linear-gradient(135deg, #FFFDF8 0%, #F7ECDA 100%);'
+          : '';
+
         card.innerHTML = `
           <div class="flip-inner">
-            <div class="flip-front">🐻</div>
-            <div class="flip-back">${getAnimalSVG(item.id, 88)}</div>
+            <div class="flip-front" style="${frontBgStyle}">${frontFace}</div>
+            <div class="flip-back">${getIllustrationSVG(item.id, 88)}</div>
           </div>
         `;
 
@@ -2444,7 +2679,7 @@
                 if (matchedPairs === 3) {
                   recordStageCompleted(currentBookId, 1);
                   playStageFanfare();
-                  setTimeout(() => startStage(2), 1100);
+                  setTimeout(() => startStage(nextStageNum), 1100);
                 }
               }, 450);
             } else {
@@ -2467,7 +2702,7 @@
       container.appendChild(grid);
     }
 
-    /* ---------- 第 2 關：點草叢召喚一隻隻數數 ---------- */
+    /* ---------- 《Animal Babies》第 2 關：點草叢召喚一隻隻數數 ---------- */
     function renderStage2TapSpawn() {
       isLocked = false;
       spawnedAnimals = [];
@@ -2504,7 +2739,7 @@
           const wrap = document.createElement('div');
           wrap.className = 'spawned-critter';
           wrap.innerHTML = `
-            ${getAnimalSVG(animalId, 76)}
+            ${getIllustrationSVG(animalId, 76)}
             <span class="critter-num-tag">${idx + 1}</span>
           `;
           wrap.onclick = () => {
@@ -2568,7 +2803,7 @@
       setTimeout(() => speakText(currentPromptSpeech), 250);
     }
 
-    /* ---------- 第 3 關：送玩具給動物朋友 ---------- */
+    /* ---------- 《Animal Babies》第 3 關：送玩具給動物朋友 ---------- */
     function renderStage3Playdate() {
       isLocked = false;
       updateStars(currentQIndex, questionQueue.length);
@@ -2656,29 +2891,109 @@
       setTimeout(() => speakText(currentPromptSpeech), 250);
     }
 
-    /* ---------- 第 4 關：Sight Words 句子小火車 ---------- */
-    function renderStage4SentenceTrain() {
+    /* ---------- 《Dear Santa》第 2 關：聖誕老人形容詞聽力配對 ---------- */
+    function renderSantaClueMatch() {
+      isLocked = false;
+      updateStars(currentQIndex, questionQueue.length);
+
+      const target = questionQueue[currentQIndex];
+      currentPromptSpeech = target.clue;
+
+      const distractors = shuffle(SANTA_ITEMS.filter(i => i.id !== target.id)).slice(0, 2);
+      const options = shuffle([target, ...distractors]);
+
+      const container = document.getElementById('stageContent');
+      container.innerHTML = `
+        <div class="playdate-arena">
+          <div class="toy-basket-box" style="background:#FDE4E1;">
+            <span style="font-size:1.6rem;">🎅</span>
+            <span>Listen to Santa's clue and tap the matching gift!</span>
+          </div>
+          <div class="pet-friends-row" id="santaChoiceRow"></div>
+        </div>
+      `;
+
+      const row = document.getElementById('santaChoiceRow');
+      options.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'pet-friend-card';
+        card.innerHTML = getIllustrationSVG(item.id, 96);
+
+        card.onclick = () => {
+          if (isLocked) return;
+          if (item.id === target.id) {
+            isLocked = true;
+            card.classList.add('happy');
+            const badge = document.createElement('div');
+            badge.className = 'heart-burst';
+            badge.textContent = '🎄';
+            card.appendChild(badge);
+
+            playAnimalSound(target.id);
+            setTimeout(() => playCorrectChime(), 260);
+            document.getElementById('helperFeedback').textContent = `🎅 ${target.sentence}`;
+
+            setTimeout(() => {
+              speakText(target.sentence, () => {
+                setTimeout(() => {
+                  currentQIndex++;
+                  document.getElementById('helperFeedback').textContent = '';
+                  if (currentQIndex < questionQueue.length) {
+                    renderSantaClueMatch();
+                  } else {
+                    recordStageCompleted(currentBookId, 2);
+                    playStageFanfare();
+                    setTimeout(() => startStage(3), 700);
+                  }
+                }, 600);
+              });
+            }, 400);
+          } else {
+            card.classList.add('wrong');
+            playGentleBoop();
+            setTimeout(() => card.classList.remove('wrong'), 420);
+            speakText(target.clue);
+          }
+        };
+
+        row.appendChild(card);
+      });
+
+      setTimeout(() => speakText(currentPromptSpeech), 250);
+    }
+
+    /* ---------- 共用：句子小火車 Word Train ---------- */
+    function renderWordTrain(expectedWords, itemPool, nextStageNum) {
       isLocked = false;
       updateStars(currentQIndex, questionQueue.length);
       const target = questionQueue[currentQIndex];
       currentPromptSpeech = target.sentence;
       trainProgress = [];
 
-      const expected = ['I', 'play', 'with'];
-      const shuffledTiles = shuffle(['I', 'play', 'with']);
-      const animalIcons = Array(target.count).fill(0).map(() => getAnimalSVG(target.id, 38)).join('');
+      const shuffledTiles = shuffle(expectedWords);
+      const slotsHtml = expectedWords.map((_, i) => `<div class="train-slot" id="slot${i}">?</div>`).join('');
+
+      let endingHtml = '';
+      if (currentBookId === 'animal-babies') {
+        const animalIcons = Array(target.count).fill(0).map(() => getIllustrationSVG(target.id, 38)).join('');
+        endingHtml = `
+          <span>${target.count}</span>
+          <span style="display:inline-flex;align-items:center;gap:2px;">${animalIcons}</span>
+          <span>${target.word}.</span>
+        `;
+      } else {
+        endingHtml = `
+          <span>${target.article}</span>
+          ${getIllustrationSVG(target.id, 42)}
+          <span>${target.word}.</span>
+        `;
+      }
 
       const container = document.getElementById('stageContent');
       container.innerHTML = `
         <div class="train-track" id="trainTrack">
-          <div class="train-slot" id="slot0">?</div>
-          <div class="train-slot" id="slot1">?</div>
-          <div class="train-slot" id="slot2">?</div>
-          <div class="train-ending">
-            <span>${target.count}</span>
-            <span style="display:inline-flex;align-items:center;gap:2px;">${animalIcons}</span>
-            <span>${target.word}.</span>
-          </div>
+          ${slotsHtml}
+          <div class="train-ending">${endingHtml}</div>
         </div>
         <div class="word-bank" id="wordBank"></div>
       `;
@@ -2690,7 +3005,7 @@
         tile.textContent = word;
         tile.onclick = () => {
           if (isLocked) return;
-          const nextNeeded = expected[trainProgress.length];
+          const nextNeeded = expectedWords[trainProgress.length];
           if (word === nextNeeded) {
             const slotEl = document.getElementById(`slot${trainProgress.length}`);
             slotEl.textContent = word;
@@ -2698,7 +3013,7 @@
             tile.classList.add('used');
             trainProgress.push(word);
 
-            if (trainProgress.length < 3) {
+            if (trainProgress.length < expectedWords.length) {
               speakText(word);
             } else {
               isLocked = true;
@@ -2710,11 +3025,11 @@
                     currentQIndex++;
                     document.getElementById('helperFeedback').textContent = '';
                     if (currentQIndex < questionQueue.length) {
-                      renderStage4SentenceTrain();
+                      renderWordTrain(expectedWords, itemPool, nextStageNum);
                     } else {
-                      recordStageCompleted(currentBookId, 4);
+                      recordStageCompleted(currentBookId, currentStage);
                       playStageFanfare();
-                      setTimeout(() => startStage(5), 650);
+                      setTimeout(() => startStage(nextStageNum), 650);
                     }
                   }, 550);
                 });
@@ -2733,8 +3048,8 @@
       setTimeout(() => speakText(currentPromptSpeech), 250);
     }
 
-    /* ---------- 第 5 關：聽聲辨位泡泡派對（最終大挑戰） ---------- */
-    function renderStage5BubbleParty() {
+    /* ---------- 共用：泡泡派對 / 聖誕雪花球聽音辨物 ---------- */
+    function renderBubbleParty(itemPool, isChristmasTheme, nextStageNum) {
       clearBubbleTimer();
       isLocked = false;
       updateStars(currentQIndex, questionQueue.length);
@@ -2742,10 +3057,9 @@
       const target = questionQueue[currentQIndex];
       currentPromptSpeech = target.sentence;
 
-      const distractors = shuffle(ANIMAL_ITEMS.filter(i => i.id !== target.id)).slice(0, 3);
+      const distractors = shuffle(itemPool.filter(i => i.id !== target.id)).slice(0, 3);
       const bubbleOptions = shuffle([target, ...distractors]);
 
-      // 四個不重疊的飄浮泡泡座標（適合 iPad 與電腦螢幕）
       const slotPositions = [
         { left: '10%', top: '12%' },
         { left: '56%', top: '10%' },
@@ -2754,7 +3068,7 @@
       ];
 
       const container = document.getElementById('stageContent');
-      container.innerHTML = `<div class="bubble-arena" id="bubbleArena"></div>`;
+      container.innerHTML = `<div class="bubble-arena ${isChristmasTheme ? 'christmas-sky' : ''}" id="bubbleArena"></div>`;
       const arena = document.getElementById('bubbleArena');
 
       const nodes = [];
@@ -2765,7 +3079,9 @@
         bubble.style.top = slotPositions[idx].top;
         bubble.style.animationDelay = `${idx * 0.45}s`;
 
-        bubble.innerHTML = renderAnimalCluster(item, 44);
+        bubble.innerHTML = item.count
+          ? renderAnimalCluster(item, 44)
+          : getIllustrationSVG(item.id, 78);
 
         bubble.onclick = () => {
           if (isLocked) return;
@@ -2783,11 +3099,11 @@
                   currentQIndex++;
                   document.getElementById('helperFeedback').textContent = '';
                   if (currentQIndex < questionQueue.length) {
-                    renderStage5BubbleParty();
+                    renderBubbleParty(itemPool, isChristmasTheme, nextStageNum);
                   } else {
-                    recordStageCompleted(currentBookId, 5);
+                    recordStageCompleted(currentBookId, currentStage);
                     playStageFanfare();
-                    setTimeout(() => startStage(6), 700);
+                    setTimeout(() => startStage(nextStageNum), 700);
                   }
                 }, 550);
               });
@@ -2804,7 +3120,6 @@
         nodes.push(bubble);
       });
 
-      // 每隔 3.2 秒讓四顆泡泡柔和換位飄動，增加動態趣味但不至於點不到
       let shiftStep = 0;
       bubbleTimer = setInterval(() => {
         if (isLocked) return;
@@ -2820,7 +3135,7 @@
       setTimeout(() => speakText(currentPromptSpeech), 250);
     }
 
-    /* ---------- 第 6 關：小熊回音跟讀機（錄音＋音量音波＋雙聲道回放） ---------- */
+    /* ---------- 共用：小熊回音跟讀機 Echo Mic ---------- */
     let mediaRecorder = null;
     let recordedChunks = [];
     let recordedAudioUrl = null;
@@ -2855,7 +3170,7 @@
       }
     }
 
-    function renderStage6EchoReadAloud() {
+    function renderEchoReadAloud(stageNumberToRecord) {
       stopEchoRecording(true);
       isLocked = false;
       recordedAudioUrl = null;
@@ -2864,11 +3179,15 @@
       const target = questionQueue[currentQIndex];
       currentPromptSpeech = target.sentence;
 
+      const visualHtml = target.count
+        ? renderAnimalCluster(target, 64)
+        : getIllustrationSVG(target.id, 84);
+
       const container = document.getElementById('stageContent');
       container.innerHTML = `
         <div class="echo-studio-box">
           <div class="echo-visual-stage">
-            ${renderAnimalCluster(target, 64)}
+            ${visualHtml}
             <div class="echo-sentence-pill">
               <span>${target.sentence}</span>
             </div>
@@ -2917,9 +3236,9 @@
         currentQIndex++;
         document.getElementById('helperFeedback').textContent = '';
         if (currentQIndex < questionQueue.length) {
-          renderStage6EchoReadAloud();
+          renderEchoReadAloud(stageNumberToRecord);
         } else {
-          recordStageCompleted(currentBookId, 6);
+          recordStageCompleted(currentBookId, stageNumberToRecord);
           playStageFanfare();
           renderBookCelebration();
         }
@@ -2945,7 +3264,6 @@
           recordedChunks = [];
           mediaRecorder = new MediaRecorder(stream);
 
-          // 即時音量音波跳動
           if (audioCtx) {
             const source = audioCtx.createMediaStreamSource(stream);
             const analyser = audioCtx.createAnalyser();
@@ -2994,7 +3312,7 @@
           mediaRecorder.start();
           recordingTimeout = setTimeout(() => {
             if (isRecordingNow) stopEchoRecording(false);
-          }, 4200);
+          }, 4500);
         } catch (err) {
           document.getElementById('helperFeedback').textContent = '⚠️ Allow Microphone in Safari, or read aloud and tap "⭐ Great Job! Next"!';
           nextBtn.classList.remove('hidden');
@@ -3004,12 +3322,17 @@
       setTimeout(() => speakText(currentPromptSpeech), 250);
     }
 
-
-    /* ---------- 6 關全數通關慶祝畫面 ---------- */
+    /* ---------- 通關慶祝畫面 ---------- */
     function renderBookCelebration() {
       clearBubbleTimer();
       updateStars(3, 3);
-      document.getElementById('promptTitle').textContent = '🎉 Hooray! You finished Animal Babies!';
+      const meta = BOOKS_META[currentBookId];
+      const items = currentBookId === 'dear-santa' ? SANTA_ITEMS : ANIMAL_ITEMS;
+      const summaryText = currentBookId === 'dear-santa'
+        ? 'You learned Sight Words: <b>So · he · wrapped · up</b> and Christmas words!'
+        : 'You learned Sight Words: <b>I · play · with</b> and numbers 1–5!';
+
+      document.getElementById('promptTitle').textContent = `🎉 Hooray! You finished ${meta.title}!`;
       document.getElementById('replayBtn').classList.add('hidden');
       document.getElementById('helperFeedback').textContent = '';
 
@@ -3018,10 +3341,10 @@
         <div class="celebration-box">
           <div style="font-size:1.35rem;font-weight:900;color:#D96B27;">🐻 You earned a Little Bear Sticker!</div>
           <div class="celebration-animals" style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;letter-spacing:0;">
-            ${ANIMAL_ITEMS.map(a => getAnimalSVG(a.id, 62)).join('')}
+            ${items.map(a => getIllustrationSVG(a.id, 58)).join('')}
           </div>
           <p style="font-weight:700;color:var(--ink-soft);margin:0 0 18px;">
-            You learned Sight Words: <b>I · play · with</b> and numbers 1–5!
+            ${summaryText}
           </p>
           <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
             <button class="soft-btn honey" onclick="startStage(1)">🔄 Play Again</button>
