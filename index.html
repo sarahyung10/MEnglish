@@ -149,13 +149,8 @@
       box-shadow: 0 3px 0 #4A3C31;
     }
 
-    .profile-pill-btn.kid-mode {
-      background: #FFF3CD;
-    }
-
-    .profile-pill-btn.guest-mode {
-      background: #E6F1FA;
-    }
+    .profile-pill-btn.kid-mode { background: #FFF3CD; }
+    .profile-pill-btn.guest-mode { background: #E6F1FA; }
 
     /* ================= 小熊木質閱讀角橫幅 ================= */
     .reading-nook-banner {
@@ -441,10 +436,7 @@
       box-shadow: 0 2px 0 #4A3C31;
     }
 
-    .stage-dot-btn.active {
-      background: var(--honey);
-    }
-
+    .stage-dot-btn.active { background: var(--honey); }
     .stage-dot-btn.done::after {
       content: " ✓";
       color: #2B8A3E;
@@ -993,9 +985,7 @@
       box-shadow: 0 4px 0 #4A3C31;
     }
 
-    .profile-choice-card.active-profile {
-      background: #FFF3CD;
-    }
+    .profile-choice-card.active-profile { background: #FFF3CD; }
 
     .status-pill {
       display: inline-block;
@@ -1038,7 +1028,6 @@
 
     <div class="header-actions">
       <button id="homeBtn" class="soft-btn mini hidden" onclick="goHome()">📚 回木頭書櫃</button>
-      <!-- 多角色切換按鈕 -->
       <button id="profileBtn" class="profile-pill-btn kid-mode" onclick="openProfileModal()">
         <span id="profileBadgeText">👧 寶貝專屬進度</span>
       </button>
@@ -1079,7 +1068,7 @@
 
         <div class="nook-copy">
           <h1 id="nookWelcomeTitle">小熊陪你讀繪本，把英文玩到熟！</h1>
-          <p id="nookWelcomeSub">目前為「👧 寶貝專屬進度」，每關通關都會自動記錄；若有客人小朋友要玩，可點右上角切換成「🎈 訪客試玩」保護進度喔！</p>
+          <p id="nookWelcomeSub">目前為「👧 寶貝專屬進度」，各關卡完成度會自動保存；若有客人小朋友要玩，點右上角可切換「🎈 訪客試玩」。</p>
         </div>
 
         <div class="sticker-counter">
@@ -1285,7 +1274,6 @@
         <span id="guestCheckIcon" style="font-size:1.3rem;"></span>
       </div>
 
-      <!-- 選填 4 位數家長密碼鎖（防止誤切回寶貝檔案） -->
       <div style="border-top:2px dashed rgba(74,60,49,0.2);padding-top:14px;margin-top:12px;">
         <div class="control-group" style="margin-bottom:10px;">
           <label for="pinInput">🔒 選填：設定 4 位數家長密碼（切回「寶貝專屬」時需輸入）：</label>
@@ -1303,41 +1291,39 @@
     </div>
   </div>
 
-  <!-- ================= 老師聲音與音調設定彈窗 ================= -->
+  <!-- ================= 老師聲音切換彈窗（支援本地 MP3 真人感美式女聲） ================= -->
   <div id="voiceModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeVoiceModal()">
     <div class="modal-card">
-      <h3>🎙️ 選擇美式女老師（即時生效）</h3>
-      <div class="status-pill" id="engineStatusPill">準備就緒</div>
+      <h3>🎙️ 選擇美式女老師（本地高清 MP3）</h3>
+      <div class="status-pill" id="engineStatusPill">🎵 優先讀取 audio/ana/ 資料夾 MP3 音檔</div>
 
       <div class="control-group">
-        <label for="voiceSelect">選擇語音老師（切換時會自動試聽一句）：</label>
-        <select id="voiceSelect" onchange="onVoiceChanged()"></select>
+        <label for="teacherSelect">選擇語音老師（切換時會直接播放試聽）：</label>
+        <select id="teacherSelect" onchange="onTeacherChanged()">
+          <option value="ana">🌟 Ana 老師（美式活潑小女孩聲 · audio/ana/）</option>
+          <option value="jenny">🌸 Jenny 老師（美式溫柔甜美女老師 · audio/jenny/）</option>
+        </select>
       </div>
 
       <div class="control-group">
-        <label for="pitchRange">聲音活潑度 / 音調：<span id="pitchVal">1.22</span></label>
-        <input type="range" id="pitchRange" min="0.90" max="1.60" step="0.05" value="1.22" oninput="updatePitchLabel(this.value)" onchange="saveVoicePrefs()">
-      </div>
-
-      <div class="control-group">
-        <label for="rateRange">說話速度：<span id="rateVal">0.94</span></label>
-        <input type="range" id="rateRange" min="0.75" max="1.15" step="0.03" value="0.94" oninput="updateRateLabel(this.value)" onchange="saveVoicePrefs()">
+        <label for="rateRange">MP3 播放速度：<span id="rateVal">1.00</span>x</label>
+        <input type="range" id="rateRange" min="0.80" max="1.20" step="0.05" value="1.00" oninput="updateRateLabel(this.value)" onchange="saveVoicePrefs()">
       </div>
 
       <div style="display:flex;gap:10px;justify-content:space-between;margin-top:16px;">
-        <button class="soft-btn sky" style="flex:1;" onclick="testTeacherVoice()">🔊 試聽目前老師</button>
+        <button class="soft-btn sky" style="flex:1;" onclick="testTeacherVoice()">🔊 試聽老師聲音</button>
         <button class="soft-btn sage" onclick="closeVoiceModal()">完成</button>
       </div>
 
-      <div class="tip-note" id="voiceDebugNote">
-        💡 切換選單裡的老師時，系統會直接播報她的聲音；若裝置僅有單一內建英文語音，已內建「高音調活潑女老師」與「溫柔姐姐」雙聲線調校模式供切換！
+      <div class="tip-note">
+        📁 <b>GitHub 上傳提醒：</b>請確認 GitHub 倉庫根目錄同時有 <code>index.html</code> 與整個 <code>audio</code> 資料夾（內含 <code>ana/</code> 與 <code>jenny/</code> 子資料夾），網頁就會直接播放您生成的真人感美式女聲 MP3！
       </div>
     </div>
   </div>
 
   <script>
     /* ================= 1. 多角色本機進度隔離系統 ================= */
-    let activeProfile = localStorage.getItem('story_active_profile') || 'kid'; // 'kid' 或 'guest'
+    let activeProfile = localStorage.getItem('story_active_profile') || 'kid';
     let parentPin = localStorage.getItem('story_parent_pin') || '';
 
     function getStorageKey() {
@@ -1398,7 +1384,6 @@
         document.getElementById('stickerCountLabel').textContent = '訪客試玩貼紙';
       }
 
-      // 更新《Animal Babies》書本進度與貼紙
       const bookInfo = data.books['animal-babies'] || { stages: [], completed: false };
       const completedBooksCount = Object.values(data.books).filter(b => b.completed).length;
       document.getElementById('stickerCountDisplay').textContent = `🐻 ${completedBooksCount} 枚`;
@@ -1476,7 +1461,7 @@
 
     /* ================= 2. 音訊、清脆音效與可愛動物叫聲引擎 ================= */
     let audioCtx = null;
-    let currentCloudAudio = null;
+    let currentMp3Audio = null;
 
     function unlockAudio() {
       try {
@@ -1643,119 +1628,41 @@
       });
     }
 
-    /* ================= 3. 修正版多聲線語音引擎（解決切換無感問題） ================= */
-    // 內建 4 個有明顯聲線差異的美式自然女聲 + 2 個本機音調調校預設
-    const CLOUD_TEACHERS = [
-      { id: 'cloud:ana',   label: '✨ Ana 老師（美式活潑童趣小女孩聲）', voice: 'en-US-AnaNeural',   basePitchHz: 14, pitchMult: 1.38, rate: 0.96 },
-      { id: 'cloud:jenny', label: '✨ Jenny 老師（美式溫柔甜美女老師）',   voice: 'en-US-JennyNeural', basePitchHz: 18, pitchMult: 1.25, rate: 0.94 },
-      { id: 'cloud:aria',  label: '✨ Aria 老師（美式清亮有朝氣女聲）',    voice: 'en-US-AriaNeural',  basePitchHz: 16, pitchMult: 1.30, rate: 0.98 },
-      { id: 'cloud:ava',   label: '✨ Ava 老師（美式自然美語大姐姐）',     voice: 'en-US-AvaNeural',   basePitchHz: 10, pitchMult: 1.15, rate: 0.92 }
-    ];
+    /* ================= 3. 本地 MP3 語音引擎（優先讀取 audio/ana/ 與 audio/jenny/） ================= */
+    let selectedTeacher = localStorage.getItem('story_mp3_teacher') || 'ana';
+    let playbackRate = parseFloat(localStorage.getItem('story_mp3_rate') || '1.00');
 
-    let systemVoices = [];
-    let selectedVoiceId = localStorage.getItem('story_voice_id_v3') || 'cloud:ana';
-    let voicePitch = parseFloat(localStorage.getItem('story_voice_pitch_v3') || '1.22');
-    let voiceRate = parseFloat(localStorage.getItem('story_voice_rate_v3') || '0.94');
-    const audioBlobCache = new Map();
-
-    const PREFERRED_FEMALE_KEYWORDS = [
-      'zira', 'jenny', 'aria', 'ana', 'nicky', 'zoe', 'ava', 'allison', 'samantha', 'google us english', 'victoria', 'karen'
-    ];
-    const MALE_OR_LOW_KEYWORDS = [
-      'daniel', 'alex', 'arthur', 'aaron', 'fred', 'albert', 'bruce', 'david', 'mark', 'guy', 'james', 'oliver', 'rishi'
-    ];
-
-    function populateVoices() {
-      const selectEl = document.getElementById('voiceSelect');
-      if (!selectEl) return;
-
-      if ('speechSynthesis' in window) {
-        const all = window.speechSynthesis.getVoices();
-        const enVoices = all.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
-        const pool = enVoices.length ? enVoices : all;
-        pool.sort((a, b) => {
-          const score = (v) => {
-            const name = v.name.toLowerCase();
-            const lang = v.lang.toLowerCase();
-            let s = 0;
-            if (lang === 'en-us' || lang === 'en_us') s += 40;
-            if (MALE_OR_LOW_KEYWORDS.some(m => name.includes(m))) s -= 100;
-            const idx = PREFERRED_FEMALE_KEYWORDS.findIndex(f => name.includes(f));
-            if (idx !== -1) s += (60 - idx * 3);
-            return s;
-          };
-          return score(b) - score(a);
-        });
-        systemVoices = pool;
-      }
-
-      selectEl.innerHTML = '';
-
-      const cloudGroup = document.createElement('optgroup');
-      cloudGroup.label = '☁️ 雲端自然女聲（不同老師聲線）';
-      CLOUD_TEACHERS.forEach(t => {
-        const opt = document.createElement('option');
-        opt.value = t.id;
-        opt.textContent = t.label;
-        cloudGroup.appendChild(opt);
-      });
-      selectEl.appendChild(cloudGroup);
-
-      // 本機高音調預設（就算離線或雲端受阻，切換這兩項也能立刻聽到明顯音高變化）
-      const presetGroup = document.createElement('optgroup');
-      presetGroup.label = '🎵 本機調校女聲（保證離線可切換音色）';
-      const p1 = document.createElement('option');
-      p1.value = 'preset:cheerful';
-      p1.textContent = '🌟 活潑高音小老師（音調 1.45 · 輕快）';
-      presetGroup.appendChild(p1);
-
-      const p2 = document.createElement('option');
-      p2.value = 'preset:sweet';
-      p2.textContent = '🌸 溫柔甜美大姐姐（音調 1.25 · 清晰）';
-      presetGroup.appendChild(p2);
-      selectEl.appendChild(presetGroup);
-
-      if (systemVoices.length > 0) {
-        const sysGroup = document.createElement('optgroup');
-        sysGroup.label = '💻 裝置內建系統語音';
-        systemVoices.forEach(v => {
-          const opt = document.createElement('option');
-          opt.value = 'sys:' + v.voiceURI;
-          opt.textContent = `${v.name} (${v.lang})`;
-          sysGroup.appendChild(opt);
-        });
-        selectEl.appendChild(sysGroup);
-      }
-
-      const allValues = Array.from(selectEl.options).map(o => o.value);
-      if (allValues.includes(selectedVoiceId)) {
-        selectEl.value = selectedVoiceId;
-      } else {
-        selectedVoiceId = CLOUD_TEACHERS[0].id;
-        selectEl.value = selectedVoiceId;
-      }
-      updateEngineBadge('準備就緒');
-    }
-
-    function updateEngineBadge(statusText) {
-      const pill = document.getElementById('engineStatusPill');
-      if (pill && statusText) pill.textContent = statusText;
-    }
-
-    if ('speechSynthesis' in window) {
-      populateVoices();
-      window.speechSynthesis.onvoiceschanged = populateVoices;
-    } else {
-      populateVoices();
-    }
+    // 對應 make_audio.py 生成的檔名對照表
+    const TEXT_TO_MP3_KEY = {
+      '1': '1',
+      '2': '2',
+      '3': '3',
+      '4': '4',
+      '5': '5',
+      'I': 'I',
+      'play': 'play',
+      'with': 'with',
+      'chick': 'chick',
+      'puppies': 'puppies',
+      'lambs': 'lambs',
+      'bunnies': 'bunnies',
+      'kittens': 'kittens',
+      'I play with 1 chick.': 's_chick_1',
+      'I play with 2 puppies.': 's_puppies_2',
+      'I play with 3 lambs.': 's_lambs_3',
+      'I play with 4 bunnies.': 's_bunnies_4',
+      'I play with 5 kittens.': 's_kittens_5',
+      'Hi sweetie! I play with 5 cute kittens!': 'welcome',
+      "Hi sweetie! Let's play with 5 cute kittens!": 'welcome'
+    };
 
     function stopAllSpeech() {
-      if (currentCloudAudio) {
+      if (currentMp3Audio) {
         try {
-          currentCloudAudio.pause();
-          currentCloudAudio.currentTime = 0;
+          currentMp3Audio.pause();
+          currentMp3Audio.currentTime = 0;
         } catch (e) {}
-        currentCloudAudio = null;
+        currentMp3Audio = null;
       }
       if ('speechSynthesis' in window) {
         window.speechSynthesis.cancel();
@@ -1764,22 +1671,7 @@
       if (icon) icon.classList.remove('speaking-wave');
     }
 
-    function pickBestFemaleSystemVoice() {
-      if (!systemVoices.length) populateVoices();
-      if (selectedVoiceId.startsWith('sys:')) {
-        const targetURI = selectedVoiceId.slice(4);
-        const exact = systemVoices.find(v => v.voiceURI === targetURI);
-        if (exact) return exact;
-      }
-      // 優先找 Zira / Jenny / Aria / Samantha / Nicky 等女聲，避開 David 男聲
-      const female = systemVoices.find(v => {
-        const n = v.name.toLowerCase();
-        return !MALE_OR_LOW_KEYWORDS.some(m => n.includes(m));
-      });
-      return female || systemVoices[0];
-    }
-
-    function speakWithSystemVoice(text, overridePitch, overrideRate, onDone) {
+    function fallbackSystemSpeak(text, onDone) {
       if (!('speechSynthesis' in window)) {
         if (onDone) onDone();
         return;
@@ -1787,107 +1679,71 @@
       const icon = document.getElementById('speakerIcon');
       if (icon) icon.classList.add('speaking-wave');
 
-      setTimeout(() => {
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = 'en-US';
-        const chosen = pickBestFemaleSystemVoice();
-        if (chosen) utter.voice = chosen;
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      utter.pitch = selectedTeacher === 'ana' ? 1.4 : 1.25;
+      utter.rate = 0.94 * playbackRate;
+      const voices = window.speechSynthesis.getVoices();
+      const female = voices.find(v => /zira|jenny|aria|samantha|nicky|ava|google us/i.test(v.name));
+      if (female) utter.voice = female;
 
-        // 若本機只剩男聲（例如 David），自動再額外拉高 pitch 補償
-        const isLikelyMale = chosen && MALE_OR_LOW_KEYWORDS.some(m => chosen.name.toLowerCase().includes(m));
-        const baseP = overridePitch || voicePitch;
-        utter.pitch = Math.min(1.8, isLikelyMale ? baseP + 0.35 : baseP);
-        utter.rate = overrideRate || voiceRate;
-        utter.volume = 1.0;
-
-        utter.onend = () => {
-          if (icon) icon.classList.remove('speaking-wave');
-          if (onDone) onDone();
-        };
-        utter.onerror = () => {
-          if (icon) icon.classList.remove('speaking-wave');
-          if (onDone) onDone();
-        };
-        window.speechSynthesis.speak(utter);
-      }, 40);
-    }
-
-    async function speakWithCloudNeural(text, teacher, onDone) {
-      const icon = document.getElementById('speakerIcon');
-      if (icon) icon.classList.add('speaking-wave');
-
-      const pitchHzOffset = Math.round((voicePitch - 1.22) * 50);
-      const finalHz = `${teacher.basePitchHz + pitchHzOffset >= 0 ? '+' : ''}${teacher.basePitchHz + pitchHzOffset}Hz`;
-      const ratePct = `${Math.round((voiceRate - 1.0) * 100)}%`;
-      const cacheKey = `${teacher.voice}|${finalHz}|${ratePct}|${text}`;
-
-      try {
-        let blobUrl = audioBlobCache.get(cacheKey);
-        if (!blobUrl) {
-          const params = new URLSearchParams({
-            t: text,
-            v: teacher.voice,
-            r: ratePct,
-            p: finalHz
-          });
-          const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), 3200);
-          const res = await fetch(`https://tts.travisvn.com/api/tts?${params.toString()}`, {
-            signal: controller.signal
-          });
-          clearTimeout(timer);
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          const blob = await res.blob();
-          if (!blob || blob.size < 200) throw new Error('Empty audio');
-          blobUrl = URL.createObjectURL(blob);
-          audioBlobCache.set(cacheKey, blobUrl);
-        }
-
-        const audio = new Audio(blobUrl);
-        currentCloudAudio = audio;
-        updateEngineBadge(`☁️ 雲端自然女聲：${teacher.voice.replace('en-US-', '').replace('Neural', '')}`);
-        audio.onended = () => {
-          if (icon) icon.classList.remove('speaking-wave');
-          if (onDone) onDone();
-        };
-        audio.onerror = () => {
-          if (icon) icon.classList.remove('speaking-wave');
-          speakWithSystemVoice(text, teacher.pitchMult, teacher.rate, onDone);
-        };
-        await audio.play();
-      } catch (err) {
-        // 若網路阻擋外部 TTS，仍會套用該位老師專屬的 pitchMult 與 rate，確保切換不同老師時音色明顯不同！
-        updateEngineBadge(`💻 本機調校聲線（音調 ${teacher.pitchMult}）`);
-        speakWithSystemVoice(text, teacher.pitchMult, teacher.rate, onDone);
-      }
+      utter.onend = () => {
+        if (icon) icon.classList.remove('speaking-wave');
+        if (onDone) onDone();
+      };
+      utter.onerror = () => {
+        if (icon) icon.classList.remove('speaking-wave');
+        if (onDone) onDone();
+      };
+      window.speechSynthesis.speak(utter);
     }
 
     function speakText(text, onDone) {
       unlockAudio();
       stopAllSpeech();
 
-      if (selectedVoiceId.startsWith('cloud:')) {
-        const teacher = CLOUD_TEACHERS.find(t => t.id === selectedVoiceId) || CLOUD_TEACHERS[0];
-        speakWithCloudNeural(text, teacher, onDone);
-      } else if (selectedVoiceId === 'preset:cheerful') {
-        updateEngineBadge('🌟 活潑高音小老師（音調 1.45）');
-        speakWithSystemVoice(text, 1.45, 0.98, onDone);
-      } else if (selectedVoiceId === 'preset:sweet') {
-        updateEngineBadge('🌸 溫柔甜美大姐姐（音調 1.25）');
-        speakWithSystemVoice(text, 1.25, 0.90, onDone);
+      const key = TEXT_TO_MP3_KEY[text];
+      if (key) {
+        const mp3Path = `audio/${selectedTeacher}/${key}.mp3`;
+        const icon = document.getElementById('speakerIcon');
+        if (icon) icon.classList.add('speaking-wave');
+
+        const audio = new Audio(mp3Path);
+        audio.playbackRate = playbackRate;
+        currentMp3Audio = audio;
+
+        audio.onended = () => {
+          if (icon) icon.classList.remove('speaking-wave');
+          updateVoiceStatus(`✅ 正在使用本地 MP3：${mp3Path}`);
+          if (onDone) onDone();
+        };
+
+        audio.onerror = () => {
+          if (icon) icon.classList.remove('speaking-wave');
+          updateVoiceStatus(`⚠️ 找不到 ${mp3Path}（自動改用系統語音）`);
+          fallbackSystemSpeak(text, onDone);
+        };
+
+        audio.play().catch(() => {
+          if (icon) icon.classList.remove('speaking-wave');
+          fallbackSystemSpeak(text, onDone);
+        });
       } else {
-        const chosen = pickBestFemaleSystemVoice();
-        updateEngineBadge(`💻 系統語音：${chosen ? chosen.name : '預設'}`);
-        speakWithSystemVoice(text, voicePitch, voiceRate, onDone);
+        // 第 5 關自由創造器組出的書本外新組合（例如 "I play with 2 chicks."）使用系統語音朗讀
+        fallbackSystemSpeak(text, onDone);
       }
     }
 
+    function updateVoiceStatus(msg) {
+      const pill = document.getElementById('engineStatusPill');
+      if (pill) pill.textContent = msg;
+    }
+
     function openVoiceModal() {
-      populateVoices();
-      document.getElementById('pitchRange').value = voicePitch;
-      document.getElementById('pitchVal').textContent = voicePitch.toFixed(2);
-      document.getElementById('rateRange').value = voiceRate;
-      document.getElementById('rateVal').textContent = voiceRate.toFixed(2);
+      document.getElementById('teacherSelect').value = selectedTeacher;
+      document.getElementById('rateRange').value = playbackRate;
+      document.getElementById('rateVal').textContent = playbackRate.toFixed(2);
+      updateVoiceStatus(`🎵 目前選擇：${selectedTeacher === 'ana' ? 'Ana 老師' : 'Jenny 老師'} (audio/${selectedTeacher}/)`);
       document.getElementById('voiceModal').classList.remove('hidden');
     }
 
@@ -1895,51 +1751,19 @@
       document.getElementById('voiceModal').classList.add('hidden');
     }
 
-    function updatePitchLabel(v) {
-      voicePitch = parseFloat(v);
-      document.getElementById('pitchVal').textContent = voicePitch.toFixed(2);
-    }
-
     function updateRateLabel(v) {
-      voiceRate = parseFloat(v);
-      document.getElementById('rateVal').textContent = voiceRate.toFixed(2);
+      playbackRate = parseFloat(v);
+      document.getElementById('rateVal').textContent = playbackRate.toFixed(2);
     }
 
     function saveVoicePrefs() {
-      const sel = document.getElementById('voiceSelect');
-      if (sel && sel.value) {
-        selectedVoiceId = sel.value;
-        localStorage.setItem('story_voice_id_v3', selectedVoiceId);
-      }
-      localStorage.setItem('story_voice_pitch_v3', String(voicePitch));
-      localStorage.setItem('story_voice_rate_v3', String(voiceRate));
+      selectedTeacher = document.getElementById('teacherSelect').value;
+      localStorage.setItem('story_mp3_teacher', selectedTeacher);
+      localStorage.setItem('story_mp3_rate', String(playbackRate));
     }
 
-    // 切換選單時立刻自動試聽，馬上感受差異
-    function onVoiceChanged() {
+    function onTeacherChanged() {
       saveVoicePrefs();
-      if (selectedVoiceId.startsWith('cloud:')) {
-        const t = CLOUD_TEACHERS.find(x => x.id === selectedVoiceId);
-        if (t) {
-          voicePitch = t.pitchMult;
-          voiceRate = t.rate;
-          document.getElementById('pitchRange').value = voicePitch;
-          document.getElementById('pitchVal').textContent = voicePitch.toFixed(2);
-          document.getElementById('rateRange').value = voiceRate;
-          document.getElementById('rateVal').textContent = voiceRate.toFixed(2);
-          saveVoicePrefs();
-        }
-      } else if (selectedVoiceId === 'preset:cheerful') {
-        voicePitch = 1.45; voiceRate = 0.98;
-        document.getElementById('pitchRange').value = voicePitch;
-        document.getElementById('pitchVal').textContent = '1.45';
-        saveVoicePrefs();
-      } else if (selectedVoiceId === 'preset:sweet') {
-        voicePitch = 1.25; voiceRate = 0.90;
-        document.getElementById('pitchRange').value = voicePitch;
-        document.getElementById('pitchVal').textContent = '1.25';
-        saveVoicePrefs();
-      }
       testTeacherVoice();
     }
 
