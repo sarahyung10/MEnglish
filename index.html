@@ -1662,7 +1662,7 @@
       } else {
         pillBtn.className = 'profile-pill-btn guest-mode';
         badgeText.textContent = '🎈 Guest Play';
-        document.getElementById('nookWelcomeTitle').textContent = 'Welcome to Little Bear's Corner (Guest)';
+        document.getElementById('nookWelcomeTitle').textContent = "Welcome to Little Bear's Corner (Guest)";
         document.getElementById('nookWelcomeSub').textContent =
           'Currently in "🎈 Guest Play Mode" — have fun exploring without changing My Progress!';
         document.getElementById('stickerCountLabel').textContent = 'Guest Stickers';
@@ -2596,7 +2596,7 @@
         }
       } else if (currentBookId === 'dear-santa') {
         if (stage === 1) {
-          document.getElementById('promptTitle').textContent = '🎁 Lift the flap! Unwrap & match Santa's gifts!';
+          document.getElementById('promptTitle').textContent = "🎁 Lift the flap! Unwrap & match Santa's gifts!";
           document.getElementById('replayBtn').classList.add('hidden');
           renderStage1Memory(SANTA_ITEMS, true, 2);
         } else if (stage === 2) {
@@ -2615,7 +2615,7 @@
           questionQueue = shuffle(SANTA_ITEMS).slice(0, 3);
           renderWordTrain(['So', 'he', 'wrapped', 'up'], SANTA_ITEMS, 5);
         } else {
-          document.getElementById('promptTitle').textContent = '🎤 Bear Echo Mic: Read Santa's story out loud!';
+          document.getElementById('promptTitle').textContent = "🎤 Bear Echo Mic: Read Santa's story out loud!";
           document.getElementById('replayBtn').classList.remove('hidden');
           questionQueue = shuffle(SANTA_ITEMS).slice(0, 3);
           renderEchoReadAloud(5);
