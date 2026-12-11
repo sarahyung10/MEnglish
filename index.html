@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>小寶貝英語故事屋 | Little Bear's Reading Corner</title>
+  <title>Little Bear's Reading Corner</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
@@ -1283,8 +1283,8 @@
           <path d="M59 66 Q65 71 71 66" stroke="#4A3C31" stroke-width="3" stroke-linecap="round"/>
         </svg>
       </div>
-      <h2 style="margin:0 0 4px;font-size:1.42rem;font-weight:900;">小寶貝英語故事屋</h2>
-      <p id="entryGateHint" style="margin:0;font-size:0.9rem;font-weight:700;color:var(--ink-soft);">請輸入專屬通行密碼開始閱讀 🔑</p>
+      <h2 style="margin:0 0 4px;font-size:1.42rem;font-weight:900;">Little Bear's Reading Corner</h2>
+      <p id="entryGateHint" style="margin:0;font-size:0.9rem;font-weight:700;color:var(--ink-soft);">Enter the secret passcode to start 🔑</p>
 
       <div class="pin-dots-display" id="pinDotsDisplay">
         <span class="pin-dot" id="pdot0"></span>
@@ -1303,7 +1303,7 @@
         <button class="key-btn" onclick="pressGateKey('7')">7</button>
         <button class="key-btn" onclick="pressGateKey('8')">8</button>
         <button class="key-btn" onclick="pressGateKey('9')">9</button>
-        <button class="key-btn action-key" onclick="clearGateKeys()">清除</button>
+        <button class="key-btn action-key" onclick="clearGateKeys()">Clear</button>
         <button class="key-btn" onclick="pressGateKey('0')">0</button>
         <button class="key-btn action-key" onclick="backspaceGateKey()">⌫</button>
       </div>
@@ -1322,27 +1322,27 @@
         <circle cx="32" cy="38" r="2.6" fill="#4A3C31"/>
         <path d="M28 43 Q32 47 36 43" stroke="#4A3C31" stroke-width="2.8" stroke-linecap="round"/>
       </svg>
-      <span>小寶貝英語故事屋</span>
+      <span>Little Bear's Reading Corner</span>
     </div>
 
     <div class="header-actions">
-      <button id="homeBtn" class="soft-btn mini hidden" onclick="goHome()">📚 回木頭書櫃</button>
+      <button id="homeBtn" class="soft-btn mini hidden" onclick="goHome()">📚 Bookshelf</button>
       <button id="profileBtn" class="profile-pill-btn kid-mode" onclick="openProfileModal()">
-        <span id="profileBadgeText">👧 寶貝專屬進度</span>
+        <span id="profileBadgeText">👧 My Progress</span>
       </button>
-      <button class="soft-btn mini blush" onclick="openVoiceModal()">🎙️ 換老師 / 試聽</button>
+      <button class="soft-btn mini blush" onclick="openVoiceModal()">🎙️ Teacher Voice</button>
     </div>
   </header>
 
   <main>
     <div id="inappWarning" class="inapp-banner hidden">
-      <span>💡 偵測到內建瀏覽器，若無聲音請點右上角「在 Safari 開啟」</span>
+      <span>💡 In-app browser detected. Tap "Open in Safari" for full audio!</span>
     </div>
 
     <!-- ================= 小熊木質閱讀角首頁 ================= -->
     <section id="libraryView">
       <div class="reading-nook-banner">
-        <div class="bear-companion" onclick="speakText('Hi sweetie! I play with 5 cute kittens!')" title="點點小熊打招呼">
+        <div class="bear-companion" onclick="speakText('Hi sweetie! I play with 5 cute kittens!')" title="Tap Little Bear to say hi!">
           <svg width="92" height="84" viewBox="0 0 130 118" fill="none">
             <circle cx="38" cy="28" r="12" fill="#E89B54" stroke="#4A3C31" stroke-width="3.5"/>
             <circle cx="38" cy="28" r="6" fill="#F8C89C"/>
@@ -1366,19 +1366,19 @@
         </div>
 
         <div class="nook-copy">
-          <h1 id="nookWelcomeTitle">小熊陪你讀繪本，把英文玩到熟！</h1>
-          <p id="nookWelcomeSub">目前為「👧 寶貝專屬進度」，各關卡完成度會自動保存；若有客人小朋友要玩，點右上角可切換「🎈 訪客試玩」。</p>
+          <h1 id="nookWelcomeTitle">Read & Play with Little Bear!</h1>
+          <p id="nookWelcomeSub">Currently on "👧 My Progress" — your stars and stickers are saved automatically! Tap top-right to switch to "🎈 Guest Play".</p>
         </div>
 
         <div class="sticker-counter">
-          <div class="count-num" id="stickerCountDisplay">🐻 0 枚</div>
-          <div class="count-label" id="stickerCountLabel">寶貝完讀貼紙</div>
+          <div class="count-num" id="stickerCountDisplay">🐻 0</div>
+          <div class="count-label" id="stickerCountLabel">Bear Stickers</div>
         </div>
       </div>
 
       <!-- 彩色布標書籤分類 -->
       <div class="bookmark-tabs">
-        <button class="bookmark-tab active" data-filter="all" onclick="filterBooks('all', this)">📚 全部繪本</button>
+        <button class="bookmark-tab active" data-filter="all" onclick="filterBooks('all', this)">📚 All Books</button>
         <button class="bookmark-tab" data-filter="jy-sight" onclick="filterBooks('jy-sight', this)">⭐ JY Sight Word Readers</button>
         <button class="bookmark-tab" data-filter="jy-phonics" onclick="filterBooks('jy-phonics', this)">🔤 JY Phonics Readers</button>
         <button class="bookmark-tab" data-filter="ort" onclick="filterBooks('ort', this)">🐶 Oxford Reading Tree</button>
@@ -1390,13 +1390,13 @@
           <!-- Book 1: Animal Babies (Math 9) -->
           <div class="hardcover-book" data-series="jy-sight">
             <div class="book-cover-frame">
-              <div id="sticker-animal-babies" class="completed-sticker hidden">🐻 已完讀</div>
+              <div id="sticker-animal-babies" class="completed-sticker hidden">🐻 Completed!</div>
               <img src="images/JYSW_09_cover_animal_babies.jpeg" alt="Animal Babies" style="width:100%;height:100%;object-fit:cover;display:block;">
             </div>
             <span class="series-ribbon">JY Sight Words · Math 9</span>
             <div class="book-title">Animal Babies</div>
-            <div class="book-progress-row" id="progress-animal-babies">關卡進度：0 / 6 關</div>
-            <button class="soft-btn coral" style="width:100%" onclick="startBook('animal-babies')">📖 打開繪本</button>
+            <div class="book-progress-row" id="progress-animal-babies">Progress: 0 / 6 Stages</div>
+            <button class="soft-btn coral" style="width:100%" onclick="startBook('animal-babies')">📖 Open Book</button>
           </div>
 
           <!-- 預留擴充卡片 1 -->
@@ -1405,9 +1405,9 @@
               📘
             </div>
             <span class="series-ribbon">JY Sight Word Readers</span>
-            <div class="book-title">下一本繪本</div>
-            <div class="book-progress-row">傳照片給我即可上架</div>
-            <button class="soft-btn" style="width:100%;opacity:0.65;" disabled>準備中...</button>
+            <div class="book-title">Next Storybook</div>
+            <div class="book-progress-row">Coming to the shelf soon</div>
+            <button class="soft-btn" style="width:100%;opacity:0.65;" disabled>Coming Soon</button>
           </div>
 
           <!-- 預留擴充卡片 2 -->
@@ -1416,9 +1416,9 @@
               🔤
             </div>
             <span class="series-ribbon" style="background:#DFF2E5;">JY Phonics Readers</span>
-            <div class="book-title">自然發音讀本</div>
-            <div class="book-progress-row">傳照片給我即可上架</div>
-            <button class="soft-btn" style="width:100%;opacity:0.65;" disabled>準備中...</button>
+            <div class="book-title">Phonics Reader</div>
+            <div class="book-progress-row">Coming to the shelf soon</div>
+            <button class="soft-btn" style="width:100%;opacity:0.65;" disabled>Coming Soon</button>
           </div>
 
           <!-- 預留擴充卡片 3 -->
@@ -1427,9 +1427,9 @@
               🐶
             </div>
             <span class="series-ribbon" style="background:#DCECF9;">Oxford Reading Tree</span>
-            <div class="book-title">牛津閱讀樹</div>
-            <div class="book-progress-row">傳照片給我即可上架</div>
-            <button class="soft-btn" style="width:100%;opacity:0.65;" disabled>準備中...</button>
+            <div class="book-title">Oxford Story</div>
+            <div class="book-progress-row">Coming to the shelf soon</div>
+            <button class="soft-btn" style="width:100%;opacity:0.65;" disabled>Coming Soon</button>
           </div>
         </div>
         <div class="wood-plank"></div>
@@ -1442,21 +1442,21 @@
         <div>
           <div class="stage-nav-bar">
             <div class="stage-dots" id="stageDots">
-              <button class="stage-dot-btn active" onclick="startStage(1)">1. 翻翻卡</button>
-              <button class="stage-dot-btn" onclick="startStage(2)">2. 點草叢數數</button>
-              <button class="stage-dot-btn" onclick="startStage(3)">3. 送玩具互動</button>
-              <button class="stage-dot-btn" onclick="startStage(4)">4. 句子小火車</button>
-              <button class="stage-dot-btn" onclick="startStage(5)">5. 泡泡派對</button>
-              <button class="stage-dot-btn" onclick="startStage(6)">6. 小熊跟讀機</button>
+              <button class="stage-dot-btn active" onclick="startStage(1)">1. Flip Cards</button>
+              <button class="stage-dot-btn" onclick="startStage(2)">2. Count</button>
+              <button class="stage-dot-btn" onclick="startStage(3)">3. Playdate</button>
+              <button class="stage-dot-btn" onclick="startStage(4)">4. Word Train</button>
+              <button class="stage-dot-btn" onclick="startStage(5)">5. Bubbles</button>
+              <button class="stage-dot-btn" onclick="startStage(6)">6. Echo Mic</button>
             </div>
             <div class="stars-bar" id="starsBar">☆☆☆</div>
           </div>
 
           <div class="prompt-area">
-            <h2 class="prompt-title" id="promptTitle">翻開卡片，聽聽是哪隻動物！</h2>
+            <h2 class="prompt-title" id="promptTitle">Flip the cards and match the animal friends!</h2>
             <button class="speaker-btn" id="replayBtn" onclick="replayCurrentPrompt()">
               <span id="speakerIcon">🔊</span>
-              <span>再聽一次</span>
+              <span>Listen Again</span>
             </button>
           </div>
 
@@ -1473,37 +1473,37 @@
   <!-- ================= 小讀者角色切換與家長鎖彈窗 ================= -->
   <div id="profileModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeProfileModal()">
     <div class="modal-card">
-      <h3>👨‍👩‍👧 切換閱讀檔案（進度隔離）</h3>
+      <h3>👨‍👩‍👧 Switch Reader Profile</h3>
 
       <div id="profileCardKid" class="profile-choice-card active-profile" onclick="selectProfile('kid')">
         <div>
-          <div style="font-weight:900;font-size:1.12rem;">👧 寶貝專屬進度</div>
-          <div style="font-size:0.86rem;color:var(--ink-soft);font-weight:700;" id="kidSummaryText">獨立保存各關卡進度與完讀貼紙</div>
+          <div style="font-weight:900;font-size:1.12rem;">👧 My Progress</div>
+          <div style="font-size:0.86rem;color:var(--ink-soft);font-weight:700;" id="kidSummaryText">Saves all stages & Bear stickers</div>
         </div>
         <span id="kidCheckIcon" style="font-size:1.3rem;">✅</span>
       </div>
 
       <div id="profileCardGuest" class="profile-choice-card" onclick="selectProfile('guest')">
         <div>
-          <div style="font-weight:900;font-size:1.12rem;">🎈 訪客試玩模式</div>
-          <div style="font-size:0.86rem;color:var(--ink-soft);font-weight:700;">親戚朋友小孩試玩用，不會弄亂寶貝紀錄</div>
+          <div style="font-weight:900;font-size:1.12rem;">🎈 Guest Play Mode</div>
+          <div style="font-size:0.86rem;color:var(--ink-soft);font-weight:700;">For friends visiting — keeps main progress safe!</div>
         </div>
         <span id="guestCheckIcon" style="font-size:1.3rem;"></span>
       </div>
 
       <div style="border-top:2px dashed rgba(74,60,49,0.2);padding-top:14px;margin-top:12px;">
         <div class="control-group" style="margin-bottom:10px;">
-          <label for="pinInput">🔒 選填：設定 4 位數家長密碼（切回「寶貝專屬」時需輸入）：</label>
-          <input type="password" id="pinInput" maxlength="4" inputmode="numeric" placeholder="留空表示免密碼直接切換">
+          <label for="pinInput">🔒 Optional 4-digit Parent Lock (to switch back):</label>
+          <input type="password" id="pinInput" maxlength="4" inputmode="numeric" placeholder="Leave blank for no lock">
         </div>
         <div style="display:flex;gap:8px;justify-content:space-between;">
-          <button class="soft-btn mini honey" onclick="savePinSetting()">💾 儲存密碼設定</button>
-          <button class="soft-btn mini" onclick="resetCurrentProfileProgress()">🗑️ 清除目前角色進度</button>
+          <button class="soft-btn mini honey" onclick="savePinSetting()">💾 Save PIN</button>
+          <button class="soft-btn mini" onclick="resetCurrentProfileProgress()">🗑️ Reset Progress</button>
         </div>
       </div>
 
       <div style="text-align:right;margin-top:16px;">
-        <button class="soft-btn sage" style="width:100%;" onclick="closeProfileModal()">完成</button>
+        <button class="soft-btn sage" style="width:100%;" onclick="closeProfileModal()">Done</button>
       </div>
     </div>
   </div>
@@ -1511,29 +1511,29 @@
   <!-- ================= 老師聲音切換彈窗（純本地 MP3） ================= -->
   <div id="voiceModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeVoiceModal()">
     <div class="modal-card">
-      <h3>🎙️ 選擇美式女老師（本地高清 MP3）</h3>
-      <div class="status-pill" id="engineStatusPill">🎵 目前選擇：Ana 老師 (audio/ana/)</div>
+      <h3>🎙️ Choose Your Teacher Voice</h3>
+      <div class="status-pill" id="engineStatusPill">🎵 Current Teacher: Ms. Ana</div>
 
       <div class="control-group">
-        <label for="teacherSelect">選擇語音老師（切換時會直接播放試聽）：</label>
+        <label for="teacherSelect">Select Teacher (tap to preview):</label>
         <select id="teacherSelect" onchange="onTeacherChanged()">
-          <option value="ana">🌟 Ana 老師（美式活潑小女孩聲 · audio/ana/）</option>
-          <option value="jenny">🌸 Jenny 老師（美式溫柔甜美女老師 · audio/jenny/）</option>
+          <option value="ana">🌟 Ms. Ana (Playful & Bright)</option>
+          <option value="jenny">🌸 Ms. Jenny (Warm & Gentle)</option>
         </select>
       </div>
 
       <div class="control-group">
-        <label for="rateRange">MP3 播放速度：<span id="rateVal">1.00</span>x</label>
+        <label for="rateRange">Voice Speed: <span id="rateVal">1.00</span>x</label>
         <input type="range" id="rateRange" min="0.80" max="1.20" step="0.05" value="1.00" oninput="updateRateLabel(this.value)" onchange="saveVoicePrefs()">
       </div>
 
       <div style="display:flex;gap:10px;justify-content:space-between;margin-top:16px;">
-        <button class="soft-btn sky" style="flex:1;" onclick="testTeacherVoice()">🔊 試聽老師聲音</button>
-        <button class="soft-btn sage" onclick="closeVoiceModal()">完成</button>
+        <button class="soft-btn sky" style="flex:1;" onclick="testTeacherVoice()">🔊 Preview Voice</button>
+        <button class="soft-btn sage" onclick="closeVoiceModal()">Done</button>
       </div>
 
       <div class="tip-note">
-        ✅ 已鎖定全程使用 <code>audio/ana/</code> 或 <code>audio/jenny/</code> 內的 MP3 音檔，不會混入系統成年女聲。
+        ✅ Using local studio MP3 voices (<code>audio/ana/</code> &amp; <code>audio/jenny/</code>).
       </div>
     </div>
   </div>
@@ -1573,7 +1573,7 @@
         if (enteredGateCode === ENTRY_PIN_CODE) {
           playCorrectChime();
           sessionStorage.setItem('story_gate_unlocked', 'yes');
-          document.getElementById('entryGateHint').textContent = '🎉 密碼正確，歡迎進入故事屋！';
+          document.getElementById('entryGateHint').textContent = '🎉 Unlocked! Welcome to Reading Corner!';
           setTimeout(() => {
             document.getElementById('entryGateOverlay').classList.add('hidden');
           }, 350);
@@ -1581,7 +1581,7 @@
           playGentleBoop();
           const dotsBox = document.getElementById('pinDotsDisplay');
           dotsBox.classList.add('shake');
-          document.getElementById('entryGateHint').textContent = '密碼不對喔，請再試一次 🔑';
+          document.getElementById('entryGateHint').textContent = 'Oops, try again! 🔑';
           setTimeout(() => {
             dotsBox.classList.remove('shake');
             enteredGateCode = '';
@@ -1645,23 +1645,23 @@
       const badgeText = document.getElementById('profileBadgeText');
       if (isKid) {
         pillBtn.className = 'profile-pill-btn kid-mode';
-        badgeText.textContent = '👧 寶貝專屬進度';
-        document.getElementById('nookWelcomeTitle').textContent = '小熊陪你讀繪本，把英文玩到熟！';
+        badgeText.textContent = '👧 My Progress';
+        document.getElementById('nookWelcomeTitle').textContent = 'Read & Play with Little Bear!';
         document.getElementById('nookWelcomeSub').textContent =
-          '目前為「👧 寶貝專屬進度」，各關卡完成度會自動保存；若有客人小朋友要玩，點右上角可切換「🎈 訪客試玩」。';
-        document.getElementById('stickerCountLabel').textContent = '寶貝完讀貼紙';
+          'Currently on "👧 My Progress" — your stars and stickers are saved automatically! Tap top-right to switch to "🎈 Guest Play".';
+        document.getElementById('stickerCountLabel').textContent = 'Bear Stickers';
       } else {
         pillBtn.className = 'profile-pill-btn guest-mode';
-        badgeText.textContent = '🎈 訪客試玩中';
-        document.getElementById('nookWelcomeTitle').textContent = '歡迎來到小熊閱讀角（訪客模式）';
+        badgeText.textContent = '🎈 Guest Play';
+        document.getElementById('nookWelcomeTitle').textContent = 'Welcome to Little Bear\'s Corner (Guest)';
         document.getElementById('nookWelcomeSub').textContent =
-          '目前為「🎈 訪客試玩模式」，怎麼玩都不會影響寶貝的正式學習進度喔！';
-        document.getElementById('stickerCountLabel').textContent = '訪客試玩貼紙';
+          'Currently in "🎈 Guest Play Mode" — have fun exploring without changing My Progress!';
+        document.getElementById('stickerCountLabel').textContent = 'Guest Stickers';
       }
 
       const bookInfo = data.books['animal-babies'] || { stages: [], completed: false };
       const completedBooksCount = Object.values(data.books).filter(b => b.completed).length;
-      document.getElementById('stickerCountDisplay').textContent = `🐻 ${completedBooksCount} 枚`;
+      document.getElementById('stickerCountDisplay').textContent = `🐻 ${completedBooksCount}`;
 
       const stickerEl = document.getElementById('sticker-animal-babies');
       if (stickerEl) {
@@ -1673,8 +1673,8 @@
       if (progRow) {
         const doneCnt = bookInfo.stages ? bookInfo.stages.length : 0;
         progRow.textContent = doneCnt > 0
-          ? `已完成：${doneCnt} / ${TOTAL_STAGES} 關 ⭐`
-          : `關卡進度：0 / ${TOTAL_STAGES} 關`;
+          ? `Completed: ${doneCnt} / ${TOTAL_STAGES} Stages ⭐`
+          : `Progress: 0 / ${TOTAL_STAGES} Stages`;
       }
     }
 
@@ -1684,7 +1684,7 @@
       const kidBook = kidData.books['animal-babies'];
       const doneCnt = kidBook && kidBook.stages ? kidBook.stages.length : 0;
       document.getElementById('kidSummaryText').textContent =
-        `《Animal Babies》已完成 ${doneCnt} / ${TOTAL_STAGES} 關`;
+        `Animal Babies: ${doneCnt} / ${TOTAL_STAGES} Stages done`;
 
       document.getElementById('profileCardKid').classList.toggle('active-profile', activeProfile === 'kid');
       document.getElementById('profileCardGuest').classList.toggle('active-profile', activeProfile === 'guest');
@@ -1700,9 +1700,9 @@
     function selectProfile(targetProfile) {
       if (targetProfile === activeProfile) return;
       if (targetProfile === 'kid' && parentPin) {
-        const entered = prompt('請輸入 4 位數家長密碼以切回「👧 寶貝專屬進度」：');
+        const entered = prompt('Enter 4-digit Parent PIN to switch back to My Progress:');
         if (entered !== parentPin) {
-          alert('密碼不正確，維持目前模式。');
+          alert('Incorrect PIN.');
           return;
         }
       }
@@ -1716,17 +1716,17 @@
     function savePinSetting() {
       const val = document.getElementById('pinInput').value.trim();
       if (val && !/^\d{4}$/.test(val)) {
-        alert('請輸入 4 位數字（或留空取消密碼）。');
+        alert('Please enter 4 digits (or leave blank to remove PIN).');
         return;
       }
       parentPin = val;
       localStorage.setItem('story_parent_pin', parentPin);
-      alert(parentPin ? '已設定家長密碼鎖！' : '已取消密碼鎖，可自由切換。');
+      alert(parentPin ? 'Parent PIN saved!' : 'Parent PIN removed.');
     }
 
     function resetCurrentProfileProgress() {
-      const label = activeProfile === 'kid' ? '👧 寶貝專屬進度' : '🎈 訪客試玩模式';
-      if (confirm(`確定要清除「${label}」的所有關卡與貼紙紀錄嗎？`)) {
+      const label = activeProfile === 'kid' ? 'My Progress' : 'Guest Play';
+      if (confirm(`Reset all stages and stickers for ${label}?`)) {
         localStorage.removeItem(getStorageKey());
         refreshLibraryUI();
         refreshStageDotsUI();
@@ -2008,7 +2008,7 @@
       };
 
       audio.onended = () => {
-        updateVoiceStatus(`✅ 正在播放：${mp3Path}`);
+        updateVoiceStatus(`✅ Playing: ${mp3Path}`);
         finish();
       };
 
@@ -2020,12 +2020,12 @@
           currentMp3Audio = retryAudio;
           retryAudio.onended = finish;
           retryAudio.onerror = () => {
-            updateVoiceStatus(`⚠️ 無法讀取 ${mp3Path}，請確認 GitHub 已上傳該音檔`);
+            updateVoiceStatus(`⚠️ Missing ${mp3Path} — check GitHub audio folder`);
             finish();
           };
           retryAudio.play().catch(finish);
         } else {
-          updateVoiceStatus(`⚠️ 無法讀取 ${mp3Path}，請確認 GitHub 已上傳該音檔`);
+          updateVoiceStatus(`⚠️ Missing ${mp3Path} — check GitHub audio folder`);
           finish();
         }
       };
@@ -2044,7 +2044,7 @@
       document.getElementById('teacherSelect').value = selectedTeacher;
       document.getElementById('rateRange').value = playbackRate;
       document.getElementById('rateVal').textContent = playbackRate.toFixed(2);
-      updateVoiceStatus(`🎵 目前選擇：${selectedTeacher === 'ana' ? 'Ana 老師' : 'Jenny 老師'} (audio/${selectedTeacher}/)`);
+      updateVoiceStatus(`🎵 Teacher: ${selectedTeacher === 'ana' ? 'Ms. Ana' : 'Ms. Jenny'} (audio/${selectedTeacher}/)`);
       document.getElementById('voiceModal').classList.remove('hidden');
     }
 
@@ -2350,31 +2350,31 @@
       refreshStageDotsUI();
 
       if (stage === 1) {
-        document.getElementById('promptTitle').textContent = '翻翻卡躲貓貓：幫動物找一樣的好朋友！';
+        document.getElementById('promptTitle').textContent = 'Flip the cards and match the animal friends!';
         document.getElementById('replayBtn').classList.add('hidden');
         renderStage1Memory();
       } else if (stage === 2) {
-        document.getElementById('promptTitle').textContent = '聽句子，點草叢把動物一隻一隻叫出來！';
+        document.getElementById('promptTitle').textContent = 'Listen and tap the grass to call the animals!';
         document.getElementById('replayBtn').classList.remove('hidden');
         questionQueue = shuffle(ANIMAL_ITEMS).slice(0, 3);
         renderStage2TapSpawn();
       } else if (stage === 3) {
-        document.getElementById('promptTitle').textContent = '聽聽看要跟誰玩，把玩具送給牠！';
+        document.getElementById('promptTitle').textContent = 'Listen! Who wants to play? Give them the toy!';
         document.getElementById('replayBtn').classList.remove('hidden');
         questionQueue = shuffle(ANIMAL_ITEMS).slice(0, 3);
         renderStage3Playdate();
       } else if (stage === 4) {
-        document.getElementById('promptTitle').textContent = '照順序點車廂，拼出 I play with！';
+        document.getElementById('promptTitle').textContent = 'Tap the words in order: I play with!';
         document.getElementById('replayBtn').classList.remove('hidden');
         questionQueue = shuffle(ANIMAL_ITEMS).slice(0, 3);
         renderStage4SentenceTrain();
       } else if (stage === 5) {
-        document.getElementById('promptTitle').textContent = '🫧 泡泡派對：聽聲音，戳破正確的動物泡泡！';
+        document.getElementById('promptTitle').textContent = '🫧 Bubble Party: Listen and pop the right bubble!';
         document.getElementById('replayBtn').classList.remove('hidden');
         questionQueue = shuffle(ANIMAL_ITEMS);
         renderStage5BubbleParty();
       } else {
-        document.getElementById('promptTitle').textContent = '🎤 小熊回音跟讀機：聽老師念，換你大聲念念看！';
+        document.getElementById('promptTitle').textContent = '🎤 Bear Echo Mic: Listen, then say it out loud!';
         document.getElementById('replayBtn').classList.remove('hidden');
         questionQueue = shuffle(ANIMAL_ITEMS).slice(0, 3);
         renderStage6EchoReadAloud();
@@ -2423,7 +2423,7 @@
                 playCorrectChime();
                 matchedPairs++;
                 updateStars(matchedPairs, 3);
-                document.getElementById('helperFeedback').textContent = `🐻 找到一對 ${item.word}！`;
+                document.getElementById('helperFeedback').textContent = `🐻 Yay! You matched ${item.word}!`;
                 flippedCards = [];
                 isLocked = false;
 
@@ -2466,14 +2466,14 @@
       container.innerHTML = `
         <div class="meadow-stage">
           <div class="grass-meadow" id="grassMeadow">
-            <span class="meadow-placeholder">點下面的草叢，把動物朋友叫出來！</span>
+            <span class="meadow-placeholder">Tap the green bush below to call an animal!</span>
           </div>
           <div class="bush-controls">
             <button class="magic-bush-btn" id="spawnBushBtn">
-              <span>🌿 點草叢叫出一隻</span>
+              <span>🌿 Tap Bush (+1)</span>
             </button>
-            <button class="soft-btn" id="resetBushBtn" style="padding:12px 16px;">🔄 重數</button>
-            <button class="soft-btn coral" id="checkCountBtn">🔔 叫好了！</button>
+            <button class="soft-btn" id="resetBushBtn" style="padding:12px 16px;">🔄 Reset</button>
+            <button class="soft-btn coral" id="checkCountBtn">🔔 All Ready!</button>
           </div>
         </div>
       `;
@@ -2483,7 +2483,7 @@
       function refreshMeadow() {
         meadow.innerHTML = '';
         if (spawnedAnimals.length === 0) {
-          meadow.innerHTML = `<span class="meadow-placeholder">點下面的草叢，把動物朋友叫出來！</span>`;
+          meadow.innerHTML = `<span class="meadow-placeholder">Tap the green bush below to call an animal!</span>`;
           return;
         }
         spawnedAnimals.forEach((animalId, idx) => {
@@ -2505,7 +2505,7 @@
         if (isLocked) return;
         if (spawnedAnimals.length >= 5) {
           playGentleBoop();
-          document.getElementById('helperFeedback').textContent = '這本書最多 5 隻喔，點「🔔 叫好了！」或「🔄 重數」！';
+          document.getElementById('helperFeedback').textContent = 'Up to 5 animals in this book! Tap "🔔 All Ready!" or "🔄 Reset".';
           return;
         }
         spawnedAnimals.push(target.id);
@@ -2545,8 +2545,8 @@
           playGentleBoop();
           document.getElementById('helperFeedback').textContent =
             spawnedAnimals.length < target.count
-              ? '好像還少幾隻喔，再聽一次句子看看！'
-              : '多出來了喔，按「重數」再試一次！';
+              ? 'Need a few more! Listen again and tap the bush!'
+              : 'Too many! Tap "🔄 Reset" and try again!';
           speakText(target.sentence);
         }
       };
@@ -2569,7 +2569,7 @@
       container.innerHTML = `
         <div class="playdate-arena">
           <div class="toy-basket-box">
-            <span>把小禮物送給牠（拖過去或直接點動物）：</span>
+            <span>Give the toy to the right friends (drag or tap):</span>
             <div class="toy-token" id="draggableToy" draggable="true">${target.toy}</div>
           </div>
           <div class="pet-friends-row" id="petFriendsRow"></div>
@@ -2599,7 +2599,7 @@
 
             playAnimalSound(target.id);
             setTimeout(() => playCorrectChime(), 280);
-            document.getElementById('helperFeedback').textContent = `🐻 好開心！${target.sentence}`;
+            document.getElementById('helperFeedback').textContent = `🐻 So happy! ${target.sentence}`;
 
             setTimeout(() => {
               speakText(target.sentence, () => {
@@ -2760,7 +2760,7 @@
             clearBubbleTimer();
             playBubblePopSound();
             bubble.classList.add('popped-correct');
-            document.getElementById('helperFeedback').textContent = `🫧 啵！戳中 ${target.sentence}`;
+            document.getElementById('helperFeedback').textContent = `🫧 Pop! ${target.sentence}`;
 
             setTimeout(() => {
               playAnimalSound(target.id);
@@ -2858,7 +2858,7 @@
             <div class="echo-sentence-pill">
               <span>${target.sentence}</span>
             </div>
-            <div class="volume-meter-wrap" title="說話時音波會跟著跳動">
+            <div class="volume-meter-wrap" title="Sound waves dance when you speak!">
               ${Array.from({ length: 9 }, (_, i) => `<span class="vol-bar" id="vbar${i}"></span>`).join('')}
             </div>
           </div>
@@ -2866,10 +2866,10 @@
           <div class="echo-controls-row">
             <button class="mic-record-btn" id="micRecordBtn">
               <span id="micBtnIcon">🎤</span>
-              <span id="micBtnLabel">點我開始跟讀（4秒）</span>
+              <span id="micBtnLabel">Tap to Speak (4s)</span>
             </button>
-            <button class="soft-btn honey hidden" id="echoCompareBtn">🎧 聽老師＋我的回音</button>
-            <button class="soft-btn sage hidden" id="echoNextBtn">⭐ 念好了！下一句</button>
+            <button class="soft-btn honey hidden" id="echoCompareBtn">🎧 Teacher + My Echo</button>
+            <button class="soft-btn sage hidden" id="echoNextBtn">⭐ Great Job! Next</button>
           </div>
         </div>
       `;
@@ -2881,13 +2881,13 @@
 
       function playTeacherThenKidEcho() {
         if (!recordedAudioUrl) return;
-        document.getElementById('helperFeedback').textContent = '👩‍🏫 先聽老師示範...';
+        document.getElementById('helperFeedback').textContent = '👩‍🏫 Listen to Teacher first...';
         speakText(target.sentence, () => {
           setTimeout(() => {
-            document.getElementById('helperFeedback').textContent = '👧 換寶貝的可愛回音！';
+            document.getElementById('helperFeedback').textContent = '👧 Now listen to your voice!';
             const kidAudio = new Audio(recordedAudioUrl);
             kidAudio.onended = () => {
-              document.getElementById('helperFeedback').textContent = '🐻 哇～念得超棒！可以再練一次或按「⭐ 念好了！」';
+              document.getElementById('helperFeedback').textContent = '🐻 Awesome reading! Try again or tap "⭐ Great Job! Next"!';
             };
             kidAudio.play().catch(() => {});
           }, 300);
@@ -2920,7 +2920,7 @@
         unlockAudio();
 
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-          document.getElementById('helperFeedback').textContent = '💡 此瀏覽器不支援麥克風錄音，可直接跟著念並按「⭐ 念好了！」';
+          document.getElementById('helperFeedback').textContent = '💡 Mic unavailable here — say it aloud and tap "⭐ Great Job! Next"!';
           nextBtn.classList.remove('hidden');
           return;
         }
@@ -2957,8 +2957,8 @@
           }
 
           micBtn.classList.add('recording');
-          micLabel.textContent = '錄音中...（講完可點停止）';
-          document.getElementById('helperFeedback').textContent = '🐻 小熊正在認真聽你念喔！';
+          micLabel.textContent = 'Listening... (Tap to stop)';
+          document.getElementById('helperFeedback').textContent = '🐻 Little Bear is listening carefully!';
 
           mediaRecorder.ondataavailable = (e) => {
             if (e.data && e.data.size > 0) recordedChunks.push(e.data);
@@ -2966,7 +2966,7 @@
 
           mediaRecorder.onstop = () => {
             micBtn.classList.remove('recording');
-            micLabel.textContent = '🎤 再錄一次';
+            micLabel.textContent = '🎤 Record Again';
             if (recordedChunks.length > 0) {
               const blob = new Blob(recordedChunks, { type: mediaRecorder.mimeType || 'audio/mp4' });
               if (recordedAudioUrl) URL.revokeObjectURL(recordedAudioUrl);
@@ -2982,7 +2982,7 @@
             if (isRecordingNow) stopEchoRecording(false);
           }, 4200);
         } catch (err) {
-          document.getElementById('helperFeedback').textContent = '⚠️ 請在 Safari 允許麥克風權限，或直接跟著念後按「⭐ 念好了！」';
+          document.getElementById('helperFeedback').textContent = '⚠️ Allow Microphone in Safari, or read aloud and tap "⭐ Great Job! Next"!';
           nextBtn.classList.remove('hidden');
         }
       };
@@ -2995,23 +2995,23 @@
     function renderBookCelebration() {
       clearBubbleTimer();
       updateStars(3, 3);
-      document.getElementById('promptTitle').textContent = '🎉 恭喜完成《Animal Babies》全部 6 關！';
+      document.getElementById('promptTitle').textContent = '🎉 Hooray! You finished Animal Babies!';
       document.getElementById('replayBtn').classList.add('hidden');
       document.getElementById('helperFeedback').textContent = '';
 
       const container = document.getElementById('stageContent');
       container.innerHTML = `
         <div class="celebration-box">
-          <div style="font-size:1.35rem;font-weight:900;color:#D96B27;">🐻 獲得一枚小熊完讀貼紙！</div>
+          <div style="font-size:1.35rem;font-weight:900;color:#D96B27;">🐻 You earned a Little Bear Sticker!</div>
           <div class="celebration-animals" style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;letter-spacing:0;">
             ${ANIMAL_ITEMS.map(a => getAnimalSVG(a.id, 62)).join('')}
           </div>
           <p style="font-weight:700;color:var(--ink-soft);margin:0 0 18px;">
-            已經學會 Sight Words：<b>I · play · with</b> 與數字 1～5 囉！
+            You learned Sight Words: <b>I · play · with</b> and numbers 1–5!
           </p>
           <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
-            <button class="soft-btn honey" onclick="startStage(1)">🔄 再玩一次</button>
-            <button class="soft-btn sage" onclick="goHome()">📚 回木頭書櫃</button>
+            <button class="soft-btn honey" onclick="startStage(1)">🔄 Play Again</button>
+            <button class="soft-btn sage" onclick="goHome()">📚 Bookshelf</button>
           </div>
         </div>
       `;
