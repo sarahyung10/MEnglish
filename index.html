@@ -178,6 +178,23 @@
       border-radius: 22px;
       padding: 8px 12px;
       box-shadow: 0 3px 0 #4A3C31;
+      cursor: pointer;
+    }
+
+    .bear-companion svg {
+      animation: bearGentleFloat 2.8s ease-in-out infinite alternate;
+      transform-origin: center bottom;
+      transition: transform 0.25s ease;
+    }
+
+    .bear-companion:active svg {
+      transform: scale(1.1) rotate(-4deg);
+    }
+
+    @keyframes bearGentleFloat {
+      0% { transform: translateY(0px) rotate(-1.5deg); }
+      50% { transform: translateY(-5px) rotate(1deg); }
+      100% { transform: translateY(-2px) rotate(2deg); }
     }
 
     .nook-copy {
@@ -1065,7 +1082,7 @@
     <!-- ================= 小熊木質閱讀角首頁 ================= -->
     <section id="libraryView">
       <div class="reading-nook-banner">
-        <div class="bear-companion">
+        <div class="bear-companion" onclick="speakText('Hi sweetie! I play with 5 cute kittens!')" title="點點小熊打招呼">
           <svg width="92" height="84" viewBox="0 0 130 118" fill="none">
             <circle cx="38" cy="28" r="12" fill="#E89B54" stroke="#4A3C31" stroke-width="3.5"/>
             <circle cx="38" cy="28" r="6" fill="#F8C89C"/>
