@@ -5,24 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>小寶貝英語故事屋 | Interactive Storybooks</title>
+  <title>小寶貝英語故事屋 | Little Bear's Reading Corner</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-yellow: #FFD23F;
-      --bg-cream: #FFFDF7;
-      --ink: #3B2818;
-      --coral: #FF7A6B;
-      --sky: #6EC6FF;
-      --mint: #7BE09B;
-      --pink: #FF94C2;
-      --purple: #B592FF;
-      --white: #FFFFFF;
-      --border: 3.5px solid #3B2818;
-      --shadow: 0 6px 0 #3B2818;
-      --shadow-sm: 0 4px 0 #3B2818;
+      --bg-linen: #FAF5EA;
+      --bg-paper: #FFFDF9;
+      --wood-light: #EAD1AE;
+      --wood-mid: #D7B486;
+      --wood-dark: #B68D5C;
+      --ink: #3E332A;
+      --ink-soft: #6B5B4E;
+      --coral: #EE7B62;
+      --sage: #73B283;
+      --sky: #65A4D8;
+      --honey: #F6C556;
+      --blush: #F394B8;
+      --border-soft: 2.5px solid #4A3C31;
+      --shadow-paper: 0 8px 20px rgba(74, 60, 49, 0.10), 0 3px 0 #4A3C31;
+      --shadow-pill: 0 4px 0 #4A3C31;
     }
 
     * {
@@ -35,58 +38,25 @@
       margin: 0;
       padding: 0;
       font-family: 'Fredoka', 'Noto Sans TC', sans-serif;
-      background-color: var(--bg-yellow);
-      background-image: radial-gradient(rgba(59, 40, 24, 0.08) 2px, transparent 2px);
-      background-size: 24px 24px;
+      background-color: var(--bg-linen);
+      background-image:
+        radial-gradient(rgba(182, 141, 92, 0.12) 1.5px, transparent 1.5px),
+        linear-gradient(180deg, #FDF9F0 0%, #F5EDE0 100%);
+      background-size: 26px 26px, 100% 100%;
       color: var(--ink);
       min-height: 100vh;
       overflow-x: hidden;
     }
 
-    .comic-box {
-      background: var(--white);
-      border: var(--border);
-      border-radius: 26px;
-      box-shadow: var(--shadow);
-    }
-
-    .comic-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: var(--white);
-      color: var(--ink);
-      border: var(--border);
-      border-radius: 999px;
-      padding: 12px 24px;
-      font-family: inherit;
-      font-size: 1.15rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.08s ease, box-shadow 0.08s ease;
-    }
-
-    .comic-btn:active {
-      transform: translateY(4px);
-      box-shadow: 0 0 0 #3B2818;
-    }
-
-    .comic-btn.coral { background: var(--coral); color: #fff; text-shadow: 1px 1px 0 #3B2818; }
-    .comic-btn.sky { background: var(--sky); }
-    .comic-btn.mint { background: var(--mint); }
-    .comic-btn.pink { background: var(--pink); }
-    .comic-btn.yellow { background: var(--bg-yellow); }
-
+    /* 頂部陽光木屋導覽列 */
     header {
-      max-width: 960px;
+      max-width: 1000px;
       margin: 0 auto;
-      padding: 16px 20px 8px;
+      padding: 16px 22px 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
@@ -95,37 +65,76 @@
       align-items: center;
       gap: 10px;
       font-weight: 900;
-      font-size: 1.25rem;
+      font-size: 1.28rem;
       cursor: pointer;
+      color: var(--ink);
+    }
+
+    .brand-tag {
+      background: var(--wood-light);
+      border: 2px solid #4A3C31;
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-soft);
     }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
     }
 
-    .mini-btn {
-      padding: 8px 14px;
-      font-size: 0.95rem;
-      border-width: 3px;
+    .soft-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--bg-paper);
+      color: var(--ink);
+      border: var(--border-soft);
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-family: inherit;
+      font-size: 1.08rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-pill);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
     }
+
+    .soft-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #4A3C31;
+    }
+
+    .soft-btn.mini {
+      padding: 8px 15px;
+      font-size: 0.94rem;
+    }
+
+    .soft-btn.coral { background: var(--coral); color: #fff; }
+    .soft-btn.sage { background: var(--sage); color: #fff; }
+    .soft-btn.sky { background: var(--sky); color: #fff; }
+    .soft-btn.honey { background: var(--honey); }
+    .soft-btn.blush { background: var(--blush); color: #fff; }
 
     main {
-      max-width: 960px;
+      max-width: 1000px;
       margin: 0 auto;
-      padding: 12px 20px 60px;
+      padding: 8px 22px 64px;
     }
 
     .hidden { display: none !important; }
 
     .inapp-banner {
-      background: #FFF3CD;
-      border: 3px solid var(--ink);
+      background: #FFF6D6;
+      border: 2.5px solid #4A3C31;
       border-radius: 18px;
       padding: 10px 16px;
       margin-bottom: 16px;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 700;
       display: flex;
       align-items: center;
@@ -133,134 +142,269 @@
       gap: 10px;
     }
 
-    .hero {
-      text-align: center;
-      padding: 16px 12px 24px;
-    }
-
-    .mascot-wrap {
+    /* ================= 融合設計：小熊木質閱讀角橫幅 ================= */
+    .reading-nook-banner {
+      background: linear-gradient(135deg, #FFFDF8 0%, #F7ECDA 100%);
+      border: var(--border-soft);
+      border-radius: 30px;
+      box-shadow: var(--shadow-paper);
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 22px;
       position: relative;
-      display: inline-block;
-      margin-bottom: 8px;
+      overflow: hidden;
     }
 
-    .hero h1 {
-      margin: 6px 0 8px;
-      font-size: clamp(2rem, 5vw, 2.8rem);
+    .reading-nook-banner::after {
+      content: "";
+      position: absolute;
+      right: -30px;
+      top: -30px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: rgba(246, 197, 86, 0.22);
+      pointer-events: none;
+    }
+
+    .bear-companion {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #FFF7E4;
+      border: 2.5px solid #4A3C31;
+      border-radius: 24px;
+      padding: 8px 12px;
+      box-shadow: 0 3px 0 #4A3C31;
+    }
+
+    .nook-copy {
+      flex: 1;
+      text-align: left;
+    }
+
+    .nook-copy h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.45rem, 3.4vw, 2rem);
       font-weight: 900;
-      line-height: 1.2;
+      line-height: 1.25;
+      color: var(--ink);
     }
 
-    .highlight-strip {
-      background: var(--white);
-      padding: 2px 14px;
-      border-radius: 14px;
-      border: 3px solid var(--ink);
-      display: inline-block;
-      box-shadow: 0 3px 0 var(--ink);
+    .nook-copy p {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      line-height: 1.5;
     }
 
-    .hero p {
-      max-width: 560px;
-      margin: 12px auto 0;
-      font-size: 1.05rem;
+    .sticker-counter {
+      flex-shrink: 0;
+      background: #FFFDF9;
+      border: 2.5px solid #4A3C31;
+      border-radius: 20px;
+      padding: 10px 16px;
+      text-align: center;
+      box-shadow: 0 3px 0 #4A3C31;
+    }
+
+    .sticker-counter .count-num {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--coral);
+    }
+
+    .sticker-counter .count-label {
+      font-size: 0.8rem;
       font-weight: 700;
-      line-height: 1.6;
+      color: var(--ink-soft);
     }
 
-    .category-tabs {
+    @media (max-width: 680px) {
+      .reading-nook-banner {
+        flex-direction: column;
+        text-align: center;
+        padding: 16px;
+      }
+      .nook-copy { text-align: center; }
+    }
+
+    /* ================= 書架上方彩色布標書籤分類 ================= */
+    .bookmark-tabs {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
       gap: 10px;
-      margin: 20px 0 26px;
+      margin: 0 0 18px;
+      padding-left: 8px;
     }
 
-    .tab-btn {
-      padding: 10px 18px;
-      font-size: 1rem;
-      border-radius: 18px;
+    .bookmark-tab {
+      border: var(--border-soft);
+      border-radius: 16px 16px 12px 12px;
+      padding: 9px 18px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      background: var(--bg-paper);
+      color: var(--ink);
+      box-shadow: 0 3px 0 #4A3C31;
+      transition: transform 0.1s ease, background-color 0.15s ease;
     }
 
-    .tab-btn.active {
-      background: var(--coral);
-      color: #fff;
-      text-shadow: 1px 1px 0 var(--ink);
+    .bookmark-tab.active[data-filter="all"] { background: var(--honey); }
+    .bookmark-tab.active[data-filter="jy-sight"] { background: var(--coral); color: #fff; }
+    .bookmark-tab.active[data-filter="jy-phonics"] { background: var(--sage); color: #fff; }
+    .bookmark-tab.active[data-filter="ort"] { background: var(--sky); color: #fff; }
+
+    /* ================= 原木繪本展示架 ================= */
+    .bookshelf-unit {
+      background: linear-gradient(180deg, #F3E3CA 0%, #EAD3B1 100%);
+      border: var(--border-soft);
+      border-radius: 30px;
+      padding: 24px 22px 0;
+      box-shadow: var(--shadow-paper);
+      position: relative;
     }
 
     .book-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 22px;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 24px 20px;
+      padding-bottom: 24px;
     }
 
-    .book-card {
-      background: var(--bg-cream);
-      border: var(--border);
-      border-radius: 28px;
-      box-shadow: var(--shadow);
-      padding: 16px;
+    /* 實體精裝繪本造型（帶書脊與書頁厚度） */
+    .hardcover-book {
+      background: var(--bg-paper);
+      border: var(--border-soft);
+      border-radius: 8px 20px 20px 8px;
+      padding: 12px 12px 14px 18px;
+      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      transition: transform 0.15s ease;
+      box-shadow:
+        -5px 0 0 #D7B486,
+        0 8px 14px rgba(74, 60, 49, 0.14);
+      transition: transform 0.16s ease;
     }
 
-    .book-card:active {
-      transform: scale(0.98);
+    .hardcover-book::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: rgba(74, 60, 49, 0.16);
+    }
+
+    .hardcover-book:hover {
+      transform: translateY(-4px);
     }
 
     .book-cover-frame {
       width: 100%;
       aspect-ratio: 1 / 1;
-      border: 3px solid var(--ink);
-      border-radius: 20px;
+      border: 2.5px solid #4A3C31;
+      border-radius: 6px 14px 14px 6px;
       overflow: hidden;
       background: #fff;
       position: relative;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
-    .series-badge {
-      display: inline-block;
-      background: var(--sky);
-      border: 2.5px solid var(--ink);
+    /* 讀完過關的小熊獎勵貼紙 */
+    .completed-sticker {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: #FFFDF7;
+      border: 2.5px solid #4A3C31;
       border-radius: 999px;
-      padding: 3px 12px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      margin-bottom: 6px;
+      padding: 3px 9px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: #D96B27;
+      box-shadow: 0 2px 0 #4A3C31;
+      z-index: 5;
+    }
+
+    .series-ribbon {
+      display: inline-block;
+      background: #FCE6DF;
+      border: 2px solid #4A3C31;
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 5px;
     }
 
     .book-title {
-      font-size: 1.45rem;
-      font-weight: 800;
-      margin: 2px 0 4px;
+      font-size: 1.32rem;
+      font-weight: 900;
+      margin: 2px 0 3px;
     }
 
     .book-meta {
-      font-size: 0.92rem;
-      opacity: 0.8;
-      margin-bottom: 14px;
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+      margin-bottom: 12px;
       font-weight: 700;
     }
 
-    .coming-soon {
-      opacity: 0.72;
-      background: #FFF9E6;
+    .hardcover-book.coming-soon {
+      opacity: 0.76;
+      background: #FCF8F0;
     }
 
-    .game-shell {
-      background: var(--bg-cream);
-      border: var(--border);
-      border-radius: 32px;
-      box-shadow: var(--shadow);
-      padding: 20px;
-      min-height: 500px;
+    /* 原木層板底座 */
+    .wood-plank {
+      height: 18px;
+      margin: 0 -22px;
+      background: linear-gradient(180deg, var(--wood-mid) 0%, var(--wood-dark) 100%);
+      border-top: 2.5px solid #4A3C31;
+      border-radius: 0 0 26px 26px;
+    }
+
+    /* ================= 攤開的跨頁精裝繪本舞台 ================= */
+    .open-book-spread {
+      background: var(--bg-paper);
+      border: var(--border-soft);
+      border-radius: 28px;
+      box-shadow:
+        0 10px 0 #D7B486,
+        0 13px 0 #4A3C31,
+        0 18px 30px rgba(74, 60, 49, 0.16);
+      padding: 22px 22px 24px;
+      min-height: 510px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      position: relative;
+      background-image: linear-gradient(90deg,
+        transparent 0%,
+        transparent 48.5%,
+        rgba(74, 60, 49, 0.06) 49.8%,
+        rgba(74, 60, 49, 0.12) 50%,
+        rgba(74, 60, 49, 0.06) 50.2%,
+        transparent 51.5%,
+        transparent 100%);
+    }
+
+    @media (max-width: 720px) {
+      .open-book-spread {
+        background-image: none;
+      }
     }
 
     .stage-top {
@@ -270,53 +414,55 @@
       gap: 12px;
       flex-wrap: wrap;
       margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px dashed rgba(74, 60, 49, 0.22);
     }
 
     .stage-pill {
-      background: var(--bg-yellow);
-      border: 3px solid var(--ink);
+      background: var(--honey);
+      border: 2.5px solid #4A3C31;
       border-radius: 999px;
       padding: 6px 16px;
       font-weight: 800;
-      font-size: 1rem;
+      font-size: 0.98rem;
     }
 
     .stars-bar {
       display: flex;
       gap: 6px;
-      font-size: 1.5rem;
+      font-size: 1.45rem;
     }
 
     .prompt-area {
       text-align: center;
-      margin: 6px 0 18px;
+      margin: 4px 0 18px;
     }
 
     .prompt-title {
-      font-size: clamp(1.3rem, 3.5vw, 1.75rem);
+      font-size: clamp(1.28rem, 3.4vw, 1.7rem);
       font-weight: 900;
       margin: 0 0 12px;
     }
 
     .speaker-btn {
       background: var(--sky);
-      border: var(--border);
+      color: #fff;
+      border: var(--border-soft);
       border-radius: 999px;
-      padding: 14px 28px;
-      font-size: 1.25rem;
+      padding: 13px 26px;
+      font-size: 1.2rem;
       font-weight: 800;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-pill);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 10px;
       font-family: inherit;
-      color: var(--ink);
     }
 
     .speaker-btn:active {
-      transform: translateY(4px);
-      box-shadow: none;
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #4A3C31;
     }
 
     .speaking-wave {
@@ -339,12 +485,12 @@
     }
 
     .choice-card {
-      background: var(--white);
-      border: var(--border);
-      border-radius: 26px;
-      box-shadow: var(--shadow);
+      background: #FFFDF8;
+      border: var(--border-soft);
+      border-radius: 24px;
+      box-shadow: 0 5px 0 #4A3C31;
       padding: 18px 12px;
-      min-height: 170px;
+      min-height: 168px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -354,23 +500,23 @@
     }
 
     .choice-card:active {
-      transform: translateY(5px);
-      box-shadow: 0 1px 0 var(--ink);
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #4A3C31;
     }
 
     .choice-card.correct {
-      background: var(--mint);
+      background: #C7EED1;
       animation: popWin 0.45s ease;
     }
 
     .choice-card.wrong {
-      background: #FFE2DF;
+      background: #FDE2DC;
       animation: shakeNo 0.4s ease;
     }
 
     @keyframes popWin {
       0% { transform: scale(1); }
-      50% { transform: scale(1.07); }
+      50% { transform: scale(1.06); }
       100% { transform: scale(1); }
     }
 
@@ -394,27 +540,28 @@
       font-size: clamp(2.3rem, 5.5vw, 3.2rem);
     }
 
+    /* 句子小火車 */
     .train-track {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
       gap: 10px;
-      background: #FFF6D6;
-      border: 3px dashed var(--ink);
+      background: #FAF1DF;
+      border: 2.5px dashed #8C735B;
       border-radius: 24px;
       padding: 18px 14px;
       margin: 10px auto 20px;
       max-width: 720px;
-      min-height: 110px;
+      min-height: 108px;
     }
 
     .train-slot {
       min-width: 96px;
-      height: 68px;
+      height: 66px;
       padding: 0 16px;
-      background: var(--white);
-      border: 3px dashed rgba(59, 40, 24, 0.4);
+      background: #FFFDF9;
+      border: 2.5px dashed rgba(74, 60, 49, 0.4);
       border-radius: 18px;
       display: flex;
       align-items: center;
@@ -424,22 +571,22 @@
     }
 
     .train-slot.filled {
-      background: var(--bg-yellow);
-      border: 3px solid var(--ink);
-      box-shadow: 0 4px 0 var(--ink);
+      background: var(--honey);
+      border: 2.5px solid #4A3C31;
+      box-shadow: 0 3px 0 #4A3C31;
     }
 
     .train-ending {
       display: flex;
       align-items: center;
       gap: 8px;
-      background: var(--mint);
-      border: 3px solid var(--ink);
+      background: #C7EED1;
+      border: 2.5px solid #4A3C31;
       border-radius: 18px;
       padding: 8px 16px;
       font-size: 1.35rem;
       font-weight: 800;
-      box-shadow: 0 4px 0 var(--ink);
+      box-shadow: 0 3px 0 #4A3C31;
     }
 
     .word-bank {
@@ -452,18 +599,19 @@
 
     .word-tile {
       background: var(--sky);
-      border: var(--border);
+      color: #fff;
+      border: var(--border-soft);
       border-radius: 20px;
-      padding: 14px 28px;
-      font-size: 1.65rem;
+      padding: 13px 28px;
+      font-size: 1.6rem;
       font-weight: 800;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-pill);
       cursor: pointer;
     }
 
     .word-tile:active {
-      transform: translateY(4px);
-      box-shadow: none;
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #4A3C31;
     }
 
     .word-tile.used {
@@ -471,6 +619,7 @@
       pointer-events: none;
     }
 
+    /* 獎勵自由點讀頁 */
     .reward-wheel {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
@@ -479,38 +628,47 @@
     }
 
     .reward-card {
-      background: var(--white);
-      border: var(--border);
+      background: #FFFDF8;
+      border: var(--border-soft);
       border-radius: 22px;
-      box-shadow: var(--shadow-sm);
+      box-shadow: 0 4px 0 #4A3C31;
       padding: 14px 10px;
       text-align: center;
       cursor: pointer;
     }
 
     .reward-card:active {
-      transform: translateY(4px);
-      box-shadow: none;
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #4A3C31;
     }
 
     .reward-sentence {
       background: var(--coral);
       color: #fff;
-      text-shadow: 1.5px 1.5px 0 var(--ink);
-      border: var(--border);
+      border: var(--border-soft);
       border-radius: 22px;
       padding: 14px 20px;
       font-size: clamp(1.35rem, 4vw, 1.8rem);
       font-weight: 900;
       text-align: center;
       margin-bottom: 14px;
-      box-shadow: var(--shadow-sm);
+      box-shadow: 0 4px 0 #4A3C31;
     }
 
+    .bear-footer-cheer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 18px;
+      min-height: 36px;
+    }
+
+    /* 老師聲音設定彈窗 */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(59, 40, 24, 0.55);
+      background: rgba(62, 51, 42, 0.5);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -519,10 +677,10 @@
     }
 
     .modal-card {
-      background: var(--bg-cream);
-      border: var(--border);
+      background: var(--bg-paper);
+      border: var(--border-soft);
       border-radius: 28px;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-paper);
       max-width: 450px;
       width: 100%;
       padding: 22px;
@@ -530,7 +688,7 @@
 
     .modal-card h3 {
       margin: 0 0 12px;
-      font-size: 1.35rem;
+      font-size: 1.32rem;
     }
 
     .control-group {
@@ -552,18 +710,18 @@
 
     select {
       padding: 10px 12px;
-      border: 3px solid var(--ink);
+      border: 2.5px solid #4A3C31;
       border-radius: 14px;
       font-size: 0.98rem;
       font-weight: 700;
-      background: var(--white);
+      background: #FFFDF8;
       color: var(--ink);
     }
 
     .status-pill {
       display: inline-block;
-      background: #EBFBEE;
-      border: 2px solid var(--ink);
+      background: #E5F6EA;
+      border: 2px solid #4A3C31;
       border-radius: 999px;
       padding: 3px 10px;
       font-size: 0.82rem;
@@ -572,8 +730,8 @@
     }
 
     .tip-note {
-      background: #FFF3CD;
-      border: 2px solid var(--ink);
+      background: #FFF6D6;
+      border: 2px solid #4A3C31;
       border-radius: 12px;
       padding: 8px 12px;
       font-size: 0.85rem;
@@ -586,22 +744,23 @@
 
   <header>
     <div class="brand" onclick="goHome()">
-      <svg width="38" height="38" viewBox="0 0 64 64" fill="none">
-        <circle cx="16" cy="18" r="9" fill="#FF9E44" stroke="#3B2818" stroke-width="4"/>
-        <circle cx="48" cy="18" r="9" fill="#FF9E44" stroke="#3B2818" stroke-width="4"/>
-        <circle cx="32" cy="34" r="22" fill="#FFBA66" stroke="#3B2818" stroke-width="4"/>
-        <ellipse cx="32" cy="40" rx="9" ry="7" fill="#FFFDF7" stroke="#3B2818" stroke-width="3"/>
-        <circle cx="24" cy="30" r="3" fill="#3B2818"/>
-        <circle cx="40" cy="30" r="3" fill="#3B2818"/>
-        <circle cx="32" cy="38" r="2.8" fill="#3B2818"/>
-        <path d="M28 43 Q32 47 36 43" stroke="#3B2818" stroke-width="3" stroke-linecap="round"/>
+      <svg width="36" height="36" viewBox="0 0 64 64" fill="none">
+        <circle cx="16" cy="18" r="9" fill="#E89B54" stroke="#4A3C31" stroke-width="3.5"/>
+        <circle cx="48" cy="18" r="9" fill="#E89B54" stroke="#4A3C31" stroke-width="3.5"/>
+        <circle cx="32" cy="34" r="22" fill="#F4B774" stroke="#4A3C31" stroke-width="3.5"/>
+        <ellipse cx="32" cy="40" rx="9" ry="7" fill="#FFFDF9" stroke="#4A3C31" stroke-width="3"/>
+        <circle cx="24" cy="30" r="2.8" fill="#4A3C31"/>
+        <circle cx="40" cy="30" r="2.8" fill="#4A3C31"/>
+        <circle cx="32" cy="38" r="2.6" fill="#4A3C31"/>
+        <path d="M28 43 Q32 47 36 43" stroke="#4A3C31" stroke-width="2.8" stroke-linecap="round"/>
       </svg>
       <span>小寶貝英語故事屋</span>
+      <span class="brand-tag">Little Bear's Nook</span>
     </div>
 
     <div class="header-actions">
-      <button id="homeBtn" class="comic-btn mini-btn hidden" onclick="goHome()">🏠 回書櫃</button>
-      <button class="comic-btn mini-btn pink" onclick="openVoiceModal()">🎙️ 換老師 / 試聽</button>
+      <button id="homeBtn" class="soft-btn mini hidden" onclick="goHome()">📚 回木頭書櫃</button>
+      <button class="soft-btn mini blush" onclick="openVoiceModal()">🎙️ 換老師 / 試聽</button>
     </div>
   </header>
 
@@ -610,171 +769,192 @@
       <span>💡 偵測到內建瀏覽器，若無聲音請點右上角「在 Safari 開啟」</span>
     </div>
 
-    <!-- ================= 書櫃首頁 ================= -->
+    <!-- ================= 融合版：小熊木質閱讀角首頁 ================= -->
     <section id="libraryView">
-      <div class="hero">
-        <div class="mascot-wrap">
-          <svg width="118" height="106" viewBox="0 0 140 124" fill="none">
-            <rect x="6" y="18" width="38" height="26" rx="10" transform="rotate(-12 6 18)" fill="#6EC6FF" stroke="#3B2818" stroke-width="4"/>
-            <text x="15" y="34" fill="#3B2818" font-weight="900" font-size="13" transform="rotate(-12 15 34)">ABC</text>
-            <rect x="96" y="14" width="38" height="26" rx="10" transform="rotate(14 96 14)" fill="#FF7A6B" stroke="#3B2818" stroke-width="4"/>
-            <text x="106" y="32" fill="#FFF" font-weight="900" font-size="13" transform="rotate(14 106 32)">123</text>
-            <circle cx="46" cy="34" r="13" fill="#FF9E44" stroke="#3B2818" stroke-width="4"/>
-            <circle cx="94" cy="34" r="13" fill="#FF9E44" stroke="#3B2818" stroke-width="4"/>
-            <circle cx="70" cy="64" r="36" fill="#FFBA66" stroke="#3B2818" stroke-width="4.5"/>
-            <ellipse cx="70" cy="74" rx="15" ry="11" fill="#FFFDF7" stroke="#3B2818" stroke-width="3.5"/>
-            <circle cx="57" cy="58" r="4" fill="#3B2818"/>
-            <circle cx="83" cy="58" r="4" fill="#3B2818"/>
-            <circle cx="49" cy="67" r="5" fill="#FF94C2" opacity="0.7"/>
-            <circle cx="91" cy="67" r="5" fill="#FF94C2" opacity="0.7"/>
-            <circle cx="70" cy="70" r="4" fill="#3B2818"/>
-            <path d="M63 78 Q70 85 77 78" stroke="#3B2818" stroke-width="3.5" stroke-linecap="round"/>
+      <!-- 頂部閱讀角陪伴橫幅（保留可愛小熊，並結合繪本閱讀情境） -->
+      <div class="reading-nook-banner">
+        <div class="bear-companion">
+          <!-- 抱著繪本的陪讀小熊插畫 -->
+          <svg width="92" height="84" viewBox="0 0 130 118" fill="none">
+            <circle cx="38" cy="28" r="12" fill="#E89B54" stroke="#4A3C31" stroke-width="3.5"/>
+            <circle cx="38" cy="28" r="6" fill="#F8C89C"/>
+            <circle cx="92" cy="28" r="12" fill="#E89B54" stroke="#4A3C31" stroke-width="3.5"/>
+            <circle cx="92" cy="28" r="6" fill="#F8C89C"/>
+            <circle cx="65" cy="54" r="32" fill="#F4B774" stroke="#4A3C31" stroke-width="3.5"/>
+            <ellipse cx="65" cy="63" rx="13" ry="10" fill="#FFFDF9" stroke="#4A3C31" stroke-width="3"/>
+            <circle cx="53" cy="49" r="3.5" fill="#4A3C31"/>
+            <circle cx="77" cy="49" r="3.5" fill="#4A3C31"/>
+            <circle cx="45" cy="57" r="4.5" fill="#F394B8" opacity="0.7"/>
+            <circle cx="85" cy="57" r="4.5" fill="#F394B8" opacity="0.7"/>
+            <circle cx="65" cy="59" r="3.5" fill="#4A3C31"/>
+            <path d="M59 66 Q65 71 71 66" stroke="#4A3C31" stroke-width="3" stroke-linecap="round"/>
+            <!-- 小熊手裡捧著的翻開繪本 -->
+            <path d="M26 84 Q45 78 65 86 Q85 78 104 84 L100 108 Q82 102 65 110 Q48 102 30 108 Z" fill="#FFFDF9" stroke="#4A3C31" stroke-width="3.2" stroke-linejoin="round"/>
+            <line x1="65" y1="86" x2="65" y2="110" stroke="#4A3C31" stroke-width="2.5"/>
+            <path d="M35 92 L55 90 M36 99 L54 97" stroke="#65A4D8" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M75 90 L95 92 M76 97 L94 99" stroke="#EE7B62" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="30" cy="92" r="6" fill="#F4B774" stroke="#4A3C31" stroke-width="2.8"/>
+            <circle cx="100" cy="92" r="6" fill="#F4B774" stroke="#4A3C31" stroke-width="2.8"/>
           </svg>
         </div>
-        <h1>一起在故事屋<br><span class="highlight-strip">把英文玩到熟</span></h1>
-        <p>專為小寶貝設計的點讀互動小遊戲！聽一聽美式女老師的發音、數一數動物朋友、拼出句子小火車。</p>
+
+        <div class="nook-copy">
+          <h1>小熊陪你讀繪本，把英文玩到熟！</h1>
+          <p>挑一本書櫃上的精裝繪本，聽美式女老師念單字、數一數動物朋友，過關還能收集小熊貼紙喔。</p>
+        </div>
+
+        <div class="sticker-counter">
+          <div class="count-num" id="stickerCountDisplay">🐻 0 枚</div>
+          <div class="count-label">已收集完讀貼紙</div>
+        </div>
       </div>
 
-      <div class="category-tabs">
-        <button class="comic-btn tab-btn active" onclick="filterBooks('all', this)">📚 全部繪本</button>
-        <button class="comic-btn tab-btn" onclick="filterBooks('jy-sight', this)">⭐ JY Sight Word Readers</button>
-        <button class="comic-btn tab-btn" onclick="filterBooks('jy-phonics', this)">🔤 JY Phonics Readers</button>
-        <button class="comic-btn tab-btn" onclick="filterBooks('ort', this)">🐶 Oxford Reading Tree</button>
+      <!-- 彩色布標書籤分類 -->
+      <div class="bookmark-tabs">
+        <button class="bookmark-tab active" data-filter="all" onclick="filterBooks('all', this)">📚 全部繪本</button>
+        <button class="bookmark-tab" data-filter="jy-sight" onclick="filterBooks('jy-sight', this)">⭐ JY Sight Word Readers</button>
+        <button class="bookmark-tab" data-filter="jy-phonics" onclick="filterBooks('jy-phonics', this)">🔤 JY Phonics Readers</button>
+        <button class="bookmark-tab" data-filter="ort" onclick="filterBooks('ort', this)">🐶 Oxford Reading Tree</button>
       </div>
 
-      <div class="book-grid" id="bookGrid">
-        <!-- Book 1: Animal Babies (Math 9) -->
-        <div class="book-card" data-series="jy-sight">
-          <div class="book-cover-frame">
-            <svg viewBox="0 0 300 300" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="grassGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#9BD656"/>
-                  <stop offset="100%" stop-color="#5B9E2D"/>
-                </linearGradient>
-              </defs>
-              <rect x="0" y="135" width="300" height="165" fill="url(#grassGrad)"/>
-              <ellipse cx="75" cy="155" rx="55" ry="22" fill="#B5E675" opacity="0.6"/>
-              <ellipse cx="230" cy="160" rx="60" ry="24" fill="#B5E675" opacity="0.5"/>
-              <path d="M0 0 H300 V62 Q235 28 150 28 Q65 28 0 62 Z" fill="#FFD43B"/>
-              <path d="M45 64 Q150 18 255 64" fill="none" stroke="#FFD43B" stroke-width="3"/>
-              <text x="34" y="19" text-anchor="middle" font-size="8.5" font-weight="800" fill="#E68A00">MATH</text>
-              <circle cx="34" cy="40" r="18" fill="#F59F00"/>
-              <text x="34" y="48" text-anchor="middle" font-size="22" font-weight="900" fill="#FFFFFF">9</text>
-              <circle cx="216" cy="24" r="9.5" fill="#E64980" stroke="#fff" stroke-width="1.5"/>
-              <text x="216" y="27" text-anchor="middle" font-size="9" fill="#fff">♪</text>
-              <circle cx="238" cy="24" r="9.5" fill="#74B816" stroke="#fff" stroke-width="1.5"/>
-              <text x="238" y="27" text-anchor="middle" font-size="8" fill="#fff">📖</text>
-              <circle cx="260" cy="24" r="9.5" fill="#F59F00" stroke="#fff" stroke-width="1.5"/>
-              <text x="260" y="27" text-anchor="middle" font-size="8" fill="#fff">🥁</text>
-              <circle cx="282" cy="24" r="9.5" fill="#5C3D2E" stroke="#fff" stroke-width="1.5"/>
-              <text x="282" y="27" text-anchor="middle" font-size="8" fill="#fff">M</text>
-              <text x="150" y="96" text-anchor="middle" font-size="31" font-weight="900" fill="#F26A4B">Animal Babies</text>
-              <text x="166" y="114" text-anchor="middle" font-size="10.5" font-weight="700" fill="#3B2818">by Chris Michaels</text>
+      <!-- 原木繪本展示書架 -->
+      <div class="bookshelf-unit">
+        <div class="book-grid" id="bookGrid">
+          <!-- Book 1: Animal Babies (Math 9) -->
+          <div class="hardcover-book" data-series="jy-sight">
+            <div class="book-cover-frame">
+              <div id="sticker-animal-babies" class="completed-sticker hidden">🐻 已完讀</div>
+              <svg viewBox="0 0 300 300" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="grassGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#9BD656"/>
+                    <stop offset="100%" stop-color="#5B9E2D"/>
+                  </linearGradient>
+                </defs>
+                <rect x="0" y="135" width="300" height="165" fill="url(#grassGrad)"/>
+                <ellipse cx="75" cy="155" rx="55" ry="22" fill="#B5E675" opacity="0.6"/>
+                <ellipse cx="230" cy="160" rx="60" ry="24" fill="#B5E675" opacity="0.5"/>
+                <path d="M0 0 H300 V62 Q235 28 150 28 Q65 28 0 62 Z" fill="#FFD43B"/>
+                <path d="M45 64 Q150 18 255 64" fill="none" stroke="#FFD43B" stroke-width="3"/>
+                <text x="34" y="19" text-anchor="middle" font-size="8.5" font-weight="800" fill="#E68A00">MATH</text>
+                <circle cx="34" cy="40" r="18" fill="#F59F00"/>
+                <text x="34" y="48" text-anchor="middle" font-size="22" font-weight="900" fill="#FFFFFF">9</text>
+                <circle cx="216" cy="24" r="9.5" fill="#E64980" stroke="#fff" stroke-width="1.5"/>
+                <text x="216" y="27" text-anchor="middle" font-size="9" fill="#fff">♪</text>
+                <circle cx="238" cy="24" r="9.5" fill="#74B816" stroke="#fff" stroke-width="1.5"/>
+                <text x="238" y="27" text-anchor="middle" font-size="8" fill="#fff">📖</text>
+                <circle cx="260" cy="24" r="9.5" fill="#F59F00" stroke="#fff" stroke-width="1.5"/>
+                <text x="260" y="27" text-anchor="middle" font-size="8" fill="#fff">🥁</text>
+                <circle cx="282" cy="24" r="9.5" fill="#5C3D2E" stroke="#fff" stroke-width="1.5"/>
+                <text x="282" y="27" text-anchor="middle" font-size="8" fill="#fff">M</text>
+                <text x="150" y="96" text-anchor="middle" font-size="31" font-weight="900" fill="#F26A4B">Animal Babies</text>
+                <text x="166" y="114" text-anchor="middle" font-size="10.5" font-weight="700" fill="#3B2818">by Chris Michaels</text>
 
-              <!-- 左邊虎斑白小貓 -->
-              <g transform="translate(26, 112)">
-                <polygon points="24,42 18,6 52,26" fill="#7D6B5D" stroke="#3B2818" stroke-width="2.5" stroke-linejoin="round"/>
-                <polygon points="26,37 23,14 45,27" fill="#F4A6B8"/>
-                <polygon points="82,26 112,6 106,42" fill="#7D6B5D" stroke="#3B2818" stroke-width="2.5" stroke-linejoin="round"/>
-                <polygon points="88,27 107,14 103,37" fill="#F4A6B8"/>
-                <ellipse cx="66" cy="115" rx="46" ry="50" fill="#FFFFFF" stroke="#3B2818" stroke-width="2.5"/>
-                <ellipse cx="66" cy="56" rx="44" ry="38" fill="#FFFFFF" stroke="#3B2818" stroke-width="2.5"/>
-                <path d="M24 46 Q35 20 66 20 Q97 20 108 46 Q88 38 76 48 L66 32 L56 48 Q44 38 24 46 Z" fill="#7D6B5D"/>
-                <path d="M58 24 L62 34 M66 22 L66 33 M74 24 L70 34" stroke="#3B2818" stroke-width="2.2" stroke-linecap="round"/>
-                <circle cx="48" cy="56" r="8.5" fill="#4DABF7" stroke="#3B2818" stroke-width="2"/>
-                <circle cx="48" cy="56" r="4" fill="#1C2833"/>
-                <circle cx="45" cy="53" r="2.2" fill="#FFFFFF"/>
-                <circle cx="84" cy="56" r="8.5" fill="#4DABF7" stroke="#3B2818" stroke-width="2"/>
-                <circle cx="84" cy="56" r="4" fill="#1C2833"/>
-                <circle cx="81" cy="53" r="2.2" fill="#FFFFFF"/>
-                <polygon points="62,67 70,67 66,72" fill="#FF8787"/>
-                <path d="M59 75 Q66 80 66 72 Q66 80 73 75" fill="none" stroke="#3B2818" stroke-width="2" stroke-linecap="round"/>
-                <path d="M12 64 L32 66 M10 72 L32 71 M100 66 L120 64 M100 71 L122 72" stroke="#3B2818" stroke-width="1.6" stroke-linecap="round"/>
-                <ellipse cx="96" cy="112" rx="18" ry="12" fill="#FFFFFF" stroke="#3B2818" stroke-width="2.2"/>
-              </g>
+                <!-- 左邊虎斑白小貓 -->
+                <g transform="translate(26, 112)">
+                  <polygon points="24,42 18,6 52,26" fill="#7D6B5D" stroke="#3B2818" stroke-width="2.5" stroke-linejoin="round"/>
+                  <polygon points="26,37 23,14 45,27" fill="#F4A6B8"/>
+                  <polygon points="82,26 112,6 106,42" fill="#7D6B5D" stroke="#3B2818" stroke-width="2.5" stroke-linejoin="round"/>
+                  <polygon points="88,27 107,14 103,37" fill="#F4A6B8"/>
+                  <ellipse cx="66" cy="115" rx="46" ry="50" fill="#FFFFFF" stroke="#3B2818" stroke-width="2.5"/>
+                  <ellipse cx="66" cy="56" rx="44" ry="38" fill="#FFFFFF" stroke="#3B2818" stroke-width="2.5"/>
+                  <path d="M24 46 Q35 20 66 20 Q97 20 108 46 Q88 38 76 48 L66 32 L56 48 Q44 38 24 46 Z" fill="#7D6B5D"/>
+                  <path d="M58 24 L62 34 M66 22 L66 33 M74 24 L70 34" stroke="#3B2818" stroke-width="2.2" stroke-linecap="round"/>
+                  <circle cx="48" cy="56" r="8.5" fill="#4DABF7" stroke="#3B2818" stroke-width="2"/>
+                  <circle cx="48" cy="56" r="4" fill="#1C2833"/>
+                  <circle cx="45" cy="53" r="2.2" fill="#FFFFFF"/>
+                  <circle cx="84" cy="56" r="8.5" fill="#4DABF7" stroke="#3B2818" stroke-width="2"/>
+                  <circle cx="84" cy="56" r="4" fill="#1C2833"/>
+                  <circle cx="81" cy="53" r="2.2" fill="#FFFFFF"/>
+                  <polygon points="62,67 70,67 66,72" fill="#FF8787"/>
+                  <path d="M59 75 Q66 80 66 72 Q66 80 73 75" fill="none" stroke="#3B2818" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M12 64 L32 66 M10 72 L32 71 M100 66 L120 64 M100 71 L122 72" stroke="#3B2818" stroke-width="1.6" stroke-linecap="round"/>
+                  <ellipse cx="96" cy="112" rx="18" ry="12" fill="#FFFFFF" stroke="#3B2818" stroke-width="2.2"/>
+                </g>
 
-              <!-- 右邊橘貓 -->
-              <g transform="translate(154, 134)">
-                <polygon points="20,40 16,8 48,25" fill="#F59F45" stroke="#3B2818" stroke-width="2.5" stroke-linejoin="round"/>
-                <polygon points="23,35 20,15 42,26" fill="#FFC0CB"/>
-                <polygon points="74,25 104,8 98,40" fill="#F59F45" stroke="#3B2818" stroke-width="2.5" stroke-linejoin="round"/>
-                <polygon points="80,26 99,15 95,35" fill="#FFC0CB"/>
-                <ellipse cx="60" cy="105" rx="40" ry="44" fill="#F59F45" stroke="#3B2818" stroke-width="2.5"/>
-                <ellipse cx="60" cy="108" rx="22" ry="28" fill="#FFF4E6"/>
-                <ellipse cx="60" cy="52" rx="40" ry="35" fill="#F59F45" stroke="#3B2818" stroke-width="2.5"/>
-                <path d="M52 22 L55 31 M60 20 L60 30 M68 22 L65 31" stroke="#D9480F" stroke-width="2.2" stroke-linecap="round"/>
-                <circle cx="44" cy="52" r="8" fill="#4DABF7" stroke="#3B2818" stroke-width="2"/>
-                <circle cx="44" cy="52" r="3.8" fill="#1C2833"/>
-                <circle cx="41.5" cy="49.5" r="2" fill="#FFFFFF"/>
-                <circle cx="76" cy="52" r="8" fill="#4DABF7" stroke="#3B2818" stroke-width="2"/>
-                <circle cx="76" cy="52" r="3.8" fill="#1C2833"/>
-                <circle cx="73.5" cy="49.5" r="2" fill="#FFFFFF"/>
-                <polygon points="56,62 64,62 60,67" fill="#FF8787"/>
-                <path d="M54 70 Q60 74 60 67 Q60 74 66 70" fill="none" stroke="#3B2818" stroke-width="2" stroke-linecap="round"/>
-                <path d="M12 58 L30 60 M10 66 L30 65 M90 60 L108 58 M90 65 L110 66" stroke="#3B2818" stroke-width="1.6" stroke-linecap="round"/>
-              </g>
+                <!-- 右邊橘貓 -->
+                <g transform="translate(154, 134)">
+                  <polygon points="20,40 16,8 48,25" fill="#F59F45" stroke="#3B2818" stroke-width="2.5" stroke-linejoin="round"/>
+                  <polygon points="23,35 20,15 42,26" fill="#FFC0CB"/>
+                  <polygon points="74,25 104,8 98,40" fill="#F59F45" stroke="#3B2818" stroke-width="2.5" stroke-linejoin="round"/>
+                  <polygon points="80,26 99,15 95,35" fill="#FFC0CB"/>
+                  <ellipse cx="60" cy="105" rx="40" ry="44" fill="#F59F45" stroke="#3B2818" stroke-width="2.5"/>
+                  <ellipse cx="60" cy="108" rx="22" ry="28" fill="#FFF4E6"/>
+                  <ellipse cx="60" cy="52" rx="40" ry="35" fill="#F59F45" stroke="#3B2818" stroke-width="2.5"/>
+                  <path d="M52 22 L55 31 M60 20 L60 30 M68 22 L65 31" stroke="#D9480F" stroke-width="2.2" stroke-linecap="round"/>
+                  <circle cx="44" cy="52" r="8" fill="#4DABF7" stroke="#3B2818" stroke-width="2"/>
+                  <circle cx="44" cy="52" r="3.8" fill="#1C2833"/>
+                  <circle cx="41.5" cy="49.5" r="2" fill="#FFFFFF"/>
+                  <circle cx="76" cy="52" r="8" fill="#4DABF7" stroke="#3B2818" stroke-width="2"/>
+                  <circle cx="76" cy="52" r="3.8" fill="#1C2833"/>
+                  <circle cx="73.5" cy="49.5" r="2" fill="#FFFFFF"/>
+                  <polygon points="56,62 64,62 60,67" fill="#FF8787"/>
+                  <path d="M54 70 Q60 74 60 67 Q60 74 66 70" fill="none" stroke="#3B2818" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M12 58 L30 60 M10 66 L30 65 M90 60 L108 58 M90 65 L110 66" stroke="#3B2818" stroke-width="1.6" stroke-linecap="round"/>
+                </g>
 
-              <!-- 底部棕色皮靴 -->
-              <path d="M12 246 Q45 238 82 252 L95 300 H8 Z" fill="#5C3D2E" stroke="#3B2818" stroke-width="2.5"/>
-              <path d="M168 250 Q235 234 292 246 L296 300 H164 Z" fill="#5C3D2E" stroke="#3B2818" stroke-width="2.5"/>
-              <circle cx="24" cy="264" r="4" fill="none" stroke="#CED4DA" stroke-width="2"/>
-              <circle cx="272" cy="262" r="4" fill="none" stroke="#CED4DA" stroke-width="2"/>
-              <circle cx="274" cy="280" r="4" fill="none" stroke="#CED4DA" stroke-width="2"/>
+                <!-- 底部棕色皮靴 -->
+                <path d="M12 246 Q45 238 82 252 L95 300 H8 Z" fill="#5C3D2E" stroke="#3B2818" stroke-width="2.5"/>
+                <path d="M168 250 Q235 234 292 246 L296 300 H164 Z" fill="#5C3D2E" stroke="#3B2818" stroke-width="2.5"/>
+                <circle cx="24" cy="264" r="4" fill="none" stroke="#CED4DA" stroke-width="2"/>
+                <circle cx="272" cy="262" r="4" fill="none" stroke="#CED4DA" stroke-width="2"/>
+                <circle cx="274" cy="280" r="4" fill="none" stroke="#CED4DA" stroke-width="2"/>
 
-              <!-- 左下角粉紅雲朵貼紙 SIGHT WORD READERS -->
-              <g transform="translate(12, 212) rotate(-5)">
-                <path d="M22 14 C22 4 38 2 46 10 C54 0 74 2 78 14 C90 12 100 22 96 34 C106 42 102 58 88 60 C84 72 66 74 58 64 C48 74 30 72 26 60 C12 60 6 46 14 36 C6 26 14 14 22 14 Z" fill="#F06595"/>
-                <text x="54" y="29" text-anchor="middle" font-size="14" font-weight="900" fill="#FFE066">SIGHT</text>
-                <text x="54" y="44" text-anchor="middle" font-size="14" font-weight="900" fill="#FFE066">WORD</text>
-                <text x="54" y="57" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">READERS</text>
-              </g>
-            </svg>
+                <!-- 左下角粉紅雲朵貼紙 -->
+                <g transform="translate(12, 212) rotate(-5)">
+                  <path d="M22 14 C22 4 38 2 46 10 C54 0 74 2 78 14 C90 12 100 22 96 34 C106 42 102 58 88 60 C84 72 66 74 58 64 C48 74 30 72 26 60 C12 60 6 46 14 36 C6 26 14 14 22 14 Z" fill="#F06595"/>
+                  <text x="54" y="29" text-anchor="middle" font-size="14" font-weight="900" fill="#FFE066">SIGHT</text>
+                  <text x="54" y="44" text-anchor="middle" font-size="14" font-weight="900" fill="#FFE066">WORD</text>
+                  <text x="54" y="57" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">READERS</text>
+                </g>
+              </svg>
+            </div>
+            <span class="series-ribbon">JY Sight Words · Math 9</span>
+            <div class="book-title">Animal Babies</div>
+            <div class="book-meta">I · play · with</div>
+            <button class="soft-btn coral" style="width:100%" onclick="startBook('animal-babies')">📖 打開繪本</button>
           </div>
-          <span class="series-badge">JY Sight Word Readers · Math 9</span>
-          <div class="book-title">Animal Babies</div>
-          <div class="book-meta">Sight Words: I · play · with</div>
-          <button class="comic-btn coral" style="width:100%" onclick="startBook('animal-babies')">▶ 開始玩這本</button>
-        </div>
 
-        <!-- 預留擴充卡片 1 -->
-        <div class="book-card coming-soon" data-series="jy-sight">
-          <div class="book-cover-frame" style="display:flex;align-items:center;justify-content:center;background:#FFF3CD;font-size:4rem;">
-            📘
+          <!-- 預留擴充卡片 1 -->
+          <div class="hardcover-book coming-soon" data-series="jy-sight">
+            <div class="book-cover-frame" style="display:flex;align-items:center;justify-content:center;background:#FFF7E4;font-size:3.6rem;">
+              📘
+            </div>
+            <span class="series-ribbon">JY Sight Word Readers</span>
+            <div class="book-title">下一本繪本</div>
+            <div class="book-meta">傳照片給我即可上架</div>
+            <button class="soft-btn" style="width:100%;opacity:0.65;" disabled>準備中...</button>
           </div>
-          <span class="series-badge">JY Sight Word Readers</span>
-          <div class="book-title">下一本繪本</div>
-          <div class="book-meta">拍照傳給 Gemini 即可新增</div>
-          <button class="comic-btn" style="width:100%;opacity:0.6;" disabled>準備中...</button>
-        </div>
 
-        <!-- 預留擴充卡片 2 -->
-        <div class="book-card coming-soon" data-series="jy-phonics">
-          <div class="book-cover-frame" style="display:flex;align-items:center;justify-content:center;background:#E7F5FF;font-size:4rem;">
-            🔤
+          <!-- 預留擴充卡片 2 -->
+          <div class="hardcover-book coming-soon" data-series="jy-phonics">
+            <div class="book-cover-frame" style="display:flex;align-items:center;justify-content:center;background:#E8F4EC;font-size:3.6rem;">
+              🔤
+            </div>
+            <span class="series-ribbon" style="background:#DFF2E5;">JY Phonics Readers</span>
+            <div class="book-title">自然發音讀本</div>
+            <div class="book-meta">傳照片給我即可上架</div>
+            <button class="soft-btn" style="width:100%;opacity:0.65;" disabled>準備中...</button>
           </div>
-          <span class="series-badge">JY Phonics Readers</span>
-          <div class="book-title">自然發音系列</div>
-          <div class="book-meta">拍照傳給 Gemini 即可新增</div>
-          <button class="comic-btn" style="width:100%;opacity:0.6;" disabled>準備中...</button>
-        </div>
 
-        <!-- 預留擴充卡片 3 -->
-        <div class="book-card coming-soon" data-series="ort">
-          <div class="book-cover-frame" style="display:flex;align-items:center;justify-content:center;background:#EBFBEE;font-size:4rem;">
-            🐶
+          <!-- 預留擴充卡片 3 -->
+          <div class="hardcover-book coming-soon" data-series="ort">
+            <div class="book-cover-frame" style="display:flex;align-items:center;justify-content:center;background:#E6F1FA;font-size:3.6rem;">
+              🐶
+            </div>
+            <span class="series-ribbon" style="background:#DCECF9;">Oxford Reading Tree</span>
+            <div class="book-title">牛津閱讀樹</div>
+            <div class="book-meta">傳照片給我即可上架</div>
+            <button class="soft-btn" style="width:100%;opacity:0.65;" disabled>準備中...</button>
           </div>
-          <span class="series-badge">Oxford Reading Tree</span>
-          <div class="book-title">牛津閱讀樹系列</div>
-          <div class="book-meta">拍照傳給 Gemini 即可新增</div>
-          <button class="comic-btn" style="width:100%;opacity:0.6;" disabled>準備中...</button>
         </div>
+        <div class="wood-plank"></div>
       </div>
     </section>
 
-    <!-- ================= 遊戲進行舞台 ================= -->
+    <!-- ================= 攤開精裝繪本遊戲舞台 ================= -->
     <section id="gameView" class="hidden">
-      <div class="game-shell">
+      <div class="open-book-spread">
         <div>
           <div class="stage-top">
             <div class="stage-pill" id="stageBadge">第 1 關：聽音找動物</div>
@@ -792,8 +972,8 @@
           <div id="stageContent"></div>
         </div>
 
-        <div style="text-align:center;margin-top:20px;">
-          <span id="helperFeedback" style="font-weight:800;font-size:1.1rem;color:#5C3D2E;"></span>
+        <div class="bear-footer-cheer">
+          <span id="helperFeedback" style="font-weight:800;font-size:1.12rem;color:#5C3D2E;"></span>
         </div>
       </div>
     </section>
@@ -821,8 +1001,8 @@
       </div>
 
       <div style="display:flex;gap:10px;justify-content:space-between;margin-top:16px;">
-        <button class="comic-btn sky" style="flex:1;" onclick="testTeacherVoice()">🔊 試聽老師聲音</button>
-        <button class="comic-btn mint" onclick="closeVoiceModal()">完成</button>
+        <button class="soft-btn sky" style="flex:1;" onclick="testTeacherVoice()">🔊 試聽老師聲音</button>
+        <button class="soft-btn sage" onclick="closeVoiceModal()">完成</button>
       </div>
 
       <div class="tip-note">
@@ -916,7 +1096,6 @@
     }
 
     /* ================= 雙引擎美式年輕活潑女老師語音系統 ================= */
-    // 內建 4 位免費雲端自然美式女聲（Windows 電腦與 iPad 打開都是同一位老師，音色清亮活潑）
     const CLOUD_TEACHERS = [
       { id: 'cloud:en-US-AnaNeural',    label: '✨ Ana 老師（美式活潑童趣女聲 · 推薦）', voice: 'en-US-AnaNeural',    pitch: '+12Hz', rate: '-4%' },
       { id: 'cloud:en-US-JennyNeural',  label: '✨ Jenny 老師（美式溫柔親切女聲）',      voice: 'en-US-JennyNeural',  pitch: '+16Hz', rate: '-4%' },
@@ -965,7 +1144,6 @@
 
       selectEl.innerHTML = '';
 
-      // 1. 雲端真人自然女聲群組
       const cloudGroup = document.createElement('optgroup');
       cloudGroup.label = '☁️ 雲端自然真人女聲（電腦/iPad 同步高音質）';
       CLOUD_TEACHERS.forEach(t => {
@@ -976,7 +1154,6 @@
       });
       selectEl.appendChild(cloudGroup);
 
-      // 2. 本機系統離線語音群組
       if (systemVoices.length > 0) {
         const sysGroup = document.createElement('optgroup');
         sysGroup.label = '💻 本機裝置內建語音（離線備援）';
@@ -1004,10 +1181,10 @@
       if (!pill) return;
       if (selectedVoiceId.startsWith('cloud:')) {
         pill.textContent = '✨ 已啟用雲端自然真人女聲（電腦與 iPad 一致）';
-        pill.style.background = '#EBFBEE';
+        pill.style.background = '#E5F6EA';
       } else {
         pill.textContent = '💻 目前使用本機系統離線語音';
-        pill.style.background = '#E7F5FF';
+        pill.style.background = '#E6F1FA';
       }
     }
 
@@ -1109,7 +1286,6 @@
         };
         await audio.play();
       } catch (err) {
-        // 網路異常或瀏覽器阻擋自動播放時無縫切換至本機語音
         speakWithSystemFallback(text, onDone);
       }
     }
@@ -1165,7 +1341,6 @@
       speakText("Hi sweetie! Let's play with 5 cute kittens!");
     }
 
-    // 預先背景載入繪本音檔，讓點選時零延遲發音
     function preloadBookAudio() {
       if (!selectedVoiceId.startsWith('cloud:')) return;
       const teacher = CLOUD_TEACHERS.find(t => t.id === selectedVoiceId) || CLOUD_TEACHERS[0];
@@ -1191,6 +1366,29 @@
       });
     }
 
+    /* ================= 完讀貼紙收集冊系統 ================= */
+    function loadStickers() {
+      try {
+        const list = JSON.parse(localStorage.getItem('story_completed_books') || '[]');
+        document.getElementById('stickerCountDisplay').textContent = `🐻 ${list.length} 枚`;
+        list.forEach(bookId => {
+          const badge = document.getElementById(`sticker-${bookId}`);
+          if (badge) badge.classList.remove('hidden');
+        });
+      } catch (e) {}
+    }
+
+    function markBookCompleted(bookId) {
+      try {
+        const list = JSON.parse(localStorage.getItem('story_completed_books') || '[]');
+        if (!list.includes(bookId)) {
+          list.push(bookId);
+          localStorage.setItem('story_completed_books', JSON.stringify(list));
+        }
+        loadStickers();
+      } catch (e) {}
+    }
+
     /* ================= 繪本資料庫 ================= */
     const ANIMAL_ITEMS = [
       { id: 'chick',   word: 'chick',   count: 1, emoji: '🐤', sentence: 'I play with 1 chick.' },
@@ -1201,6 +1399,7 @@
     ];
 
     /* ================= 遊戲狀態管理 ================= */
+    let currentBookId = 'animal-babies';
     let currentStage = 1;
     let questionQueue = [];
     let currentQIndex = 0;
@@ -1218,9 +1417,9 @@
     }
 
     function filterBooks(series, btn) {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.bookmark-tab').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      document.querySelectorAll('.book-card').forEach(card => {
+      document.querySelectorAll('.hardcover-book').forEach(card => {
         if (series === 'all' || card.dataset.series === series) {
           card.classList.remove('hidden');
         } else {
@@ -1231,12 +1430,14 @@
 
     function goHome() {
       stopAllSpeech();
+      loadStickers();
       document.getElementById('gameView').classList.add('hidden');
       document.getElementById('libraryView').classList.remove('hidden');
       document.getElementById('homeBtn').classList.add('hidden');
     }
 
     function startBook(bookId) {
+      currentBookId = bookId;
       unlockAudio();
       preloadBookAudio();
       document.getElementById('libraryView').classList.add('hidden');
@@ -1284,7 +1485,8 @@
         questionQueue = shuffle(ANIMAL_ITEMS).slice(0, 3);
         renderStage3Question();
       } else {
-        document.getElementById('stageBadge').textContent = '🎉 過關獎勵：自由點讀繪本';
+        markBookCompleted(currentBookId);
+        document.getElementById('stageBadge').textContent = '🐻 獲得小熊完讀貼紙 · 自由點讀';
         document.getElementById('promptTitle').textContent = '太棒了！點點看每一種動物聽故事：';
         document.getElementById('replayBtn').classList.add('hidden');
         updateStars(5, 5);
@@ -1315,7 +1517,7 @@
             isLocked = true;
             card.classList.add('correct');
             playCorrectChime();
-            document.getElementById('helperFeedback').textContent = '答對了！好棒！';
+            document.getElementById('helperFeedback').textContent = '🐻 答對了！好棒！';
             setTimeout(() => {
               currentQIndex++;
               document.getElementById('helperFeedback').textContent = '';
@@ -1367,7 +1569,7 @@
             isLocked = true;
             card.classList.add('correct');
             playCorrectChime();
-            document.getElementById('helperFeedback').textContent = '數得剛剛好！';
+            document.getElementById('helperFeedback').textContent = '🐻 數得剛剛好！';
             setTimeout(() => {
               currentQIndex++;
               document.getElementById('helperFeedback').textContent = '';
@@ -1442,7 +1644,7 @@
             } else {
               isLocked = true;
               playCorrectChime();
-              document.getElementById('helperFeedback').textContent = target.sentence;
+              document.getElementById('helperFeedback').textContent = `🐻 ${target.sentence}`;
               setTimeout(() => {
                 speakText(target.sentence, () => {
                   setTimeout(() => {
@@ -1478,8 +1680,8 @@
         <div class="reward-sentence" id="rewardSentenceDisplay">I play with _____.</div>
         <div class="reward-wheel" id="rewardWheel"></div>
         <div style="text-align:center;margin-top:22px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
-          <button class="comic-btn yellow" onclick="startStage(1)">🔄 再玩一次</button>
-          <button class="comic-btn mint" onclick="goHome()">📚 回故事屋書櫃</button>
+          <button class="soft-btn honey" onclick="startStage(1)">🔄 再玩一次</button>
+          <button class="soft-btn sage" onclick="goHome()">📚 回木頭書櫃</button>
         </div>
       `;
 
@@ -1501,6 +1703,8 @@
 
       speakText("I play with!");
     }
+
+    loadStickers();
 
     (function checkInAppBrowser() {
       const ua = navigator.userAgent || '';
