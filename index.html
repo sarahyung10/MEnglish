@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>小寶貝英語故事屋 | JY Sight Word Readers</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Rounded Storybook & Traditional Chinese Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Noto+Sans+TC:wght@500;700;900&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       NEO-BRUTALISM / HAND-DRAWN PICTURE BOOK DESIGN TOKENS
+       ========================================================================== */
+    :root {
+      --bg-sunny: #FAD149;
+      --card-cream: #FFFDF7;
+      --ink-dark: #221C16;
+      --coral: #FF7F6B;
+      --sky: #65C2F5;
+      --mint: #7CE0A3;
+      --lilac: #C79BF2;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body {
+      font-family: 'Nunito', 'Fredoka', 'Noto Sans TC', sans-serif;
+      background-color: var(--bg-sunny);
+      color: var(--ink-dark);
+      min-height: 100dvh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      /* Subtle storybook dot texture */
+      background-image: radial-gradient(rgba(34, 28, 22, 0.08) 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+    }
+
+    /* Thick hand-drawn border & hard offset shadow */
+    .nb-card {
+      background-color: var(--card-cream);
+      border: 3.5px solid var(--ink-dark);
+      box-shadow: 5px 5px 0px var(--ink-dark);
+      border-radius: 1.75rem;
+    }
+
+    .nb-pill {
+      border: 3px solid var(--ink-dark);
+      box-shadow: 3px 3px 0px var(--ink-dark);
+      border-radius: 9999px;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+    }
+    .nb-pill:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--ink-dark);
+    }
+
+    .nb-btn {
+      border: 3.5px solid var(--ink-dark);
+      box-shadow: 4px 4px 0px var(--ink-dark);
+      transition: transform 0.1s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.1s ease, background-color 0.15s ease;
+      cursor: pointer;
+    }
+    .nb-btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0px var(--ink-dark);
+    }
+
+    /* White marker highlight behind hero headings (matches reference image) */
+    .marker-highlight {
+      background: linear-gradient(180deg, transparent 38%, #FFFDF7 38%, #FFFDF7 88%, transparent 88%);
+      padding: 0 6px;
+      border-radius: 4px;
+    }
+
+    /* Yellow striped border for the book's final review page */
+    .book-endpage-frame {
+      background: repeating-linear-gradient(
+        90deg,
+        #FACC15 0px,
+        #FACC15 16px,
+        #FDE047 16px,
+        #FDE047 32px
+      );
+      border: 3.5px solid var(--ink-dark);
+      box-shadow: 5px 5px 0px var(--ink-dark);
+    }
+
+    /* Animations */
+    @keyframes gentleWiggle {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(-4deg); }
+      40% { transform: rotate(4deg); }
+      60% { transform: rotate(-3deg); }
+      80% { transform: rotate(3deg); }
+    }
+    .animate-wiggle {
+      animation: gentleWiggle 0.48s ease-in-out;
+    }
+
+    @keyframes popBounce {
+      0%, 100% { transform: scale(1); }
+      40% { transform: scale(1.06) translateY(-6px); }
+      75% { transform: scale(0.98); }
+    }
+    .animate-pop {
+      animation: popBounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes floatMascot {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-6px) rotate(1.5deg); }
+    }
+    .animate-mascot {
+      animation: floatMascot 3.2s ease-in-out infinite;
+    }
+
+    /* Sound wave bars animation when TTS is speaking */
+    @keyframes soundWave {
+      0%, 100% { height: 6px; }
+      50% { height: 20px; }
+    }
+    .wave-bar {
+      width: 4px;
+      height: 6px;
+      background-color: var(--ink-dark);
+      border-radius: 99px;
+    }
+    .speaking .wave-bar:nth-child(1) { animation: soundWave 0.55s ease-in-out infinite 0.0s; }
+    .speaking .wave-bar:nth-child(2) { animation: soundWave 0.55s ease-in-out infinite 0.15s; }
+    .speaking .wave-bar:nth-child(3) { animation: soundWave 0.55s ease-in-out infinite 0.3s; }
+    .speaking .wave-bar:nth-child(4) { animation: soundWave 0.55s ease-in-out infinite 0.1s; }
+
+    /* Train track */
+    .train-track {
+      background-image: repeating-linear-gradient(
+        to right,
+        #221C16 0px,
+        #221C16 14px,
+        transparent 14px,
+        transparent 24px
+      );
+      height: 4px;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- In-App Browser / Silent Switch Helper Banner (Dismissible) -->
+  <div id="ios-audio-tip" class="hidden bg-[#FFFDF7] border-b-[3px] border-[#221C16] px-4 py-2.5 text-xs sm:text-sm font-bold flex items-center justify-between gap-2 z-40">
+    <div class="flex items-center gap-2">
+      <span class="text-base">💡</span>
+      <span>若在 LINE / Threads 內無聲，請點右上角「在 Safari 開啟」並確認手機側邊沒有開啟靜音模式喔！</span>
+    </div>
+    <button id="btn-close-tip" class="px-2.5 py-1 rounded-lg bg-[#FAD149] border-2 border-[#221C16] font-black shrink-0">知道了</button>
+  </div>
+
+  <!-- Top Navigation Bar (Shown during game play) -->
+  <header id="game-header" class="hidden w-full max-w-5xl mx-auto px-4 pt-3 pb-1 flex items-center justify-between gap-2">
+    <button id="btn-back-shelf" class="nb-btn bg-[#FFFDF7] rounded-2xl px-3.5 py-2.5 flex items-center gap-2 font-black text-sm sm:text-base min-h-[52px]">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+      </svg>
+      <span>回書櫃</span>
+    </button>
+
+    <div class="nb-pill bg-[#FFFDF7] px-4 py-2 flex items-center gap-2">
+      <span id="header-stage-icon" class="text-xl">🎧</span>
+      <span id="header-stage-title" class="font-black text-sm sm:text-lg">第 1 關：聽音找動物</span>
+    </div>
+
+    <div class="nb-card !rounded-2xl px-3.5 py-2 flex items-center gap-1.5 min-h-[52px]">
+      <span class="text-xl">⭐</span>
+      <span id="header-stars" class="font-black text-base sm:text-xl">0 / 13</span>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main id="app-root" class="flex-1 w-full max-w-5xl mx-auto px-4 py-4 pb-20 flex flex-col justify-center items-center">
+    <!-- Dynamic Views Rendered Here -->
+  </main>
+
+  <!-- Floating Bottom-Right Audio Test & Unlock Button (Matches reference music note circle) -->
+  <button
+    id="btn-floating-audio"
+    aria-label="Test Audio"
+    title="測試聲音 / 重新喚醒語音"
+    class="nb-btn fixed bottom-4 right-4 z-50 w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#FAD149] flex items-center justify-center shadow-lg"
+  >
+    <div id="floating-wave" class="flex items-center justify-center gap-1">
+      <svg class="w-7 h-7 text-[#221C16]" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"/>
+      </svg>
+    </div>
+  </button>
+
+  <script>
+    /**
+     * ============================================================================
+     * 1. SCALABLE SERIES & BOOKS DATABASE (方便日後持續擴充更多繪本！)
+     * ============================================================================
+     */
+    const SERIES_LIST = [
+      { id: 'ALL', label: '全部繪本', color: 'bg-[#FFFDF7]' },
+      { id: 'JY_SIGHT_WORDS', label: 'JY Sight Word Readers', color: 'bg-[#FF7F6B]' },
+      { id: 'JY_PHONICS', label: 'JY Phonics Readers', color: 'bg-[#65C2F5]' },
+      { id: 'ORT', label: 'Oxford Reading Tree', color: 'bg-[#7CE0A3]' }
+    ];
+
+    const BOOKS_DATA = [
+      {
+        id: 'jy-sw-math-9',
+        seriesId: 'JY_SIGHT_WORDS',
+        seriesName: 'JY Sight Word Readers',
+        badge: 'MATH 9',
+        title: 'Animal Babies',
+        author: 'Chris Michaels',
+        coverAnimal: 'kittens',
+        cardColor: 'bg-[#FFFDF7]',
+        accentColor: 'bg-[#FF7F6B]',
+        sightWords: ['I', 'play', 'with'],
+        status: 'READY', // 'READY' | 'COMING_SOON'
+        items: [
+          {
+            id: 'chick',
+            count: 1,
+            word: 'chick',
+            sentence: 'I play with 1 chick.',
+            cardBg: 'bg-[#E9F9D4]',
+            badgeBg: 'bg-[#7CE0A3]'
+          },
+          {
+            id: 'puppies',
+            count: 2,
+            word: 'puppies',
+            sentence: 'I play with 2 puppies.',
+            cardBg: 'bg-[#FFE6CC]',
+            badgeBg: 'bg-[#FFB347]'
+          },
+          {
+            id: 'lambs',
+            count: 3,
+            word: 'lambs',
+            sentence: 'I play with 3 lambs.',
+            cardBg: 'bg-[#DCF2FF]',
+            badgeBg: 'bg-[#65C2F5]'
+          },
+          {
+            id: 'bunnies',
+            count: 4,
+            word: 'bunnies',
+            sentence: 'I play with 4 bunnies.',
+            cardBg: 'bg-[#D6F7EE]',
+            badgeBg: 'bg-[#5CE1E6]'
+          },
+          {
+            id: 'kittens',
+            count: 5,
+            word: 'kittens',
+            sentence: 'I play with 5 kittens.',
+            cardBg: 'bg-[#F1E4FF]',
+            badgeBg: 'bg-[#C79BF2]'
+          }
+        ]
+      },
+      // Placeholder cards so Mom can see how new books/series will look when added!
+      {
+        id: 'jy-sw-next',
+        seriesId: 'JY_SIGHT_WORDS',
+        seriesName: 'JY Sight Word Readers',
+        badge: '下一本',
+        title: '等待新增繪本...',
+        author: '拍照給我就能馬上加入！',
+        coverAnimal: 'puppies',
+        cardColor: 'bg-[#FFFDF7]/80',
+        accentColor: 'bg-[#FAD149]',
+        sightWords: ['+'],
+        status: 'COMING_SOON'
+      },
+      {
+        id: 'jy-phonics-1',
+        seriesId: 'JY_PHONICS',
+        seriesName: 'JY Phonics Readers',
+        badge: '自然發音',
+        title: 'JY Phonics 系列書櫃',
+        author: '準備好隨時新增第一本',
+        coverAnimal: 'chick',
+        cardColor: 'bg-[#FFFDF7]/80',
+        accentColor: 'bg-[#65C2F5]',
+        sightWords: ['Phonics'],
+        status: 'COMING_SOON'
+      },
+      {
+        id: 'ort-1',
+        seriesId: 'ORT',
+        seriesName: 'Oxford Reading Tree',
+        badge: '牛津閱讀樹',
+        title: 'ORT 故事系列書櫃',
+        author: '準備好隨時新增第一本',
+        coverAnimal: 'bunnies',
+        cardColor: 'bg-[#FFFDF7]/80',
+        accentColor: 'bg-[#7CE0A3]',
+        sightWords: ['Story'],
+        status: 'COMING_SOON'
+      }
+    ];
+
+    /**
+     * ============================================================================
+     * 2. HAND-DRAWN NEO-BRUTALIST SVG ILLUSTRATIONS (Mascot + 5 Animal Babies)
+     * Thick #221C16 ink outlines, warm storybook colors, rosy cheeks
+     * ============================================================================
+     */
+    function getMascotSVG(sizeClass = "w-36 h-36 sm:w-44 sm:h-44") {
+      return `
+        <svg viewBox="0 0 180 170" class="${sizeClass} animate-mascot" aria-hidden="true">
+          <!-- Floating cute sticker badges around mascot (inspired by reference image) -->
+          <g transform="translate(14, 18) rotate(-10)">
+            <rect x="0" y="0" width="44" height="28" rx="9" fill="#FF7F6B" stroke="#221C16" stroke-width="3.5"/>
+            <text x="22" y="20" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="900" font-size="16" fill="#221C16">ABC</text>
+          </g>
+          <g transform="translate(124, 14) rotate(12)">
+            <rect x="0" y="0" width="42" height="28" rx="9" fill="#65C2F5" stroke="#221C16" stroke-width="3.5"/>
+            <text x="21" y="20" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="900" font-size="16" fill="#221C16">123</text>
+          </g>
+
+          <!-- Bear Ears -->
+          <circle cx="52" cy="48" r="18" fill="#D98A3C" stroke="#221C16" stroke-width="4"/>
+          <circle cx="52" cy="48" r="9" fill="#FDE68A"/>
+          <circle cx="128" cy="48" r="18" fill="#D98A3C" stroke="#221C16" stroke-width="4"/>
+          <circle cx="128" cy="48" r="9" fill="#FDE68A"/>
+
+          <!-- Bear Head -->
+          <ellipse cx="90" cy="86" rx="52" ry="46" fill="#E89D4C" stroke="#221C16" stroke-width="4"/>
+
+          <!-- Snout -->
+          <ellipse cx="90" cy="96" rx="22" ry="17" fill="#FFFDF7" stroke="#221C16" stroke-width="3"/>
+          <!-- Eyes -->
+          <circle cx="70" cy="78" r="5.5" fill="#221C16"/>
+          <circle cx="72" cy="76" r="1.8" fill="#FFFDF7"/>
+          <circle cx="110" cy="78" r="5.5" fill="#221C16"/>
+          <circle cx="112" cy="76" r="1.8" fill="#FFFDF7"/>
+
+          <!-- Rosy Cheeks -->
+          <ellipse cx="56" cy="91" rx="8" ry="5" fill="#FF7F6B" opacity="0.75"/>
+          <ellipse cx="124" cy="91" rx="8" ry="5" fill="#FF7F6B" opacity="0.75"/>
+
+          <!-- Nose & Happy Smile -->
+          <ellipse cx="90" cy="90" rx="6.5" ry="4.5" fill="#221C16"/>
+          <path d="M80 101 Q90 111 100 101" fill="none" stroke="#221C16" stroke-width="3.5" stroke-linecap="round"/>
+
+          <!-- Open Storybook in Bear's Paws -->
+          <path d="M40 124 L90 132 L140 124 L136 156 L90 163 L44 156 Z" fill="#FFFDF7" stroke="#221C16" stroke-width="4" stroke-linejoin="round"/>
+          <line x1="90" y1="132" x2="90" y2="163" stroke="#221C16" stroke-width="3.5"/>
+          <line x1="54" y1="137" x2="80" y2="141" stroke="#FF7F6B" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="54" y1="146" x2="78" y2="150" stroke="#65C2F5" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="100" y1="141" x2="126" y2="137" stroke="#7CE0A3" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="102" y1="150" x2="126" y2="146" stroke="#FAD149" stroke-width="3.5" stroke-linecap="round"/>
+
+          <!-- Paws holding book -->
+          <circle cx="42" cy="136" r="11" fill="#E89D4C" stroke="#221C16" stroke-width="3.5"/>
+          <circle cx="138" cy="136" r="11" fill="#E89D4C" stroke="#221C16" stroke-width="3.5"/>
+        </svg>
+      `;
+    }
+
+    function getAnimalSVG(type, sizeClass = "w-24 h-24") {
+      switch (type) {
+        case 'chick':
+          return `
+            <svg viewBox="0 0 100 100" class="${sizeClass}" aria-hidden="true">
+              <path d="M42 78 L42 90 M35 90 L46 90 M58 78 L58 90 M54 90 L65 90" stroke="#221C16" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="50" cy="59" r="24" fill="#FAD149" stroke="#221C16" stroke-width="3.5"/>
+              <circle cx="54" cy="34" r="17" fill="#FFE47A" stroke="#221C16" stroke-width="3.5"/>
+              <path d="M49 17 Q54 8 59 16" fill="none" stroke="#221C16" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M35 55 Q25 63 39 68" fill="#FFFDF7" stroke="#221C16" stroke-width="3.2" stroke-linecap="round"/>
+              <circle cx="60" cy="31" r="3.5" fill="#221C16"/>
+              <circle cx="61" cy="30" r="1.2" fill="#FFFDF7"/>
+              <circle cx="54" cy="38" r="3.5" fill="#FF7F6B" opacity="0.8"/>
+              <polygon points="70,30 83,35 70,40" fill="#FF7F6B" stroke="#221C16" stroke-width="3" stroke-linejoin="round"/>
+            </svg>`;
+
+        case 'puppies':
+          return `
+            <svg viewBox="0 0 100 100" class="${sizeClass}" aria-hidden="true">
+              <ellipse cx="23" cy="48" rx="10" ry="20" transform="rotate(15 23 48)" fill="#9E582B" stroke="#221C16" stroke-width="3.5"/>
+              <ellipse cx="77" cy="48" rx="10" ry="20" transform="rotate(-15 77 48)" fill="#9E582B" stroke="#221C16" stroke-width="3.5"/>
+              <rect x="26" y="24" width="48" height="52" rx="22" fill="#E89D4C" stroke="#221C16" stroke-width="3.5"/>
+              <ellipse cx="50" cy="58" rx="16" ry="12" fill="#FFFDF7"/>
+              <circle cx="39" cy="43" r="4" fill="#221C16"/>
+              <circle cx="40.5" cy="41.5" r="1.3" fill="#FFFDF7"/>
+              <circle cx="61" cy="43" r="4" fill="#221C16"/>
+              <circle cx="62.5" cy="41.5" r="1.3" fill="#FFFDF7"/>
+              <ellipse cx="50" cy="53" rx="5.5" ry="4" fill="#221C16"/>
+              <path d="M44 61 Q50 67 56 61" fill="none" stroke="#221C16" stroke-width="3" stroke-linecap="round"/>
+              <path d="M47 64 Q50 74 53 64" fill="#FF7F6B" stroke="#221C16" stroke-width="2"/>
+              <rect x="33" y="75" width="34" height="9" rx="4.5" fill="#65C2F5" stroke="#221C16" stroke-width="3"/>
+              <circle cx="50" cy="84" r="4.5" fill="#FAD149" stroke="#221C16" stroke-width="2.5"/>
+            </svg>`;
+
+        case 'lambs':
+          return `
+            <svg viewBox="0 0 100 100" class="${sizeClass}" aria-hidden="true">
+              <ellipse cx="21" cy="44" rx="11" ry="6" transform="rotate(-15 21 44)" fill="#FDBA74" stroke="#221C16" stroke-width="3.2"/>
+              <ellipse cx="79" cy="44" rx="11" ry="6" transform="rotate(15 79 44)" fill="#FDBA74" stroke="#221C16" stroke-width="3.2"/>
+              <circle cx="34" cy="30" r="13" fill="#FFFDF7" stroke="#221C16" stroke-width="3.2"/>
+              <circle cx="50" cy="24" r="14" fill="#FFFDF7" stroke="#221C16" stroke-width="3.2"/>
+              <circle cx="66" cy="30" r="13" fill="#FFFDF7" stroke="#221C16" stroke-width="3.2"/>
+              <circle cx="27" cy="46" r="12" fill="#FFFDF7" stroke="#221C16" stroke-width="3.2"/>
+              <circle cx="73" cy="46" r="12" fill="#FFFDF7" stroke="#221C16" stroke-width="3.2"/>
+              <rect x="30" y="34" width="40" height="44" rx="19" fill="#FDE6C4" stroke="#221C16" stroke-width="3.5"/>
+              <ellipse cx="50" cy="32" rx="16" ry="9" fill="#FFFDF7" stroke="#221C16" stroke-width="3"/>
+              <circle cx="40" cy="50" r="4" fill="#221C16"/>
+              <circle cx="41.2" cy="48.8" r="1.2" fill="#FFFDF7"/>
+              <circle cx="60" cy="50" r="4" fill="#221C16"/>
+              <circle cx="61.2" cy="48.8" r="1.2" fill="#FFFDF7"/>
+              <polygon points="46,60 54,60 50,65" fill="#FF7F6B" stroke="#221C16" stroke-width="2"/>
+              <path d="M44 68 Q50 74 56 68" fill="none" stroke="#221C16" stroke-width="3" stroke-linecap="round"/>
+            </svg>`;
+
+        case 'bunnies':
+          return `
+            <svg viewBox="0 0 100 100" class="${sizeClass}" aria-hidden="true">
+              <rect x="31" y="8" width="14" height="38" rx="7" fill="#FFFDF7" stroke="#221C16" stroke-width="3.5"/>
+              <rect x="34.5" y="13" width="7" height="27" rx="3.5" fill="#FF9E91"/>
+              <rect x="55" y="8" width="14" height="38" rx="7" fill="#FFFDF7" stroke="#221C16" stroke-width="3.5"/>
+              <rect x="58.5" y="13" width="7" height="27" rx="3.5" fill="#FF9E91"/>
+              <ellipse cx="50" cy="62" rx="26" ry="23" fill="#FFFDF7" stroke="#221C16" stroke-width="3.5"/>
+              <circle cx="33" cy="64" r="4.8" fill="#FF7F6B" opacity="0.75"/>
+              <circle cx="67" cy="64" r="4.8" fill="#FF7F6B" opacity="0.75"/>
+              <circle cx="39" cy="56" r="4" fill="#221C16"/>
+              <circle cx="40.2" cy="54.8" r="1.2" fill="#FFFDF7"/>
+              <circle cx="61" cy="56" r="4" fill="#221C16"/>
+              <circle cx="62.2" cy="54.8" r="1.2" fill="#FFFDF7"/>
+              <ellipse cx="50" cy="64" rx="4.5" ry="3.2" fill="#FF7F6B" stroke="#221C16" stroke-width="2"/>
+              <path d="M44 70 Q50 75 50 67 Q50 75 56 70" fill="none" stroke="#221C16" stroke-width="2.8" stroke-linecap="round"/>
+              <path d="M20 60 L29 62 M20 67 L29 66 M80 60 L71 62 M80 67 L71 66" stroke="#221C16" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>`;
+
+        case 'kittens':
+          return `
+            <svg viewBox="0 0 100 100" class="${sizeClass}" aria-hidden="true">
+              <polygon points="24,42 28,15 46,32" fill="#FF9F45" stroke="#221C16" stroke-width="3.5" stroke-linejoin="round"/>
+              <polygon points="28,38 30,22 41,33" fill="#FFD199"/>
+              <polygon points="76,42 72,15 54,32" fill="#FF9F45" stroke="#221C16" stroke-width="3.5" stroke-linejoin="round"/>
+              <polygon points="72,38 70,22 59,33" fill="#FFD199"/>
+              <ellipse cx="50" cy="58" rx="28" ry="24" fill="#FFB866" stroke="#221C16" stroke-width="3.5"/>
+              <path d="M44 35 L44 43 M50 34 L50 44 M56 35 L56 43" stroke="#221C16" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="38" cy="54" r="4" fill="#221C16"/>
+              <circle cx="39.3" cy="52.7" r="1.3" fill="#FFFDF7"/>
+              <circle cx="62" cy="54" r="4" fill="#221C16"/>
+              <circle cx="63.3" cy="52.7" r="1.3" fill="#FFFDF7"/>
+              <polygon points="46,62 54,62 50,66" fill="#FF7F6B" stroke="#221C16" stroke-width="2"/>
+              <path d="M43 70 Q47 75 50 67 Q53 75 57 70" fill="none" stroke="#221C16" stroke-width="2.8" stroke-linecap="round"/>
+              <path d="M18 56 L29 58 M18 64 L29 63 M82 56 L71 58 M82 64 L71 63" stroke="#221C16" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>`;
+        default:
+          return '';
+      }
+    }
+
+    function renderAnimalCluster(type, count, sizeClass = "w-14 h-14 sm:w-16 sm:h-16") {
+      let icons = '';
+      for (let i = 0; i < count; i++) {
+        icons += `<div class="inline-flex items-center justify-center">${getAnimalSVG(type, sizeClass)}</div>`;
+      }
+      if (count <= 3) {
+        return `<div class="flex flex-wrap items-center justify-center gap-1.5 min-h-[88px]">${icons}</div>`;
+      } else if (count === 4) {
+        return `<div class="grid grid-cols-2 gap-1.5 place-items-center min-h-[88px]">${icons}</div>`;
+      } else {
+        return `<div class="flex flex-wrap items-center justify-center gap-1 max-w-[215px] min-h-[88px]">${icons}</div>`;
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 3. BULLETPROOF iOS SAFARI / MOBILE AUDIO ENGINE
+     * Handles Web Audio API unlock, iOS speechSynthesis queue unfreezing,
+     * visual sound-wave feedback, and in-app webview detection.
+     * ============================================================================
+     */
+    const AudioEngine = {
+      ctx: null,
+      preferredVoice: null,
+      unlocked: false,
+      activeWaveEl: null,
+
+      init() {
+        try {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) this.ctx = new AudioCtx();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume();
+          }
+          // Play a tiny silent buffer to unlock iOS hardware audio output
+          if (this.ctx && !this.unlocked) {
+            const buffer = this.ctx.createBuffer(1, 1, 22050);
+            const source = this.ctx.createBufferSource();
+            source.buffer = buffer;
+            source.connect(this.ctx.destination);
+            source.start(0);
+            this.unlocked = true;
+          }
+        } catch (e) {
+          console.warn('Web Audio unlock warning:', e);
+        }
+
+        this.loadVoices();
+      },
+
+      loadVoices() {
+        if (!('speechSynthesis' in window)) return;
+        const pick = () => {
+          const voices = window.speechSynthesis.getVoices();
+          if (!voices.length) return;
+          this.preferredVoice =
+            voices.find(v => v.lang.startsWith('en-US') && (v.name.includes('Samantha') || v.name.includes('Ava') || v.name.includes('Nicky') || v.name.includes('Google US English'))) ||
+            voices.find(v => v.lang.startsWith('en-US')) ||
+            voices.find(v => v.lang.startsWith('en'));
+        };
+        pick();
+        window.speechSynthesis.onvoiceschanged = pick;
+      },
+
+      setSpeakingVisual(isSpeaking, waveContainerId = null) {
+        const floatingBtn = document.getElementById('btn-floating-audio');
+        if (floatingBtn) {
+          floatingBtn.classList.toggle('bg-[#7CE0A3]', isSpeaking);
+          floatingBtn.classList.toggle('bg-[#FAD149]', !isSpeaking);
+        }
+        if (this.activeWaveEl) {
+          this.activeWaveEl.classList.remove('speaking');
+          this.activeWaveEl = null;
+        }
+        if (isSpeaking && waveContainerId) {
+          const el = document.getElementById(waveContainerId);
+          if (el) {
+            el.classList.add('speaking');
+            this.activeWaveEl = el;
+          }
+        }
+      },
+
+      speak(text, rate = 0.84, waveContainerId = null) {
+        this.init();
+        if (!('speechSynthesis' in window)) {
+          this.playTap();
+          return;
+        }
+
+        try {
+          // Critical iOS Safari fix: cancel existing speech and wait 50ms before speaking
+          window.speechSynthesis.cancel();
+          if (window.speechSynthesis.paused) {
+            window.speechSynthesis.resume();
+          }
+
+          setTimeout(() => {
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = 'en-US';
+            utter.rate = rate;
+            utter.pitch = 1.06;
+            utter.volume = 1.0;
+
+            if (!this.preferredVoice) this.loadVoices();
+            if (this.preferredVoice) {
+              utter.voice = this.preferredVoice;
+            }
+
+            utter.onstart = () => this.setSpeakingVisual(true, waveContainerId);
+            utter.onend = () => this.setSpeakingVisual(false);
+            utter.onerror = () => this.setSpeakingVisual(false);
+
+            window.speechSynthesis.speak(utter);
+
+            // Safety fallback to clear wave animation if iOS misses onend
+            setTimeout(() => this.setSpeakingVisual(false), Math.max(1600, text.length * 110));
+          }, 55);
+        } catch (e) {
+          console.warn('SpeechSynthesis error:', e);
+          this.setSpeakingVisual(false);
+        }
+      },
+
+      playTap() {
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(523.25, now);
+        osc.frequency.exponentialRampToValueAtTime(659.25, now + 0.08);
+        gain.gain.setValueAtTime(0.16, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.15);
+      },
+
+      playSuccess() {
+        this.init();
+        if (!this.ctx) return;
+        const notes = [523.25, 659.25, 783.99, 1046.50];
+        notes.forEach((freq, idx) => {
+          const now = this.ctx.currentTime + idx * 0.08;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.2, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.36);
+        });
+      },
+
+      playGentleNudge() {
+        this.init();
+        if (!this.ctx) return;
+        const notes = [330, 293.66];
+        notes.forEach((freq, idx) => {
+          const now = this.ctx.currentTime + idx * 0.11;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.2);
+        });
+      },
+
+      playFanfare() {
+        this.init();
+        if (!this.ctx) return;
+        const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+        const times = [0, 0.11, 0.22, 0.34, 0.52, 0.66];
+        notes.forEach((freq, i) => {
+          const now = this.ctx.currentTime + times[i];
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.2, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.44);
+        });
+      }
+    };
+
+    /**
+     * ============================================================================
+     * 4. CONFETTI CELEBRATION ENGINE
+     * ============================================================================
+     */
+    const Confetti = {
+      canvas: document.getElementById('confetti-canvas'),
+      ctx: null,
+      particles: [],
+      animId: null,
+
+      init() {
+        this.ctx = this.canvas.getContext('2d');
+        this.resize();
+        window.addEventListener('resize', () => this.resize());
+      },
+
+      resize() {
+        if (!this.canvas) return;
+        this.canvas.width = window.innerWidth;
+        this.canvas.height = window.innerHeight;
+      },
+
+      burst(count = 40) {
+        if (!this.ctx) this.init();
+        const colors = ['#FF7F6B', '#65C2F5', '#7CE0A3', '#C79BF2', '#FFFDF7'];
+        for (let i = 0; i < count; i++) {
+          this.particles.push({
+            x: window.innerWidth * (0.2 + Math.random() * 0.6),
+            y: window.innerHeight * 0.45,
+            vx: (Math.random() - 0.5) * 14,
+            vy: -Math.random() * 14 - 4,
+            size: Math.random() * 10 + 6,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            rot: Math.random() * 360,
+            vRot: (Math.random() - 0.5) * 12,
+            life: 1
+          });
+        }
+        if (!this.animId) this.loop();
+      },
+
+      loop() {
+        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        this.particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.42;
+          p.rot += p.vRot;
+          p.life -= 0.016;
+
+          this.ctx.save();
+          this.ctx.globalAlpha = Math.max(0, p.life);
+          this.ctx.translate(p.x, p.y);
+          this.ctx.rotate((p.rot * Math.PI) / 180);
+          this.ctx.fillStyle = p.color;
+          this.ctx.strokeStyle = '#221C16';
+          this.ctx.lineWidth = 1.5;
+          this.ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+          this.ctx.strokeRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+          this.ctx.restore();
+        });
+
+        this.particles = this.particles.filter(p => p.life > 0);
+        if (this.particles.length > 0) {
+          this.animId = requestAnimationFrame(() => this.loop());
+        } else {
+          this.animId = null;
+          this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        }
+      }
+    };
+
+    /**
+     * ============================================================================
+     * 5. APPLICATION STATE & ROUTER
+     * ============================================================================
+     */
+    const State = {
+      screen: 'SHELF', // 'SHELF' | 'STAGE_1' | 'STAGE_2' | 'STAGE_3' | 'FINALE'
+      selectedSeries: 'ALL',
+      activeBook: BOOKS_DATA[0],
+      stars: 0,
+      maxStars: 13,
+      locked: false,
+
+      // Stage 1: Listen & Tap Animal (NO TEXT SPOILERS)
+      s1Queue: [],
+      s1Index: 0,
+      s1Options: [],
+
+      // Stage 2: Count & Play (NO WORD SPOILERS)
+      s2Queue: [],
+      s2Index: 0,
+      s2Options: [],
+
+      // Stage 3: Sight Word Train (I -> play -> with)
+      s3Queue: [],
+      s3Index: 0,
+      s3PlacedCount: 0,
+      s3Scrambled: []
+    };
+
+    const appRoot = document.getElementById('app-root');
+    const gameHeader = document.getElementById('game-header');
+    const headerStageIcon = document.getElementById('header-stage-icon');
+    const headerStageTitle = document.getElementById('header-stage-title');
+    const headerStars = document.getElementById('header-stars');
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function updateHeader() {
+      if (State.screen === 'SHELF') {
+        gameHeader.classList.add('hidden');
+        return;
+      }
+      gameHeader.classList.remove('hidden');
+      headerStars.textContent = `${State.stars} / ${State.maxStars}`;
+
+      const info = {
+        STAGE_1: { icon: '🎧', title: '第 1 關：聽音找動物' },
+        STAGE_2: { icon: '🔢', title: '第 2 關：數一數一起玩' },
+        STAGE_3: { icon: '🚂', title: '第 3 關：句子小火車' },
+        FINALE:  { icon: '🏆', title: '繪本自由點讀機' }
+      }[State.screen];
+
+      if (info) {
+        headerStageIcon.textContent = info.icon;
+        headerStageTitle.textContent = info.title;
+      }
+    }
+
+    /**
+     * Reusable Sound Wave + Speaker Button HTML
+     */
+    function renderSpeakerButton(btnId, waveId, label = '再聽一次', extraClasses = 'px-6 py-4 text-xl sm:text-2xl') {
+      return `
+        <button id="${btnId}" class="nb-btn bg-[#FAD149] hover:bg-[#ffe074] rounded-2xl ${extraClasses} font-black flex items-center justify-center gap-3 min-h-[64px]">
+          <svg class="w-8 h-8 shrink-0" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
+          </svg>
+          <span>${label}</span>
+          <div id="${waveId}" class="flex items-center gap-1 h-5 ml-1" aria-hidden="true">
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+          </div>
+        </button>
+      `;
+    }
+
+    /**
+     * ============================================================================
+     * 6. VIEW 0: SERIES & BOOK SHELF HOME SCREEN (Matches Reference Aesthetic!)
+     * ============================================================================
+     */
+    function renderShelfScreen() {
+      State.screen = 'SHELF';
+      updateHeader();
+
+      const filteredBooks = State.selectedSeries === 'ALL'
+        ? BOOKS_DATA
+        : BOOKS_DATA.filter(b => b.seriesId === State.selectedSeries);
+
+      appRoot.innerHTML = `
+        <div class="w-full max-w-4xl flex flex-col items-center gap-6 py-2">
+          <!-- Hero Mascot & Brand Title (Inspired by Reference Screenshot) -->
+          <div class="w-full flex flex-col items-center text-center gap-3">
+            ${getMascotSVG('w-36 h-36 sm:w-44 sm:h-44')}
+
+            <div class="inline-flex items-center gap-2 bg-[#FFFDF7] border-[3px] border-[#221C16] rounded-full px-4 py-1.5 shadow-[3px_3px_0px_#221C16]">
+              <span class="text-lg">📚</span>
+              <span class="font-black text-sm sm:text-base">寶貝的互動英文繪本屋</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl font-black leading-snug tracking-tight">
+              一起在<span class="marker-highlight">英語故事屋</span><br class="sm:hidden" />快樂聽讀玩遊戲
+            </h1>
+
+            <p class="max-w-xl text-sm sm:text-base font-bold text-[#221C16]/85 leading-relaxed px-2">
+              專為 4.5 歲寶貝設計：聽聲音找動物、數一數一起玩、拼出常見字小火車！依照繪本系列分類整理，點選書本就能馬上開始玩。
+            </p>
+          </div>
+
+          <!-- Series Filter Pills (Matches Reference Category Tag Pills) -->
+          <div class="w-full flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+            ${SERIES_LIST.map(series => {
+              const isSelected = State.selectedSeries === series.id;
+              return `
+                <button
+                  data-series="${series.id}"
+                  class="series-pill nb-pill px-4 py-2.5 sm:px-5 sm:py-3 font-black text-sm sm:text-base cursor-pointer ${
+                    isSelected
+                      ? `${series.color === 'bg-[#FFFDF7]' ? 'bg-[#FF7F6B]' : series.color} ring-2 ring-[#221C16]`
+                      : 'bg-[#FFFDF7] hover:bg-[#FFFDF7]/90'
+                  }"
+                >
+                  ${series.label}
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Books Grid -->
+          <div class="w-full grid grid-cols-1 md:grid-cols-2 gap-5 mt-1">
+            ${filteredBooks.map(book => {
+              const isReady = book.status === 'READY';
+              return `
+                <div class="nb-card ${book.cardColor} p-5 sm:p-6 flex flex-col justify-between gap-4 ${!isReady ? 'opacity-80' : ''}">
+                  <div>
+                    <!-- Top Series + Math Badge Row -->
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                      <span class="inline-block ${book.accentColor} border-2 border-[#221C16] rounded-full px-3 py-1 text-xs font-black">
+                        ${book.seriesName}
+                      </span>
+                      <span class="inline-block bg-[#FAD149] border-2 border-[#221C16] rounded-xl px-2.5 py-1 text-xs font-black">
+                        ${book.badge}
+                      </span>
+                    </div>
+
+                    <!-- Book Cover Preview + Metadata -->
+                    <div class="flex items-center gap-4">
+                      <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-[#F1E4FF] border-[3px] border-[#221C16] flex items-center justify-center shrink-0 shadow-[3px_3px_0px_#221C16]">
+                        ${getAnimalSVG(book.coverAnimal, 'w-20 h-20 sm:w-22 sm:h-22')}
+                      </div>
+
+                      <div class="flex-1 min-w-0">
+                        <h2 class="text-2xl sm:text-3xl font-black tracking-tight truncate">${book.title}</h2>
+                        <p class="text-xs sm:text-sm font-bold text-[#221C16]/70 mt-0.5">${book.author}</p>
+
+                        <!-- Sight Words Tags -->
+                        <div class="flex flex-wrap items-center gap-1.5 mt-3">
+                          <span class="text-xs font-black text-[#221C16]/70">常見字：</span>
+                          ${book.sightWords.map(w => `
+                            <span class="bg-[#FAD149] border-2 border-[#221C16] rounded-lg px-2 py-0.5 text-xs sm:text-sm font-black">${w}</span>
+                          `).join('')}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Action Button -->
+                  ${isReady ? `
+                    <button
+                      data-book-id="${book.id}"
+                      class="btn-play-book nb-btn w-full bg-[#7CE0A3] hover:bg-[#6ad493] rounded-2xl py-4 px-6 text-xl sm:text-2xl font-black flex items-center justify-center gap-3 min-h-[68px]"
+                    >
+                      <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                      <span>開始玩這本書！</span>
+                    </button>
+                  ` : `
+                    <div class="w-full bg-[#221C16]/10 border-2 border-dashed border-[#221C16]/40 rounded-2xl py-3.5 px-4 text-center font-black text-sm sm:text-base text-[#221C16]/65">
+                      📖 尚未加入書本（傳照片給我即可新增）
+                    </div>
+                  `}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+
+      // Series filter events
+      document.querySelectorAll('.series-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          AudioEngine.playTap();
+          State.selectedSeries = pill.getAttribute('data-series');
+          renderShelfScreen();
+        });
+      });
+
+      // Play book events
+      document.querySelectorAll('.btn-play-book').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const bookId = btn.getAttribute('data-book-id');
+          const found = BOOKS_DATA.find(b => b.id === bookId);
+          if (!found) return;
+          State.activeBook = found;
+          State.stars = 0;
+
+          // Unlock iOS audio immediately inside click handler!
+          AudioEngine.init();
+          AudioEngine.playSuccess();
+          startStage1();
+        });
+      });
+    }
+
+    /**
+     * ============================================================================
+     * 7. STAGE 1: LISTEN & FIND ANIMAL (PURE VISUAL — ZERO TEXT LABELS!)
+     * ============================================================================
+     */
+    function startStage1() {
+      State.screen = 'STAGE_1';
+      State.s1Queue = shuffle(State.activeBook.items);
+      State.s1Index = 0;
+      loadStage1Question();
+    }
+
+    function loadStage1Question() {
+      State.locked = false;
+      updateHeader();
+      const target = State.s1Queue[State.s1Index];
+      const distractors = shuffle(State.activeBook.items.filter(i => i.id !== target.id)).slice(0, 2);
+      State.s1Options = shuffle([target, ...distractors]);
+
+      appRoot.innerHTML = `
+        <div class="w-full max-w-4xl flex flex-col items-center gap-5 sm:gap-7">
+          <!-- Step Dots -->
+          <div class="flex items-center gap-2.5">
+            ${State.s1Queue.map((_, idx) => `
+              <div class="h-3.5 border-2 border-[#221C16] rounded-full transition-all ${
+                idx < State.s1Index ? 'w-8 bg-[#7CE0A3]' : idx === State.s1Index ? 'w-11 bg-[#FF7F6B]' : 'w-3.5 bg-[#FFFDF7]'
+              }"></div>
+            `).join('')}
+          </div>
+
+          <!-- Pure Listening Prompt Card (NO ENGLISH WORD SHOWN!) -->
+          <div class="nb-card w-full max-w-2xl p-5 sm:p-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+              <span class="inline-block bg-[#65C2F5] border-2 border-[#221C16] rounded-full px-3 py-0.5 text-xs font-black mb-1.5">
+                👂 仔細聽一聽
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-black">
+                聽一聽，點選正確的動物
+              </h2>
+            </div>
+            ${renderSpeakerButton('btn-replay-s1', 'wave-s1', '再聽一次')}
+          </div>
+
+          <!-- 3 Large Pure-Illustration Animal Cards (ZERO TEXT LABELS!) -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 w-full">
+            ${State.s1Options.map(opt => `
+              <button
+                data-id="${opt.id}"
+                aria-label="Animal option"
+                class="s1-card nb-btn ${opt.cardBg} rounded-[2rem] p-6 sm:p-8 flex items-center justify-center min-h-[136px] sm:min-h-[240px]"
+              >
+                ${getAnimalSVG(opt.id, 'w-28 h-28 sm:w-36 sm:h-36')}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      const speakPrompt = () => AudioEngine.speak(target.word, 0.80, 'wave-s1');
+      document.getElementById('btn-replay-s1').addEventListener('click', speakPrompt);
+
+      // Speak automatically when question appears
+      setTimeout(speakPrompt, 180);
+
+      document.querySelectorAll('.s1-card').forEach(card => {
+        card.addEventListener('click', () => {
+          if (State.locked) return;
+          const chosenId = card.getAttribute('data-id');
+
+          if (chosenId === target.id) {
+            State.locked = true;
+            State.stars++;
+            updateHeader();
+            card.classList.add('animate-pop', '!bg-[#7CE0A3]');
+            AudioEngine.playSuccess();
+            Confetti.burst(28);
+            AudioEngine.speak(`Yes! ${target.word}!`, 0.88, 'wave-s1');
+
+            setTimeout(() => {
+              State.s1Index++;
+              if (State.s1Index < State.s1Queue.length) {
+                loadStage1Question();
+              } else {
+                startStage2();
+              }
+            }, 1450);
+          } else {
+            card.classList.remove('animate-wiggle');
+            void card.offsetWidth;
+            card.classList.add('animate-wiggle');
+            AudioEngine.playGentleNudge();
+            AudioEngine.speak(`Try again! ${target.word}.`, 0.84, 'wave-s1');
+          }
+        });
+      });
+    }
+
+    /**
+     * ============================================================================
+     * 8. STAGE 2: COUNT & PLAY ("I play with [1-5] [animals]" — NO WORD SPOILERS!)
+     * ============================================================================
+     */
+    function startStage2() {
+      State.screen = 'STAGE_2';
+      State.s2Queue = shuffle(State.activeBook.items);
+      State.s2Index = 0;
+      loadStage2Question();
+    }
+
+    function loadStage2Question() {
+      State.locked = false;
+      updateHeader();
+      const target = State.s2Queue[State.s2Index];
+
+      // Pick 2 distinct wrong counts for the SAME animal so child counts carefully
+      const allCounts = [1, 2, 3, 4, 5];
+      const wrongCounts = shuffle(allCounts.filter(c => c !== target.count)).slice(0, 2);
+      State.s2Options = shuffle([target.count, ...wrongCounts]);
+
+      appRoot.innerHTML = `
+        <div class="w-full max-w-4xl flex flex-col items-center gap-5 sm:gap-6">
+          <!-- Step Dots -->
+          <div class="flex items-center gap-2.5">
+            ${State.s2Queue.map((_, idx) => `
+              <div class="h-3.5 border-2 border-[#221C16] rounded-full transition-all ${
+                idx < State.s2Index ? 'w-8 bg-[#7CE0A3]' : idx === State.s2Index ? 'w-11 bg-[#65C2F5]' : 'w-3.5 bg-[#FFFDF7]'
+              }"></div>
+            `).join('')}
+          </div>
+
+          <!-- Listening Prompt Box (No Number or Word Spoiler!) -->
+          <div class="nb-card w-full max-w-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+              <span class="inline-block bg-[#FF7F6B] border-2 border-[#221C16] rounded-full px-3 py-0.5 text-xs font-black mb-1.5">
+                🔢 聽句子・數一數
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-black">
+                聽一聽，數一數有幾隻？
+              </h2>
+            </div>
+            ${renderSpeakerButton('btn-replay-s2', 'wave-s2', '再聽一次')}
+          </div>
+
+          <!-- 3 Large Animal Cluster Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 w-full">
+            ${State.s2Options.map(countOpt => `
+              <button
+                data-count="${countOpt}"
+                class="s2-card nb-btn ${target.cardBg} rounded-[2rem] p-5 sm:p-6 flex flex-row sm:flex-col items-center justify-between sm:justify-center gap-3 min-h-[128px] sm:min-h-[245px]"
+              >
+                <div class="flex-1 flex items-center justify-center">
+                  ${renderAnimalCluster(target.id, countOpt, 'w-14 h-14 sm:w-16 sm:h-16')}
+                </div>
+                <span class="bg-[#FFFDF7] border-[3px] border-[#221C16] w-12 h-12 rounded-2xl font-black text-2xl flex items-center justify-center shadow-[2px_2px_0px_#221C16]">
+                  ${countOpt}
+                </span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      const speakSentence = () => AudioEngine.speak(target.sentence, 0.82, 'wave-s2');
+      document.getElementById('btn-replay-s2').addEventListener('click', speakSentence);
+
+      setTimeout(speakSentence, 200);
+
+      document.querySelectorAll('.s2-card').forEach(card => {
+        card.addEventListener('click', () => {
+          if (State.locked) return;
+          const chosenCount = parseInt(card.getAttribute('data-count'), 10);
+
+          if (chosenCount === target.count) {
+            State.locked = true;
+            State.stars++;
+            updateHeader();
+            card.classList.add('animate-pop', '!bg-[#7CE0A3]');
+            AudioEngine.playSuccess();
+            Confetti.burst(32);
+            AudioEngine.speak(target.sentence, 0.85, 'wave-s2');
+
+            setTimeout(() => {
+              State.s2Index++;
+              if (State.s2Index < State.s2Queue.length) {
+                loadStage2Question();
+              } else {
+                startStage3();
+              }
+            }, 1750);
+          } else {
+            card.classList.remove('animate-wiggle');
+            void card.offsetWidth;
+            card.classList.add('animate-wiggle');
+            AudioEngine.playGentleNudge();
+            AudioEngine.speak(target.sentence, 0.82, 'wave-s2');
+          }
+        });
+      });
+    }
+
+    /**
+     * ============================================================================
+     * 9. STAGE 3: SIGHT WORD TRAIN ("I" -> "play" -> "with" + Animal Caboose)
+     * ============================================================================
+     */
+    function startStage3() {
+      State.screen = 'STAGE_3';
+      State.s3Queue = shuffle(State.activeBook.items).slice(0, 3);
+      State.s3Index = 0;
+      loadStage3Question();
+    }
+
+    function loadStage3Question() {
+      State.locked = false;
+      State.s3PlacedCount = 0;
+      updateHeader();
+      const target = State.s3Queue[State.s3Index];
+      const sightWords = ['I', 'play', 'with'];
+
+      let scrambled = shuffle(sightWords);
+      if (scrambled.join(' ') === 'I play with') {
+        scrambled = ['with', 'I', 'play'];
+      }
+      State.s3Scrambled = scrambled;
+
+      renderStage3Board(target);
+      setTimeout(() => {
+        AudioEngine.speak(target.sentence, 0.84, 'wave-s3');
+      }, 220);
+    }
+
+    function renderStage3Board(target) {
+      const sightWords = ['I', 'play', 'with'];
+      const placedWords = sightWords.slice(0, State.s3PlacedCount);
+
+      appRoot.innerHTML = `
+        <div class="w-full max-w-4xl flex flex-col items-center gap-5 sm:gap-6">
+          <!-- Step Dots -->
+          <div class="flex items-center gap-2.5">
+            ${State.s3Queue.map((_, idx) => `
+              <div class="h-3.5 border-2 border-[#221C16] rounded-full transition-all ${
+                idx < State.s3Index ? 'w-8 bg-[#7CE0A3]' : idx === State.s3Index ? 'w-11 bg-[#C79BF2]' : 'w-3.5 bg-[#FFFDF7]'
+              }"></div>
+            `).join('')}
+          </div>
+
+          <!-- Header Instruction -->
+          <div class="nb-card w-full max-w-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+            <div>
+              <span class="inline-block bg-[#C79BF2] border-2 border-[#221C16] rounded-full px-3 py-0.5 text-xs font-black mb-1">
+                🚂 常見字小火車
+              </span>
+              <h2 class="text-xl sm:text-2xl font-black">
+                按順序點選 <span class="marker-highlight">I</span> → <span class="marker-highlight">play</span> → <span class="marker-highlight">with</span>
+              </h2>
+            </div>
+            ${renderSpeakerButton('btn-replay-s3', 'wave-s3', '聽句子', 'px-4 py-3 text-base sm:text-lg')}
+          </div>
+
+          <!-- Train Cars Stage -->
+          <div class="nb-card w-full p-4 sm:p-6 bg-[#DCF2FF]">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 items-stretch">
+              ${sightWords.map((sw, idx) => {
+                const isFilled = idx < State.s3PlacedCount;
+                const isNext = idx === State.s3PlacedCount;
+                return `
+                  <div class="flex flex-col items-center">
+                    <div class="w-full h-24 sm:h-28 rounded-2xl flex items-center justify-center text-3xl sm:text-4xl font-black transition-all ${
+                      isFilled
+                        ? 'bg-[#FAD149] border-[3.5px] border-[#221C16] shadow-[3px_3px_0px_#221C16] animate-pop'
+                        : isNext
+                        ? 'bg-[#FFFDF7] border-[3.5px] border-dashed border-[#221C16] text-[#221C16]/40 animate-pulse'
+                        : 'bg-[#FFFDF7]/50 border-[3px] border-dashed border-[#221C16]/30 text-transparent'
+                    }">
+                      ${isFilled ? sw : isNext ? '?' : ''}
+                    </div>
+                    <!-- Train Wheels -->
+                    <div class="flex gap-6 -mt-2">
+                      <div class="w-5 h-5 rounded-full bg-[#221C16] border-2 border-[#FFFDF7]"></div>
+                      <div class="w-5 h-5 rounded-full bg-[#221C16] border-2 border-[#FFFDF7]"></div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+
+              <!-- Animal Caboose Car -->
+              <div class="flex flex-col items-center">
+                <div class="w-full h-24 sm:h-28 rounded-2xl ${target.cardBg} border-[3.5px] border-[#221C16] shadow-[3px_3px_0px_#221C16] px-2 flex flex-col items-center justify-center">
+                  <div class="flex items-center gap-1">
+                    <span class="text-2xl sm:text-3xl font-black">${target.count}</span>
+                    ${getAnimalSVG(target.id, 'w-12 h-12')}
+                  </div>
+                  <span class="text-base sm:text-lg font-black leading-none mt-1">${target.word}.</span>
+                </div>
+                <div class="flex gap-6 -mt-2">
+                  <div class="w-5 h-5 rounded-full bg-[#221C16] border-2 border-[#FFFDF7]"></div>
+                  <div class="w-5 h-5 rounded-full bg-[#221C16] border-2 border-[#FFFDF7]"></div>
+                </div>
+              </div>
+            </div>
+            <div class="train-track w-full mt-1.5"></div>
+          </div>
+
+          <!-- Tactile Sight Word Blocks -->
+          <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6 min-h-[96px]">
+            ${State.s3Scrambled.map(word => {
+              const alreadyUsed = placedWords.includes(word);
+              if (alreadyUsed) {
+                return `<div class="w-32 sm:w-40 h-20 sm:h-24 rounded-2xl bg-[#221C16]/10 border-[3px] border-dashed border-[#221C16]/30"></div>`;
+              }
+              return `
+                <button
+                  data-word="${word}"
+                  class="s3-word-btn nb-btn w-32 sm:w-40 h-20 sm:h-24 bg-[#FAD149] hover:bg-[#ffe175] rounded-2xl text-3xl sm:text-4xl font-black flex items-center justify-center"
+                >
+                  ${word}
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('btn-replay-s3').addEventListener('click', () => {
+        AudioEngine.speak(target.sentence, 0.84, 'wave-s3');
+      });
+
+      document.querySelectorAll('.s3-word-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (State.locked) return;
+          const clickedWord = btn.getAttribute('data-word');
+          const expectedWord = sightWords[State.s3PlacedCount];
+
+          if (clickedWord === expectedWord) {
+            State.s3PlacedCount++;
+            AudioEngine.playTap();
+            AudioEngine.speak(clickedWord, 0.86, 'wave-s3');
+            renderStage3Board(target);
+
+            if (State.s3PlacedCount === 3) {
+              State.locked = true;
+              State.stars++;
+              updateHeader();
+
+              setTimeout(() => {
+                AudioEngine.playSuccess();
+                Confetti.burst(38);
+                AudioEngine.speak(target.sentence, 0.84, 'wave-s3');
+              }, 450);
+
+              setTimeout(() => {
+                State.s3Index++;
+                if (State.s3Index < State.s3Queue.length) {
+                  loadStage3Question();
+                } else {
+                  renderFinaleScreen();
+                }
+              }, 2200);
+            }
+          } else {
+            btn.classList.remove('animate-wiggle');
+            void btn.offsetWidth;
+            btn.classList.add('animate-wiggle');
+            AudioEngine.playGentleNudge();
+            AudioEngine.speak(expectedWord, 0.86, 'wave-s3');
+          }
+        });
+      });
+    }
+
+    /**
+     * ============================================================================
+     * 10. FINALE: INTERACTIVE BOOK FINAL PAGE ("I play with ____.")
+     * Mirrors the yellow-striped review page at the back of Animal Babies!
+     * ============================================================================
+     */
+    function renderFinaleScreen() {
+      State.screen = 'FINALE';
+      updateHeader();
+      AudioEngine.playFanfare();
+      Confetti.burst(75);
+      setTimeout(() => {
+        AudioEngine.speak('Great job! Tap any animal to read!', 0.86);
+      }, 350);
+
+      appRoot.innerHTML = `
+        <div class="w-full max-w-4xl book-endpage-frame rounded-[2.25rem] p-3 sm:p-5 flex flex-col items-center">
+          <div class="w-full bg-[#FFFDF7] border-[3.5px] border-[#221C16] rounded-[1.75rem] p-5 sm:p-8 flex flex-col items-center gap-5 text-center">
+            <div class="inline-flex items-center gap-1.5 bg-[#FAD149] border-[3px] border-[#221C16] rounded-full px-4 py-1 text-base sm:text-lg font-black shadow-[3px_3px_0px_#221C16]">
+              <span>🏆</span><span>全部過關！獲得 13 顆星星！</span>
+            </div>
+
+            <!-- Orange Center Oval Banner (Matches Book Page 12!) -->
+            <div class="w-full max-w-xl bg-[#FF7F6B] border-[3.5px] border-[#221C16] rounded-[999px] px-6 py-4 sm:py-5 shadow-[4px_4px_0px_#221C16]">
+              <p id="finale-sentence" class="text-2xl sm:text-4xl font-black text-[#FFFDF7] drop-shadow-[2px_2px_0px_#221C16]">
+                I play with _______.
+              </p>
+            </div>
+
+            <p class="font-black text-sm sm:text-base text-[#221C16]/80">
+              👇 點一點下面的動物圓圈，聽聽繪本最後一頁的句子！
+            </p>
+
+            <!-- 5 Circular Animal Stickers -->
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4 w-full">
+              ${State.activeBook.items.map(item => `
+                <button
+                  data-id="${item.id}"
+                  class="finale-card nb-btn ${item.cardBg} rounded-3xl p-3 sm:p-4 flex flex-col items-center justify-between gap-2 min-h-[142px]"
+                >
+                  <span class="${item.badgeBg} border-2 border-[#221C16] font-black text-base w-8 h-8 rounded-full flex items-center justify-center">
+                    ${item.count}
+                  </span>
+                  ${getAnimalSVG(item.id, 'w-16 h-16 sm:w-20 sm:h-20')}
+                  <span class="font-black text-base sm:text-lg">${item.word}</span>
+                </button>
+              `).join('')}
+            </div>
+
+            <!-- Action Buttons Row -->
+            <div class="flex flex-wrap items-center justify-center gap-4 mt-2 w-full">
+              <button id="btn-replay-book" class="nb-btn bg-[#7CE0A3] hover:bg-[#6ad493] rounded-2xl px-6 py-4 text-lg sm:text-xl font-black flex items-center gap-2 min-h-[64px]">
+                <span>🔄 再玩一次這本書</span>
+              </button>
+              <button id="btn-go-shelf" class="nb-btn bg-[#65C2F5] hover:bg-[#52b3e8] rounded-2xl px-6 py-4 text-lg sm:text-xl font-black flex items-center gap-2 min-h-[64px]">
+                <span>📚 回到繪本書櫃</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.querySelectorAll('.finale-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const item = State.activeBook.items.find(i => i.id === card.getAttribute('data-id'));
+          if (!item) return;
+
+          card.classList.remove('animate-pop');
+          void card.offsetWidth;
+          card.classList.add('animate-pop');
+
+          document.getElementById('finale-sentence').textContent = item.sentence;
+          AudioEngine.playTap();
+          AudioEngine.speak(item.sentence, 0.83);
+        });
+      });
+
+      document.getElementById('btn-replay-book').addEventListener('click', () => {
+        State.stars = 0;
+        AudioEngine.playTap();
+        startStage1();
+      });
+
+      document.getElementById('btn-go-shelf').addEventListener('click', () => {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        State.stars = 0;
+        renderShelfScreen();
+      });
+    }
+
+    /**
+     * ============================================================================
+     * 11. GLOBAL EVENT LISTENERS & BOOTSTRAP
+     * ============================================================================
+     */
+    document.getElementById('btn-back-shelf').addEventListener('click', () => {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      State.stars = 0;
+      renderShelfScreen();
+    });
+
+    // Floating audio button: unlocks/tests speech anytime on iPhone/iPad
+    document.getElementById('btn-floating-audio').addEventListener('click', () => {
+      AudioEngine.init();
+      AudioEngine.playTap();
+      AudioEngine.speak('Hello! Let us play together!', 0.9);
+    });
+
+    // Detect mobile/in-app webviews to show helpful one-line tip
+    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+    if (isMobile) {
+      document.getElementById('ios-audio-tip').classList.remove('hidden');
+    }
+    document.getElementById('btn-close-tip').addEventListener('click', () => {
+      document.getElementById('ios-audio-tip').classList.add('hidden');
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      Confetti.init();
+      renderShelfScreen();
+    });
+  </script>
+</body>
+</html>
