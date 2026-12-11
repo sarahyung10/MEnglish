@@ -1,4 +1,20 @@
 <!DOCTYPE html>
+<!--
+  ========================================================================
+  PROJECT SPEC: Little Bear's Reading Corner (sarahyung10/MEnglish)
+  - Target User: 4.5-year-old daughter (iPad Safari friendly, full English UI)
+  - Visual Theme: Japanese wooden picture-book nook + floating Little Bear mascot
+  - Gate Passcode: 0623 (toggle via REQUIRE_ENTRY_PIN = true/false)
+  - Reader Profiles: 'kid' (My Progress) vs 'guest' (Guest Play Mode) via localStorage
+  - Assets Structure:
+      index.html
+      images/ (600x600 optimized JPEG covers via optimize_covers.py)
+      audio/ana/ & audio/jenny/ (edge-tts MP3s via make_audio.py, pure MP3 pool)
+  - Books & Stages:
+      1. animal-babies (JY Sight Words): 1. Flip Cards, 2. Count, 3. Playdate, 4. Word Train, 5. Bubbles, 6. Echo Mic
+      2. dear-santa (School · Rod Campbell): 1. Unwrap Gift, 2. Santa Clues, 3. Snow Globes, 4. Word Train, 5. Echo Mic
+  ========================================================================
+-->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -278,7 +294,7 @@
 
     .bookmark-tab.active[data-filter="all"] { background: var(--honey); }
     .bookmark-tab.active[data-filter="jy-sight"] { background: var(--coral); color: #fff; }
-    .bookmark-tab.active[data-filter="christmas"] { background: var(--crimson); color: #fff; }
+    .bookmark-tab.active[data-filter="school"] { background: var(--sky); color: #fff; }
     .bookmark-tab.active[data-filter="jy-phonics"] { background: var(--sage); color: #fff; }
 
     /* ================= 原木繪本展示架 ================= */
@@ -1382,7 +1398,7 @@
       <div class="bookmark-tabs">
         <button class="bookmark-tab active" data-filter="all" onclick="filterBooks('all', this)">📚 All Books</button>
         <button class="bookmark-tab" data-filter="jy-sight" onclick="filterBooks('jy-sight', this)">⭐ JY Sight Word Readers</button>
-        <button class="bookmark-tab" data-filter="christmas" onclick="filterBooks('christmas', this)">🎄 Christmas Books</button>
+        <button class="bookmark-tab" data-filter="school" onclick="filterBooks('school', this)">🏫 School</button>
         <button class="bookmark-tab" data-filter="jy-phonics" onclick="filterBooks('jy-phonics', this)">🔤 JY Phonics Readers</button>
       </div>
 
@@ -1402,12 +1418,12 @@
           </div>
 
           <!-- Book 2: Dear Santa (Rod Campbell) -->
-          <div class="hardcover-book" data-series="christmas">
+          <div class="hardcover-book" data-series="school">
             <div class="book-cover-frame">
               <div id="sticker-dear-santa" class="completed-sticker hidden">🐻 Completed!</div>
               <img src="images/dear-santa.jpg" alt="Dear Santa" decoding="async" onload="this.classList.add('loaded')" onerror="this.style.opacity=1">
             </div>
-            <span class="series-ribbon xmas">🎄 Christmas · Rod Campbell</span>
+            <span class="series-ribbon xmas">🏫 School · Rod Campbell</span>
             <div class="book-title">Dear Santa</div>
             <div class="book-progress-row" id="progress-dear-santa">Progress: 0 / 5 Stages</div>
             <button class="soft-btn crimson" style="width:100%" onclick="startBook('dear-santa')">🎁 Open Book</button>
