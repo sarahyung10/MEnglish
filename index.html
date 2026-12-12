@@ -6,13 +6,16 @@
   - Visual Theme: Japanese wooden picture-book nook + floating Little Bear mascot
   - Gate Passcode: 0623 (toggle via REQUIRE_ENTRY_PIN = true/false)
   - Reader Profiles: 'kid' (My Progress) vs 'guest' (Guest Play Mode) via localStorage
+  - Rewards & Motivation: Pure in-world Bear Wardrobe (4 categories, 24 items) + Sticker Book
+  - Voluntary Speaking: Floating Little Bear Echo Mic tool (strict sessionId cleanup, non-blocking)
   - Assets Structure:
       index.html
       images/ (600x600 optimized JPEG covers via optimize_covers.py)
       audio/ana/ & audio/jenny/ (edge-tts MP3s via make_audio.py, pure MP3 pool)
-  - Books & Stages:
-      1. animal-babies (JY Sight Words): 1. Flip Cards, 2. Count, 3. Playdate, 4. Word Train, 5. Bubbles, 6. Echo Mic
-      2. dear-santa (School · Rod Campbell): 1. Unwrap Gift, 2. Santa Clues, 3. Snow Globes, 4. Word Train, 5. Echo Mic
+  - Books & Stages (Zero-reading-barrier, audio + visual):
+      1. animal-babies (JY Sight Words): 1. Flip Cards, 2. Tap Animals, 3. Playdate, 4. Bubbles
+      2. dear-santa (School · Rod Campbell): 1. Unwrap Gift, 2. Gift Match, 3. Clue Pics, 4. Snow Globes
+      + Surprise Box (Cross-book 5-question random bonus mix)
   ========================================================================
 -->
 <html lang="en">
@@ -42,6 +45,7 @@
       --honey: #F6C556;
       --blush: #F394B8;
       --crimson: #D9483B;
+      --plum: #9C7BB8;
       --border-soft: 2.5px solid #4A3C31;
       --shadow-paper: 0 8px 20px rgba(74, 60, 49, 0.10), 0 3px 0 #4A3C31;
       --shadow-pill: 0 4px 0 #4A3C31;
@@ -68,7 +72,7 @@
     }
 
     header {
-      max-width: 1000px;
+      max-width: 1020px;
       margin: 0 auto;
       padding: 14px 20px 8px;
       display: flex;
@@ -99,7 +103,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       background: var(--bg-paper);
       color: var(--ink);
       border: var(--border-soft);
@@ -120,7 +124,7 @@
 
     .soft-btn.mini {
       padding: 8px 14px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
 
     .soft-btn.coral { background: var(--coral); color: #fff; }
@@ -129,11 +133,12 @@
     .soft-btn.honey { background: var(--honey); }
     .soft-btn.blush { background: var(--blush); color: #fff; }
     .soft-btn.crimson { background: var(--crimson); color: #fff; }
+    .soft-btn.plum { background: var(--plum); color: #fff; }
 
     main {
-      max-width: 1000px;
+      max-width: 1020px;
       margin: 0 auto;
-      padding: 6px 20px 60px;
+      padding: 6px 20px 70px;
     }
 
     .hidden { display: none !important; }
@@ -152,14 +157,14 @@
       gap: 10px;
     }
 
-    /* ================= 多角色小讀者切換膠囊 ================= */
+    /* ================= Profile Pill ================= */
     .profile-pill-btn {
       background: #FFFDF9;
       border: var(--border-soft);
       border-radius: 999px;
       padding: 7px 14px;
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 800;
       color: var(--ink);
       cursor: pointer;
@@ -172,18 +177,18 @@
     .profile-pill-btn.kid-mode { background: #FFF3CD; }
     .profile-pill-btn.guest-mode { background: #E6F1FA; }
 
-    /* ================= 小熊木質閱讀角橫幅 ================= */
+    /* ================= Reading Nook Banner ================= */
     .reading-nook-banner {
       background: linear-gradient(135deg, #FFFDF8 0%, #F7ECDA 100%);
       border: var(--border-soft);
       border-radius: 28px;
       box-shadow: var(--shadow-paper);
-      padding: 16px 22px;
+      padding: 16px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       position: relative;
       overflow: hidden;
     }
@@ -191,14 +196,16 @@
     .bear-companion {
       flex-shrink: 0;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       background: #FFF7E4;
       border: 2.5px solid #4A3C31;
-      border-radius: 22px;
-      padding: 8px 12px;
-      box-shadow: 0 3px 0 #4A3C31;
+      border-radius: 24px;
+      padding: 8px 12px 6px;
+      box-shadow: 0 4px 0 #4A3C31;
       cursor: pointer;
+      position: relative;
     }
 
     .bear-companion svg {
@@ -209,6 +216,17 @@
 
     .bear-companion:active svg {
       transform: scale(1.1) rotate(-4deg);
+    }
+
+    .bear-dressup-tag {
+      font-size: 0.72rem;
+      font-weight: 900;
+      background: #FFE8CC;
+      border: 1.8px solid #4A3C31;
+      border-radius: 999px;
+      padding: 1px 8px;
+      margin-top: 2px;
+      color: #8C4A1C;
     }
 
     @keyframes bearGentleFloat {
@@ -224,52 +242,80 @@
 
     .nook-copy h1 {
       margin: 0 0 5px;
-      font-size: clamp(1.38rem, 3.2vw, 1.88rem);
+      font-size: clamp(1.32rem, 3vw, 1.8rem);
       font-weight: 900;
       line-height: 1.25;
       color: var(--ink);
     }
 
     .nook-copy p {
-      margin: 0;
-      font-size: 0.94rem;
+      margin: 0 0 10px;
+      font-size: 0.92rem;
       font-weight: 600;
       color: var(--ink-soft);
-      line-height: 1.5;
+      line-height: 1.45;
     }
 
-    .sticker-counter {
+    .nook-quick-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .surprise-btn {
+      background: linear-gradient(180deg, #FFD866 0%, #F5B82E 100%);
+      animation: gentleWobble 3s ease-in-out infinite;
+    }
+
+    @keyframes gentleWobble {
+      0%, 88%, 100% { transform: rotate(0deg); }
+      91% { transform: rotate(-2.5deg); }
+      94% { transform: rotate(2.5deg); }
+      97% { transform: rotate(-1.5deg); }
+    }
+
+    .reward-wallet-box {
       flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .star-bank-pill {
       background: #FFFDF9;
       border: 2.5px solid #4A3C31;
       border-radius: 20px;
-      padding: 10px 16px;
+      padding: 8px 16px;
       text-align: center;
       box-shadow: 0 3px 0 #4A3C31;
+      cursor: pointer;
     }
 
-    .sticker-counter .count-num {
-      font-size: 1.32rem;
+    .star-bank-pill .count-num {
+      font-size: 1.35rem;
       font-weight: 900;
-      color: var(--coral);
+      color: #E67700;
     }
 
-    .sticker-counter .count-label {
+    .star-bank-pill .count-label {
       font-size: 0.78rem;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--ink-soft);
     }
 
-    @media (max-width: 680px) {
+    @media (max-width: 720px) {
       .reading-nook-banner {
         flex-direction: column;
         text-align: center;
         padding: 16px;
       }
       .nook-copy { text-align: center; }
+      .nook-quick-actions { justify-content: center; }
+      .reward-wallet-box { flex-direction: row; justify-content: center; width: 100%; }
     }
 
-    /* ================= 書架上方彩色布標書籤分類 ================= */
+    /* ================= Bookmark Tabs ================= */
     .bookmark-tabs {
       display: flex;
       flex-wrap: wrap;
@@ -283,7 +329,7 @@
       border-radius: 16px 16px 12px 12px;
       padding: 9px 16px;
       font-family: inherit;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 800;
       cursor: pointer;
       background: var(--bg-paper);
@@ -296,8 +342,9 @@
     .bookmark-tab.active[data-filter="jy-sight"] { background: var(--coral); color: #fff; }
     .bookmark-tab.active[data-filter="school"] { background: var(--sky); color: #fff; }
     .bookmark-tab.active[data-filter="jy-phonics"] { background: var(--sage); color: #fff; }
+    .bookmark-tab.active[data-filter="jy-alpha"] { background: var(--plum); color: #fff; }
 
-    /* ================= 原木繪本展示架 ================= */
+    /* ================= Wooden Bookshelf ================= */
     .bookshelf-unit {
       background: linear-gradient(180deg, #F3E3CA 0%, #EAD3B1 100%);
       border: var(--border-soft);
@@ -395,9 +442,9 @@
       margin-bottom: 4px;
     }
 
-    .series-ribbon.xmas {
-      background: #FDE4E1;
-      color: #A6261B;
+    .series-ribbon.school {
+      background: #DCECF9;
+      color: #1C5D99;
     }
 
     .book-title {
@@ -429,7 +476,7 @@
       border-radius: 0 0 26px 26px;
     }
 
-    /* ================= 攤開的跨頁精裝繪本互動舞台 ================= */
+    /* ================= Open Book Spread Stage ================= */
     .open-book-spread {
       background: var(--bg-paper);
       border: var(--border-soft);
@@ -439,7 +486,7 @@
         0 13px 0 #4A3C31,
         0 18px 30px rgba(74, 60, 49, 0.16);
       padding: 18px 20px 22px;
-      min-height: 550px;
+      min-height: 540px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -481,9 +528,9 @@
     .stage-dot-btn {
       border: 2px solid #4A3C31;
       border-radius: 999px;
-      padding: 5px 11px;
+      padding: 5px 12px;
       font-family: inherit;
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       font-weight: 800;
       background: #FFFDF8;
       color: var(--ink);
@@ -510,7 +557,7 @@
     }
 
     .prompt-title {
-      font-size: clamp(1.22rem, 3.2vw, 1.62rem);
+      font-size: clamp(1.2rem, 3.2vw, 1.58rem);
       font-weight: 900;
       margin: 0 0 10px;
     }
@@ -546,7 +593,7 @@
       to { transform: scale(1.25); }
     }
 
-    /* ================= 手繪繪本風 SVG 插畫通用樣式 ================= */
+    /* ================= SVG Illustrations ================= */
     .animal-svg-unit {
       display: inline-flex;
       align-items: center;
@@ -574,7 +621,7 @@
       gap: 3px;
     }
 
-    /* ================= 共用：翻翻卡 / 拆禮物翻翻樂 ================= */
+    /* ================= Stage 1: Flip Cards ================= */
     .memory-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -624,7 +671,6 @@
     .flip-back {
       background: #FFFDF8;
       transform: rotateY(180deg);
-      font-size: clamp(2.8rem, 7vw, 3.8rem);
     }
 
     .flip-card.matched .flip-back {
@@ -632,7 +678,7 @@
       animation: popWin 0.45s ease;
     }
 
-    /* ================= 《Animal Babies》第 2 關：點草叢數數 ================= */
+    /* ================= Stage 2: Tap Target Animal to Count ================= */
     .meadow-stage {
       max-width: 680px;
       margin: 0 auto;
@@ -663,11 +709,10 @@
       color: #5B8C3E;
       font-weight: 800;
       font-size: 1.05rem;
-      opacity: 0.8;
+      opacity: 0.85;
     }
 
     .spawned-critter {
-      font-size: clamp(3rem, 7.5vw, 4.2rem);
       cursor: pointer;
       animation: hopIn 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
       position: relative;
@@ -684,8 +729,8 @@
       background: #FFFDF9;
       border: 2px solid #4A3C31;
       border-radius: 999px;
-      padding: 0 8px;
-      font-size: 0.82rem;
+      padding: 0 9px;
+      font-size: 0.85rem;
       font-weight: 900;
       margin-top: -6px;
     }
@@ -701,32 +746,32 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 12px;
+      gap: 14px;
       width: 100%;
     }
 
-    .magic-bush-btn {
-      background: linear-gradient(180deg, #86CF96 0%, #63B375 100%);
-      color: #fff;
-      border: var(--border-soft);
-      border-radius: 26px;
-      padding: 14px 28px;
+    .animal-tap-btn {
+      background: linear-gradient(180deg, #FFFDF9 0%, #FFF1D0 100%);
+      color: var(--ink);
+      border: 3px solid #4A3C31;
+      border-radius: 28px;
+      padding: 10px 24px;
       font-family: inherit;
-      font-size: 1.25rem;
+      font-size: 1.18rem;
       font-weight: 900;
       cursor: pointer;
-      box-shadow: 0 5px 0 #4A3C31;
+      box-shadow: 0 6px 0 #4A3C31;
       display: inline-flex;
       align-items: center;
       gap: 10px;
     }
 
-    .magic-bush-btn:active {
+    .animal-tap-btn:active {
       transform: translateY(4px);
       box-shadow: 0 1px 0 #4A3C31;
     }
 
-    /* ================= 《Animal Babies》第 3 關 & 《Dear Santa》第 2 關卡片 ================= */
+    /* ================= Choice Cards & Toy Playdate ================= */
     .playdate-arena {
       max-width: 680px;
       margin: 0 auto;
@@ -778,14 +823,14 @@
       border-radius: 24px;
       box-shadow: 0 5px 0 #4A3C31;
       padding: 18px 10px;
-      min-height: 155px;
+      min-height: 158px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       position: relative;
-      transition: transform 0.15s ease, background-color 0.2s ease;
+      transition: transform 0.15s ease, background-color 0.2s ease, opacity 0.25s ease;
     }
 
     .pet-friend-card:active {
@@ -803,9 +848,11 @@
       animation: popWin 0.5s ease;
     }
 
-    .pet-friend-card.wrong {
-      background: #FDE2DC;
-      animation: shakeNo 0.4s ease;
+    /* Gentle scaffolding when wrong: softly dim & shrink instead of harsh penalty */
+    .pet-friend-card.dimmed-hint {
+      opacity: 0.36;
+      transform: scale(0.92);
+      background: #F5EFE6;
     }
 
     .heart-burst {
@@ -816,86 +863,7 @@
       animation: hopIn 0.35s ease;
     }
 
-    /* ================= 共用：句子小火車 Word Train ================= */
-    .train-track {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      background: #FAF1DF;
-      border: 2.5px dashed #8C735B;
-      border-radius: 24px;
-      padding: 18px 14px;
-      margin: 8px auto 18px;
-      max-width: 740px;
-      min-height: 106px;
-    }
-
-    .train-slot {
-      min-width: 84px;
-      height: 60px;
-      padding: 0 14px;
-      background: #FFFDF9;
-      border: 2.5px dashed rgba(74, 60, 49, 0.4);
-      border-radius: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.38rem;
-      font-weight: 800;
-    }
-
-    .train-slot.filled {
-      background: var(--honey);
-      border: 2.5px solid #4A3C31;
-      box-shadow: 0 3px 0 #4A3C31;
-    }
-
-    .train-ending {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: #C7EED1;
-      border: 2.5px solid #4A3C31;
-      border-radius: 18px;
-      padding: 8px 16px;
-      font-size: 1.28rem;
-      font-weight: 800;
-      box-shadow: 0 3px 0 #4A3C31;
-    }
-
-    .word-bank {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-      margin-top: 8px;
-    }
-
-    .word-tile {
-      background: var(--sky);
-      color: #fff;
-      border: var(--border-soft);
-      border-radius: 20px;
-      padding: 12px 24px;
-      font-size: 1.48rem;
-      font-weight: 800;
-      box-shadow: var(--shadow-pill);
-      cursor: pointer;
-    }
-
-    .word-tile:active {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 #4A3C31;
-    }
-
-    .word-tile.used {
-      opacity: 0.25;
-      pointer-events: none;
-    }
-
-    /* ================= 共用：泡泡派對 / 雪花球聽音辨物 ================= */
+    /* ================= Bubbles & Snow Globes ================= */
     .bubble-arena {
       max-width: 680px;
       margin: 0 auto;
@@ -929,7 +897,7 @@
       justify-content: center;
       cursor: pointer;
       animation: floatBubble 2.4s ease-in-out infinite alternate;
-      transition: transform 0.12s ease;
+      transition: transform 0.12s ease, opacity 0.25s ease;
     }
 
     .bubble-node::after {
@@ -954,9 +922,9 @@
       background: #C7EED1;
     }
 
-    .bubble-node.wobble-wrong {
-      animation: shakeNo 0.4s ease;
-      background: #FDE2DC;
+    .bubble-node.dimmed-hint {
+      opacity: 0.35;
+      transform: scale(0.88);
     }
 
     @keyframes floatBubble {
@@ -970,7 +938,162 @@
       100% { transform: scale(0.1); opacity: 0; }
     }
 
-    /* ================= 故事屋大門密碼鎖 ================= */
+    /* ================= Floating Voluntary Little Bear Echo Mic ================= */
+    .floating-echo-fab {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 850;
+      background: linear-gradient(180deg, #FFFDF9 0%, #FFE8CC 100%);
+      border: 3px solid #4A3C31;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: var(--ink);
+      box-shadow: 0 5px 0 #4A3C31;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .floating-echo-fab:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #4A3C31;
+    }
+
+    .mic-record-btn {
+      background: linear-gradient(180deg, #F3846C 0%, #E06248 100%);
+      color: #fff;
+      border: var(--border-soft);
+      border-radius: 999px;
+      padding: 13px 26px;
+      font-family: inherit;
+      font-size: 1.12rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #4A3C31;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mic-record-btn.recording {
+      background: #D9480F;
+      animation: pulseMic 0.7s infinite alternate;
+    }
+
+    @keyframes pulseMic {
+      from { transform: scale(1); }
+      to { transform: scale(1.06); }
+    }
+
+    .volume-meter-wrap {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 6px;
+      height: 42px;
+      padding: 6px 16px;
+      background: #FAF1DF;
+      border: 2px solid #4A3C31;
+      border-radius: 999px;
+      min-width: 180px;
+      margin: 10px auto;
+    }
+
+    .vol-bar {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--coral);
+      transition: height 0.08s ease;
+    }
+
+    /* ================= Wardrobe & Sticker Book Modals ================= */
+    .wardrobe-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .w-tab-btn {
+      border: 2px solid #4A3C31;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 800;
+      background: #FFFDF8;
+      cursor: pointer;
+      box-shadow: 0 2px 0 #4A3C31;
+    }
+
+    .w-tab-btn.active {
+      background: var(--honey);
+    }
+
+    .wardrobe-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .wardrobe-item-card {
+      background: #FFFDF8;
+      border: 2.5px solid #4A3C31;
+      border-radius: 18px;
+      padding: 10px 6px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #4A3C31;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .wardrobe-item-card.equipped {
+      background: #C7EED1;
+    }
+
+    .wardrobe-item-card.owned {
+      background: #FFF9E6;
+    }
+
+    .wardrobe-item-card.locked {
+      background: #F4EFE6;
+    }
+
+    .sticker-album-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .album-slot {
+      border: 2.5px dashed #8C735B;
+      border-radius: 20px;
+      padding: 12px 8px;
+      text-align: center;
+      background: #FAF3E6;
+    }
+
+    .album-slot.unlocked {
+      border-style: solid;
+      border-color: #4A3C31;
+      background: #FFFDF8;
+      box-shadow: 0 4px 0 #4A3C31;
+      cursor: pointer;
+    }
+
+    /* ================= Entry Gate ================= */
     .entry-gate-overlay {
       position: fixed;
       inset: 0;
@@ -1053,103 +1176,7 @@
       font-size: 1.05rem;
     }
 
-    /* ================= 共用：小熊回音跟讀機 ================= */
-    .echo-studio-box {
-      max-width: 640px;
-      margin: 0 auto;
-      width: 100%;
-      background: linear-gradient(180deg, #FFFDF8 0%, #FFF5E4 100%);
-      border: var(--border-soft);
-      border-radius: 26px;
-      padding: 18px 16px;
-      text-align: center;
-      box-shadow: 0 5px 0 #4A3C31;
-    }
-
-    .echo-visual-stage {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .echo-sentence-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #FFFDF9;
-      border: 2.5px solid #4A3C31;
-      border-radius: 999px;
-      padding: 8px 20px;
-      font-size: clamp(1.08rem, 3.2vw, 1.42rem);
-      font-weight: 900;
-      color: var(--ink);
-      box-shadow: 0 3px 0 #4A3C31;
-    }
-
-    .volume-meter-wrap {
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      gap: 6px;
-      height: 44px;
-      padding: 6px 16px;
-      background: #FAF1DF;
-      border: 2px solid #4A3C31;
-      border-radius: 999px;
-      min-width: 190px;
-    }
-
-    .vol-bar {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      background: var(--coral);
-      transition: height 0.08s ease;
-    }
-
-    .echo-controls-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .mic-record-btn {
-      background: linear-gradient(180deg, #F3846C 0%, #E06248 100%);
-      color: #fff;
-      border: var(--border-soft);
-      border-radius: 999px;
-      padding: 13px 26px;
-      font-family: inherit;
-      font-size: 1.15rem;
-      font-weight: 900;
-      cursor: pointer;
-      box-shadow: 0 5px 0 #4A3C31;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .mic-record-btn:active {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 #4A3C31;
-    }
-
-    .mic-record-btn.recording {
-      background: #D9480F;
-      animation: pulseMic 0.7s infinite alternate;
-    }
-
-    @keyframes pulseMic {
-      from { transform: scale(1); }
-      to { transform: scale(1.06); }
-    }
-
-    /* ================= 完讀慶祝頁 ================= */
+    /* ================= Celebration Box ================= */
     .celebration-box {
       max-width: 560px;
       margin: 0 auto;
@@ -1159,12 +1186,6 @@
       padding: 24px 20px;
       text-align: center;
       box-shadow: 0 6px 0 #4A3C31;
-    }
-
-    .celebration-animals {
-      font-size: 2.8rem;
-      margin: 10px 0 16px;
-      letter-spacing: 6px;
     }
 
     .bear-footer-cheer {
@@ -1188,7 +1209,7 @@
       75% { transform: translateX(8px); }
     }
 
-    /* 彈窗樣式 */
+    /* ================= Modal Styles ================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1196,7 +1217,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 16px;
       z-index: 999;
     }
 
@@ -1205,7 +1226,7 @@
       border: var(--border-soft);
       border-radius: 28px;
       box-shadow: var(--shadow-paper);
-      max-width: 460px;
+      max-width: 500px;
       width: 100%;
       padding: 22px;
       max-height: 90vh;
@@ -1284,23 +1305,10 @@
 </head>
 <body>
 
-  <!-- ================= 故事屋專屬大門密碼鎖（預設密碼：0623） ================= -->
+  <!-- ================= Entry Passcode Gate (0623) ================= -->
   <div id="entryGateOverlay" class="entry-gate-overlay hidden">
     <div class="entry-gate-card">
-      <div style="margin-bottom:6px;">
-        <svg width="74" height="68" viewBox="0 0 130 118" fill="none">
-          <circle cx="38" cy="28" r="12" fill="#E89B54" stroke="#4A3C31" stroke-width="3.5"/>
-          <circle cx="92" cy="28" r="12" fill="#E89B54" stroke="#4A3C31" stroke-width="3.5"/>
-          <circle cx="65" cy="54" r="32" fill="#F4B774" stroke="#4A3C31" stroke-width="3.5"/>
-          <ellipse cx="65" cy="63" rx="13" ry="10" fill="#FFFDF9" stroke="#4A3C31" stroke-width="3"/>
-          <circle cx="53" cy="49" r="3.5" fill="#4A3C31"/>
-          <circle cx="77" cy="49" r="3.5" fill="#4A3C31"/>
-          <circle cx="45" cy="57" r="4.5" fill="#F394B8" opacity="0.7"/>
-          <circle cx="85" cy="57" r="4.5" fill="#F394B8" opacity="0.7"/>
-          <circle cx="65" cy="59" r="3.5" fill="#4A3C31"/>
-          <path d="M59 66 Q65 71 71 66" stroke="#4A3C31" stroke-width="3" stroke-linecap="round"/>
-        </svg>
-      </div>
+      <div style="margin-bottom:6px;" id="gateBearAvatar"></div>
       <h2 style="margin:0 0 4px;font-size:1.42rem;font-weight:900;">Little Bear's Reading Corner</h2>
       <p id="entryGateHint" style="margin:0;font-size:0.9rem;font-weight:700;color:var(--ink-soft);">Enter the secret passcode to start 🔑</p>
 
@@ -1357,105 +1365,47 @@
       <span>💡 In-app browser detected. Tap "Open in Safari" for full audio!</span>
     </div>
 
-    <!-- ================= 小熊木質閱讀角首頁 ================= -->
+    <!-- ================= Wooden Bookshelf Home ================= -->
     <section id="libraryView">
       <div class="reading-nook-banner">
-        <div class="bear-companion" onclick="speakText('Hi sweetie! I play with 5 cute kittens!')" title="Tap Little Bear to say hi!">
-          <svg width="92" height="84" viewBox="0 0 130 118" fill="none">
-            <circle cx="38" cy="28" r="12" fill="#E89B54" stroke="#4A3C31" stroke-width="3.5"/>
-            <circle cx="38" cy="28" r="6" fill="#F8C89C"/>
-            <circle cx="92" cy="28" r="12" fill="#E89B54" stroke="#4A3C31" stroke-width="3.5"/>
-            <circle cx="92" cy="28" r="6" fill="#F8C89C"/>
-            <circle cx="65" cy="54" r="32" fill="#F4B774" stroke="#4A3C31" stroke-width="3.5"/>
-            <ellipse cx="65" cy="63" rx="13" ry="10" fill="#FFFDF9" stroke="#4A3C31" stroke-width="3"/>
-            <circle cx="53" cy="49" r="3.5" fill="#4A3C31"/>
-            <circle cx="77" cy="49" r="3.5" fill="#4A3C31"/>
-            <circle cx="45" cy="57" r="4.5" fill="#F394B8" opacity="0.7"/>
-            <circle cx="85" cy="57" r="4.5" fill="#F394B8" opacity="0.7"/>
-            <circle cx="65" cy="59" r="3.5" fill="#4A3C31"/>
-            <path d="M59 66 Q65 71 71 66" stroke="#4A3C31" stroke-width="3" stroke-linecap="round"/>
-            <path d="M26 84 Q45 78 65 86 Q85 78 104 84 L100 108 Q82 102 65 110 Q48 102 30 108 Z" fill="#FFFDF9" stroke="#4A3C31" stroke-width="3.2" stroke-linejoin="round"/>
-            <line x1="65" y1="86" x2="65" y2="110" stroke="#4A3C31" stroke-width="2.5"/>
-            <path d="M35 92 L55 90 M36 99 L54 97" stroke="#65A4D8" stroke-width="2.5" stroke-linecap="round"/>
-            <path d="M75 90 L95 92 M76 97 L94 99" stroke="#EE7B62" stroke-width="2.5" stroke-linecap="round"/>
-            <circle cx="30" cy="92" r="6" fill="#F4B774" stroke="#4A3C31" stroke-width="2.8"/>
-            <circle cx="100" cy="92" r="6" fill="#F4B774" stroke="#4A3C31" stroke-width="2.8"/>
-          </svg>
+        <div class="bear-companion" onclick="onTapHomeBear()" title="Tap Little Bear to say hi!">
+          <div id="homeBearAvatar"></div>
+          <span class="bear-dressup-tag">✨ Tap Bear!</span>
         </div>
 
         <div class="nook-copy">
           <h1 id="nookWelcomeTitle">Read & Play with Little Bear!</h1>
-          <p id="nookWelcomeSub">Currently on "👧 My Progress" — your stars and stickers are saved automatically! Tap top-right to switch to "🎈 Guest Play".</p>
+          <p id="nookWelcomeSub">Play story games to collect stars, dress up Little Bear, and fill your Sticker Book!</p>
+          <div class="nook-quick-actions">
+            <button class="soft-btn mini surprise-btn" onclick="startSurpriseBox()">🎲 Surprise Mix (+2 ⭐)</button>
+            <button class="soft-btn mini honey" onclick="openWardrobeModal()">👗 Bear Wardrobe</button>
+            <button class="soft-btn mini sage" onclick="openStickerBookModal()">📒 Sticker Book</button>
+          </div>
         </div>
 
-        <div class="sticker-counter">
-          <div class="count-num" id="stickerCountDisplay">🐻 0</div>
-          <div class="count-label" id="stickerCountLabel">Bear Stickers</div>
+        <div class="reward-wallet-box">
+          <div class="star-bank-pill" onclick="openWardrobeModal()" title="Open Bear Wardrobe">
+            <div class="count-num" id="starWalletDisplay">⭐ 0</div>
+            <div class="count-label" id="starWalletLabel">Star Bank</div>
+          </div>
+          <div class="star-bank-pill" onclick="openStickerBookModal()" title="Open Sticker Book">
+            <div class="count-num" id="stickerCountDisplay" style="color:var(--coral);">🐻 0</div>
+            <div class="count-label">Stickers</div>
+          </div>
         </div>
       </div>
 
-      <!-- 彩色布標書籤分類 -->
-      <div class="bookmark-tabs">
-        <button class="bookmark-tab active" data-filter="all" onclick="filterBooks('all', this)">📚 All Books</button>
-        <button class="bookmark-tab" data-filter="jy-sight" onclick="filterBooks('jy-sight', this)">⭐ JY Sight Word Readers</button>
-        <button class="bookmark-tab" data-filter="school" onclick="filterBooks('school', this)">🏫 School</button>
-        <button class="bookmark-tab" data-filter="jy-phonics" onclick="filterBooks('jy-phonics', this)">🔤 JY Phonics Readers</button>
-      </div>
+      <!-- Category Bookmark Tabs -->
+      <div class="bookmark-tabs" id="bookmarkTabs"></div>
 
-      <!-- 原木繪本展示書架 -->
+      <!-- Bookshelf Grid -->
       <div class="bookshelf-unit">
-        <div class="book-grid" id="bookGrid">
-          <!-- Book 1: Animal Babies (Math 9) -->
-          <div class="hardcover-book" data-series="jy-sight">
-            <div class="book-cover-frame">
-              <div id="sticker-animal-babies" class="completed-sticker hidden">🐻 Completed!</div>
-              <img src="images/JYSW_09_cover_animal_babies.jpeg" alt="Animal Babies" decoding="async" onload="this.classList.add('loaded')" onerror="this.style.opacity=1">
-            </div>
-            <span class="series-ribbon">JY Sight Words · Math 9</span>
-            <div class="book-title">Animal Babies</div>
-            <div class="book-progress-row" id="progress-animal-babies">Progress: 0 / 6 Stages</div>
-            <button class="soft-btn coral" style="width:100%" onclick="startBook('animal-babies')">📖 Open Book</button>
-          </div>
-
-          <!-- Book 2: Dear Santa (Rod Campbell) -->
-          <div class="hardcover-book" data-series="school">
-            <div class="book-cover-frame">
-              <div id="sticker-dear-santa" class="completed-sticker hidden">🐻 Completed!</div>
-              <img src="images/dear-santa.jpeg" alt="Dear Santa" decoding="async" onload="this.classList.add('loaded')" onerror="this.style.opacity=1">
-            </div>
-            <span class="series-ribbon xmas">🏫 School · Rod Campbell</span>
-            <div class="book-title">Dear Santa</div>
-            <div class="book-progress-row" id="progress-dear-santa">Progress: 0 / 5 Stages</div>
-            <button class="soft-btn crimson" style="width:100%" onclick="startBook('dear-santa')">🎁 Open Book</button>
-          </div>
-
-          <!-- 預留擴充卡片 1 -->
-          <div class="hardcover-book coming-soon" data-series="jy-sight">
-            <div class="book-cover-frame" style="display:flex;align-items:center;justify-content:center;background:#FFF7E4;font-size:3.6rem;">
-              📘
-            </div>
-            <span class="series-ribbon">JY Sight Word Readers</span>
-            <div class="book-title">Next Storybook</div>
-            <div class="book-progress-row">Coming to the shelf soon</div>
-            <button class="soft-btn" style="width:100%;opacity:0.65;" disabled>Coming Soon</button>
-          </div>
-
-          <!-- 預留擴充卡片 2 -->
-          <div class="hardcover-book coming-soon" data-series="jy-phonics">
-            <div class="book-cover-frame" style="display:flex;align-items:center;justify-content:center;background:#E8F4EC;font-size:3.6rem;">
-              🔤
-            </div>
-            <span class="series-ribbon" style="background:#DFF2E5;">JY Phonics Readers</span>
-            <div class="book-title">Phonics Reader</div>
-            <div class="book-progress-row">Coming to the shelf soon</div>
-            <button class="soft-btn" style="width:100%;opacity:0.65;" disabled>Coming Soon</button>
-          </div>
-        </div>
+        <div class="book-grid" id="bookGrid"></div>
         <div class="wood-plank"></div>
       </div>
     </section>
 
-    <!-- ================= 攤開精裝繪本互動遊戲舞台 ================= -->
+    <!-- ================= Open Book Interactive Stage ================= -->
     <section id="gameView" class="hidden">
       <div class="open-book-spread">
         <div>
@@ -1482,7 +1432,99 @@
     </section>
   </main>
 
-  <!-- ================= 小讀者角色切換與家長鎖彈窗 ================= -->
+  <!-- ================= Floating Voluntary Little Bear Echo Mic ================= -->
+  <button class="floating-echo-fab" onclick="openEchoMicModal()" title="Optional voice play with Little Bear">
+    <span>🎤</span>
+    <span>Talk to Bear</span>
+  </button>
+
+  <!-- ================= Bear Wardrobe Modal (24 Dress-Up Items) ================= -->
+  <div id="wardrobeModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeWardrobeModal()">
+    <div class="modal-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+        <h3 style="margin:0;">👗 Little Bear's Wardrobe</h3>
+        <span class="status-pill" style="margin:0;background:#FFF3CD;" id="wardrobeStarPill">⭐ 0 Stars</span>
+      </div>
+
+      <div style="display:flex;justify-content:center;background:#FFF7E4;border:2.5px solid #4A3C31;border-radius:22px;padding:10px;margin-bottom:12px;">
+        <div id="wardrobeBearPreview"></div>
+      </div>
+
+      <div class="wardrobe-tabs" id="wardrobeTabs">
+        <button class="w-tab-btn active" onclick="switchWardrobeTab('hat', this)">🎩 Hats</button>
+        <button class="w-tab-btn" onclick="switchWardrobeTab('glasses', this)">👓 Glasses</button>
+        <button class="w-tab-btn" onclick="switchWardrobeTab('outfit', this)">🧣 Outfits</button>
+        <button class="w-tab-btn" onclick="switchWardrobeTab('prop', this)">🪄 Props</button>
+      </div>
+
+      <div class="wardrobe-grid" id="wardrobeGrid"></div>
+
+      <div style="margin-top:16px;">
+        <button class="soft-btn sage" style="width:100%;" onclick="closeWardrobeModal()">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= Story Sticker Book Modal ================= -->
+  <div id="stickerBookModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeStickerBookModal()">
+    <div class="modal-card">
+      <h3>📒 Little Bear's Sticker Album</h3>
+      <p style="margin:0 0 10px;font-size:0.9rem;color:var(--ink-soft);font-weight:700;">
+        Finish a storybook or Surprise Mix to collect stickers! Tap any unlocked sticker to hear it!
+      </p>
+      <div class="sticker-album-grid" id="stickerAlbumGrid"></div>
+      <div style="margin-top:16px;">
+        <button class="soft-btn sage" style="width:100%;" onclick="closeStickerBookModal()">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= Voluntary Echo Mic Modal (Bug-Free Session Engine) ================= -->
+  <div id="echoMicModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeEchoMicModal()">
+    <div class="modal-card" style="text-align:center;">
+      <h3>🎤 Talk to Little Bear (Optional)</h3>
+      <p style="margin:0 0 12px;font-size:0.9rem;color:var(--ink-soft);font-weight:700;">
+        Want to try saying an English sentence? Listen to Teacher, then record your voice!
+      </p>
+
+      <div style="background:#FFF7E4;border:2.5px solid #4A3C31;border-radius:20px;padding:12px;margin-bottom:12px;">
+        <div id="echoPromptVisual" style="margin-bottom:6px;"></div>
+        <div id="echoPromptText" style="font-size:1.22rem;font-weight:900;margin-bottom:8px;">I play with 5 kittens.</div>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+          <button class="soft-btn mini sky" onclick="playEchoModelSentence()">🔊 Teacher</button>
+          <button class="soft-btn mini honey" onclick="pickNextEchoSentence()">🔀 Another Sentence</button>
+        </div>
+      </div>
+
+      <div class="volume-meter-wrap">
+        <span class="vol-bar" id="vbar0"></span>
+        <span class="vol-bar" id="vbar1"></span>
+        <span class="vol-bar" id="vbar2"></span>
+        <span class="vol-bar" id="vbar3"></span>
+        <span class="vol-bar" id="vbar4"></span>
+        <span class="vol-bar" id="vbar5"></span>
+        <span class="vol-bar" id="vbar6"></span>
+        <span class="vol-bar" id="vbar7"></span>
+        <span class="vol-bar" id="vbar8"></span>
+      </div>
+
+      <div id="echoModalStatus" style="font-weight:800;font-size:0.95rem;color:#5C3D2E;min-height:24px;margin:8px 0;"></div>
+
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <button class="mic-record-btn" id="modalMicBtn" onclick="toggleSafeRecording()">
+          <span id="modalMicIcon">🎤</span>
+          <span id="modalMicLabel">Tap to Speak</span>
+        </button>
+        <button class="soft-btn honey hidden" id="modalPlaybackBtn" onclick="playSafeKidRecording()">🎧 Hear My Echo</button>
+      </div>
+
+      <div style="margin-top:16px;">
+        <button class="soft-btn sage" style="width:100%;" onclick="closeEchoMicModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= Reader Profile Switcher Modal ================= -->
   <div id="profileModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeProfileModal()">
     <div class="modal-card">
       <h3>👨‍👩‍👧 Switch Reader Profile</h3>
@@ -1490,7 +1532,7 @@
       <div id="profileCardKid" class="profile-choice-card active-profile" onclick="selectProfile('kid')">
         <div>
           <div style="font-weight:900;font-size:1.12rem;">👧 My Progress</div>
-          <div style="font-size:0.86rem;color:var(--ink-soft);font-weight:700;" id="kidSummaryText">Saves all stages & Bear stickers</div>
+          <div style="font-size:0.86rem;color:var(--ink-soft);font-weight:700;" id="kidSummaryText">Saves stars, wardrobe & stickers</div>
         </div>
         <span id="kidCheckIcon" style="font-size:1.3rem;">✅</span>
       </div>
@@ -1520,7 +1562,7 @@
     </div>
   </div>
 
-  <!-- ================= 老師聲音切換彈窗（純本地 MP3） ================= -->
+  <!-- ================= Teacher Voice Modal ================= -->
   <div id="voiceModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeVoiceModal()">
     <div class="modal-card">
       <h3>🎙️ Choose Your Teacher Voice</h3>
@@ -1551,7 +1593,7 @@
   </div>
 
   <script>
-    /* ================= 0. 故事屋入口通行密碼設定（未來想取消只要把 true 改成 false） ================= */
+    /* ================= 0. Entry Passcode Gate ================= */
     const REQUIRE_ENTRY_PIN = true;
     const ENTRY_PIN_CODE = '0623';
     let enteredGateCode = '';
@@ -1608,32 +1650,121 @@
       updateGateDots();
     }
 
-    /* ================= 1. 多角色本機進度隔離系統 ================= */
-    let activeProfile = localStorage.getItem('story_active_profile') || 'kid';
-    let parentPin = localStorage.getItem('story_parent_pin') || '';
+    /* ================= 1. Modular Categories, Books & Sticker Album Config ================= */
+    const CATEGORIES = [
+      { id: 'all',        label: '📚 All Books' },
+      { id: 'jy-sight',   label: '⭐ JY Sight Words' },
+      { id: 'jy-phonics', label: '🔤 JY Phonics (JPR)' },
+      { id: 'jy-alpha',   label: '🅰️ JY Alphabet' },
+      { id: 'school',     label: '🏫 School & Story' }
+    ];
 
-    const BOOKS_META = {
+    const BOOKS_DB = {
       'animal-babies': {
+        id: 'animal-babies',
         title: 'Animal Babies',
-        totalStages: 6,
-        stageLabels: ['1. Flip Cards', '2. Count', '3. Playdate', '4. Word Train', '5. Bubbles', '6. Echo Mic']
+        seriesLabel: 'JY Sight Words · Math 9',
+        category: 'jy-sight',
+        cover: 'images/JYSW_09_cover_animal_babies.jpeg',
+        btnColor: 'coral',
+        totalStages: 4,
+        stageLabels: ['1. Flip Cards', '2. Tap & Count', '3. Playdate', '4. Bubbles'],
+        stickerTitle: 'Orange Kitten',
+        stickerIconId: 'kittens',
+        stickerAudio: 'I play with 5 kittens.'
       },
       'dear-santa': {
+        id: 'dear-santa',
         title: 'Dear Santa',
-        totalStages: 5,
-        stageLabels: ['1. Unwrap Gift', '2. Santa Clues', '3. Snow Globes', '4. Word Train', '5. Echo Mic']
+        seriesLabel: '🏫 School · Rod Campbell',
+        category: 'school',
+        cover: 'images/dear-santa.jpeg',
+        btnColor: 'crimson',
+        totalStages: 4,
+        stageLabels: ['1. Unwrap Gift', '2. Gift Match', '3. Clue Pics', '4. Snow Globes'],
+        stickerTitle: 'Holiday Snowman',
+        stickerIconId: 'snowman',
+        stickerAudio: 'So he wrapped up a snowman. Just right! Merry Christmas!'
       }
     };
 
+    const UPCOMING_SHELF_SLOTS = [
+      { category: 'jy-phonics', badge: 'JY Phonics (JPR)', title: 'Unit B–M Ready', emoji: '🐻' },
+      { category: 'jy-alpha',   badge: 'JY Alphabet Readers', title: 'Letter Stories', emoji: '🔤' }
+    ];
+
+    const EXTRA_STICKERS = [
+      { id: 'surprise-star', title: 'Surprise Explorer', iconId: 'chick', audio: 'Hi sweetie! I play with 5 cute kittens!' }
+    ];
+
+    /* ================= 2. Bear Wardrobe Catalog (4 Slots x 6 Items = 24 Items) ================= */
+    const WARDROBE_CATALOG = {
+      hat: [
+        { id: 'none',     name: 'None',        cost: 0 },
+        { id: 'crown',    name: 'Gold Crown',  cost: 3 },
+        { id: 'santa',    name: 'Santa Hat',   cost: 4 },
+        { id: 'bow',      name: 'Pink Bow',    cost: 4 },
+        { id: 'bunny',    name: 'Bunny Ears',  cost: 6 },
+        { id: 'wizard',   name: 'Star Hat',    cost: 8 }
+      ],
+      glasses: [
+        { id: 'none',     name: 'None',        cost: 0 },
+        { id: 'round',    name: 'Bookworm',    cost: 3 },
+        { id: 'heart',    name: 'Heart Shades',cost: 5 },
+        { id: 'star',     name: 'Star Shades', cost: 6 },
+        { id: 'blush',    name: 'Sparkle Cheek',cost: 4 },
+        { id: 'monocle',  name: 'Detective',   cost: 7 }
+      ],
+      outfit: [
+        { id: 'book',     name: 'Storybook',   cost: 0 },
+        { id: 'scarf',    name: 'Cozy Scarf',  cost: 3 },
+        { id: 'sailor',   name: 'Sailor Tie',  cost: 5 },
+        { id: 'cape',     name: 'Pink Cape',   cost: 6 },
+        { id: 'doctor',   name: 'Dr. Coat',    cost: 8 },
+        { id: 'apron',    name: 'Baker Apron', cost: 8 }
+      ],
+      prop: [
+        { id: 'none',     name: 'None',        cost: 0 },
+        { id: 'wand',     name: 'Star Wand',   cost: 4 },
+        { id: 'balloon',  name: 'Balloon',     cost: 4 },
+        { id: 'flower',   name: 'Tulip',       cost: 5 },
+        { id: 'icecream', name: 'Ice Cream',   cost: 6 },
+        { id: 'brush',    name: 'Paintbrush',  cost: 7 }
+      ]
+    };
+
+    /* ================= 3. Profile, Stars & Wardrobe Storage ================= */
+    let activeProfile = localStorage.getItem('story_active_profile') || 'kid';
+    let parentPin = localStorage.getItem('story_parent_pin') || '';
+    let activeCategoryFilter = 'all';
+    let currentWardrobeTab = 'hat';
+
     function getStorageKey() {
-      return `story_progress_v4_${activeProfile}`;
+      return `story_progress_v5_${activeProfile}`;
+    }
+
+    function getDefaultProfileState() {
+      return {
+        stars: 5, // Gift 5 starter stars so she can try dressing Little Bear right away!
+        books: {},
+        stickers: [],
+        unlockedItems: ['hat:none', 'glasses:none', 'outfit:book', 'prop:none'],
+        equipped: { hat: 'none', glasses: 'none', outfit: 'book', prop: 'none' }
+      };
     }
 
     function getProfileData() {
       try {
-        return JSON.parse(localStorage.getItem(getStorageKey()) || '{"books":{}}');
+        const raw = localStorage.getItem(getStorageKey());
+        if (!raw) {
+          const init = getDefaultProfileState();
+          saveProfileData(init);
+          return init;
+        }
+        const parsed = JSON.parse(raw);
+        return Object.assign(getDefaultProfileState(), parsed);
       } catch (e) {
-        return { books: {} };
+        return getDefaultProfileState();
       }
     }
 
@@ -1643,23 +1774,277 @@
       } catch (e) {}
     }
 
-    function recordStageCompleted(bookId, stageNum) {
+    function addStars(amount) {
       const data = getProfileData();
-      const meta = BOOKS_META[bookId];
-      if (!data.books[bookId]) {
-        data.books[bookId] = { stages: [], completed: false, updatedAt: '' };
+      data.stars = (data.stars || 0) + amount;
+      saveProfileData(data);
+      refreshLibraryUI();
+    }
+
+    function unlockSticker(stickerId) {
+      const data = getProfileData();
+      if (!data.stickers.includes(stickerId)) {
+        data.stickers.push(stickerId);
+        saveProfileData(data);
       }
+    }
+
+    function recordStageCompleted(bookId, stageNum) {
+      if (bookId === 'surprise-mix') return;
+      const data = getProfileData();
+      const meta = BOOKS_DB[bookId];
+      if (!meta) return;
+
+      if (!data.books[bookId]) {
+        data.books[bookId] = { stages: [], completed: false };
+      }
+
+      let earnedNew = false;
       if (!data.books[bookId].stages.includes(stageNum)) {
         data.books[bookId].stages.push(stageNum);
         data.books[bookId].stages.sort((a, b) => a - b);
+        data.stars += 1; // +1 star per new stage completed
+        earnedNew = true;
+      } else {
+        data.stars += 1; // +1 star for replaying & practicing too!
       }
-      if (meta && data.books[bookId].stages.length >= meta.totalStages) {
+
+      if (data.books[bookId].stages.length >= meta.totalStages && !data.books[bookId].completed) {
         data.books[bookId].completed = true;
+        data.stars += 3; // +3 bonus stars on book completion
+        if (!data.stickers.includes(bookId)) {
+          data.stickers.push(bookId);
+        }
       }
-      data.books[bookId].updatedAt = new Date().toLocaleDateString('zh-TW');
+
       saveProfileData(data);
       refreshLibraryUI();
       refreshStageDotsUI();
+      return earnedNew;
+    }
+
+    /* ================= 4. Dynamic Bear Avatar Renderer (Supports 24 Accessories) ================= */
+    function renderLittleBearSVG(equipped, widthPx = 92) {
+      const eq = equipped || { hat: 'none', glasses: 'none', outfit: 'book', prop: 'none' };
+
+      // Hats layer
+      let hatSVG = '';
+      if (eq.hat === 'crown') {
+        hatSVG = `<polygon points="46,24 51,10 58,20 65,8 72,20 79,10 84,24" fill="#FFD43B" stroke="#4A3C31" stroke-width="2.6" stroke-linejoin="round"/>`;
+      } else if (eq.hat === 'santa') {
+        hatSVG = `
+          <path d="M44 26 Q65 4 86 24 L94 32 L85 35 L80 26 Z" fill="#D9483B" stroke="#4A3C31" stroke-width="2.6" stroke-linejoin="round"/>
+          <rect x="42" y="22" width="46" height="7" rx="3.5" fill="#FFFDF9" stroke="#4A3C31" stroke-width="2.4"/>
+          <circle cx="94" cy="33" r="5" fill="#FFFDF9" stroke="#4A3C31" stroke-width="2.2"/>
+        `;
+      } else if (eq.hat === 'bow') {
+        hatSVG = `
+          <polygon points="65,22 48,13 52,27" fill="#F394B8" stroke="#4A3C31" stroke-width="2.5" stroke-linejoin="round"/>
+          <polygon points="65,22 82,13 78,27" fill="#F394B8" stroke="#4A3C31" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="65" cy="22" r="4.5" fill="#FFD43B" stroke="#4A3C31" stroke-width="2.2"/>
+        `;
+      } else if (eq.hat === 'bunny') {
+        hatSVG = `
+          <ellipse cx="54" cy="11" rx="5" ry="13" transform="rotate(-10 54 11)" fill="#FFFDF9" stroke="#4A3C31" stroke-width="2.5"/>
+          <ellipse cx="76" cy="11" rx="5" ry="13" transform="rotate(10 76 11)" fill="#FFFDF9" stroke="#4A3C31" stroke-width="2.5"/>
+        `;
+      } else if (eq.hat === 'wizard') {
+        hatSVG = `
+          <ellipse cx="65" cy="24" rx="26" ry="5" fill="#7950F2" stroke="#4A3C31" stroke-width="2.5"/>
+          <polygon points="48,24 65,4 82,24" fill="#7950F2" stroke="#4A3C31" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="65" cy="15" r="3" fill="#FFD43B"/>
+        `;
+      }
+
+      // Glasses / face layer
+      let glassesSVG = '';
+      if (eq.glasses === 'round') {
+        glassesSVG = `
+          <circle cx="53" cy="49" r="7.5" fill="none" stroke="#4A3C31" stroke-width="2.5"/>
+          <circle cx="77" cy="49" r="7.5" fill="none" stroke="#4A3C31" stroke-width="2.5"/>
+          <line x1="60.5" y1="49" x2="69.5" y2="49" stroke="#4A3C31" stroke-width="2.5"/>
+        `;
+      } else if (eq.glasses === 'heart') {
+        glassesSVG = `
+          <circle cx="53" cy="49" r="8" fill="#F394B8" fill-opacity="0.55" stroke="#D6336C" stroke-width="2.4"/>
+          <circle cx="77" cy="49" r="8" fill="#F394B8" fill-opacity="0.55" stroke="#D6336C" stroke-width="2.4"/>
+          <line x1="61" y1="49" x2="69" y2="49" stroke="#D6336C" stroke-width="2.4"/>
+        `;
+      } else if (eq.glasses === 'star') {
+        glassesSVG = `
+          <polygon points="53,40 55,46 62,46 56,50 58,56 53,52 48,56 50,50 44,46 51,46" fill="#FFD43B" stroke="#4A3C31" stroke-width="1.8"/>
+          <polygon points="77,40 79,46 86,46 80,50 82,56 77,52 72,56 74,50 68,46 75,46" fill="#FFD43B" stroke="#4A3C31" stroke-width="1.8"/>
+        `;
+      } else if (eq.glasses === 'blush') {
+        glassesSVG = `
+          <text x="41" y="60" font-size="10" fill="#FF922B">✨</text>
+          <text x="80" y="60" font-size="10" fill="#FF922B">✨</text>
+        `;
+      } else if (eq.glasses === 'monocle') {
+        glassesSVG = `
+          <circle cx="77" cy="49" r="8" fill="none" stroke="#E67700" stroke-width="2.6"/>
+          <path d="M85 49 Q90 62 84 74" fill="none" stroke="#E67700" stroke-width="2"/>
+        `;
+      }
+
+      // Outfit / lower body layer
+      let outfitSVG = `
+        <path d="M26 84 Q45 78 65 86 Q85 78 104 84 L100 108 Q82 102 65 110 Q48 102 30 108 Z" fill="#FFFDF9" stroke="#4A3C31" stroke-width="3.2" stroke-linejoin="round"/>
+        <line x1="65" y1="86" x2="65" y2="110" stroke="#4A3C31" stroke-width="2.5"/>
+        <path d="M35 92 L55 90 M36 99 L54 97" stroke="#65A4D8" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M75 90 L95 92 M76 97 L94 99" stroke="#EE7B62" stroke-width="2.5" stroke-linecap="round"/>
+      `;
+      if (eq.outfit === 'scarf') {
+        outfitSVG = `
+          <ellipse cx="65" cy="96" rx="22" ry="15" fill="#F4B774" stroke="#4A3C31" stroke-width="3"/>
+          <path d="M44 82 Q65 90 86 82" fill="none" stroke="#D9483B" stroke-width="8" stroke-linecap="round"/>
+          <path d="M74 84 L78 106" stroke="#73B283" stroke-width="7" stroke-linecap="round"/>
+        `;
+      } else if (eq.outfit === 'sailor') {
+        outfitSVG = `
+          <ellipse cx="65" cy="96" rx="22" ry="15" fill="#65A4D8" stroke="#4A3C31" stroke-width="3"/>
+          <polygon points="52,82 65,94 78,82" fill="#FFFDF9" stroke="#4A3C31" stroke-width="2.2"/>
+          <polygon points="65,86 58,92 65,96 72,92" fill="#EE7B62" stroke="#4A3C31" stroke-width="2"/>
+        `;
+      } else if (eq.outfit === 'cape') {
+        outfitSVG = `
+          <path d="M42 82 L28 108 L102 108 L88 82 Z" fill="#F394B8" stroke="#4A3C31" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="65" cy="84" r="5" fill="#FFD43B" stroke="#4A3C31" stroke-width="2"/>
+        `;
+      } else if (eq.outfit === 'doctor') {
+        outfitSVG = `
+          <rect x="43" y="82" width="44" height="27" rx="10" fill="#FFFDF9" stroke="#4A3C31" stroke-width="3"/>
+          <path d="M55 83 Q65 98 75 83" fill="none" stroke="#65A4D8" stroke-width="3"/>
+          <circle cx="65" cy="98" r="4" fill="#EE7B62" stroke="#4A3C31" stroke-width="2"/>
+        `;
+      } else if (eq.outfit === 'apron') {
+        outfitSVG = `
+          <rect x="45" y="83" width="40" height="26" rx="8" fill="#FFF3BF" stroke="#4A3C31" stroke-width="3"/>
+          <rect x="55" y="93" width="20" height="10" rx="3" fill="#EE7B62" stroke="#4A3C31" stroke-width="2"/>
+        `;
+      }
+
+      // Handheld prop layer
+      let propSVG = '';
+      if (eq.prop === 'wand') {
+        propSVG = `
+          <line x1="102" y1="92" x2="116" y2="66" stroke="#8C5A2B" stroke-width="3.5" stroke-linecap="round"/>
+          <polygon points="116,56 119,63 126,63 120,67 122,74 116,70 110,74 112,67 106,63 113,63" fill="#FFD43B" stroke="#4A3C31" stroke-width="2"/>
+        `;
+      } else if (eq.prop === 'balloon') {
+        propSVG = `
+          <path d="M102 92 Q112 78 112 64" fill="none" stroke="#4A3C31" stroke-width="2.2"/>
+          <ellipse cx="112" cy="52" rx="11" ry="14" fill="#EE7B62" stroke="#4A3C31" stroke-width="2.6"/>
+        `;
+      } else if (eq.prop === 'flower') {
+        propSVG = `
+          <line x1="102" y1="92" x2="114" y2="70" stroke="#73B283" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="114" cy="65" r="8" fill="#F394B8" stroke="#4A3C31" stroke-width="2.4"/>
+          <circle cx="114" cy="65" r="3.5" fill="#FFD43B"/>
+        `;
+      } else if (eq.prop === 'icecream') {
+        propSVG = `
+          <polygon points="106,74 120,74 113,94" fill="#E8B878" stroke="#4A3C31" stroke-width="2.4"/>
+          <circle cx="113" cy="69" r="8" fill="#F394B8" stroke="#4A3C31" stroke-width="2.4"/>
+        `;
+      } else if (eq.prop === 'brush') {
+        propSVG = `
+          <line x1="100" y1="94" x2="118" y2="68" stroke="#D7B486" stroke-width="4" stroke-linecap="round"/>
+          <path d="M115 65 Q122 57 125 65 Q121 71 115 65 Z" fill="#65A4D8" stroke="#4A3C31" stroke-width="2.2"/>
+        `;
+      }
+
+      const hPx = Math.round(widthPx * 0.92);
+      return `
+        <svg width="${widthPx}" height="${hPx}" viewBox="0 0 130 118" fill="none">
+          <circle cx="38" cy="28" r="12" fill="#E89B54" stroke="#4A3C31" stroke-width="3.5"/>
+          <circle cx="38" cy="28" r="6" fill="#F8C89C"/>
+          <circle cx="92" cy="28" r="12" fill="#E89B54" stroke="#4A3C31" stroke-width="3.5"/>
+          <circle cx="92" cy="28" r="6" fill="#F8C89C"/>
+          <circle cx="65" cy="54" r="32" fill="#F4B774" stroke="#4A3C31" stroke-width="3.5"/>
+          ${hatSVG}
+          <ellipse cx="65" cy="63" rx="13" ry="10" fill="#FFFDF9" stroke="#4A3C31" stroke-width="3"/>
+          <circle cx="53" cy="49" r="3.5" fill="#4A3C31"/>
+          <circle cx="77" cy="49" r="3.5" fill="#4A3C31"/>
+          ${glassesSVG}
+          <circle cx="45" cy="57" r="4.5" fill="#F394B8" opacity="0.7"/>
+          <circle cx="85" cy="57" r="4.5" fill="#F394B8" opacity="0.7"/>
+          <circle cx="65" cy="59" r="3.5" fill="#4A3C31"/>
+          <path d="M59 66 Q65 71 71 66" stroke="#4A3C31" stroke-width="3" stroke-linecap="round"/>
+          ${outfitSVG}
+          <circle cx="30" cy="92" r="6" fill="#F4B774" stroke="#4A3C31" stroke-width="2.8"/>
+          <circle cx="100" cy="92" r="6" fill="#F4B774" stroke="#4A3C31" stroke-width="2.8"/>
+          ${propSVG}
+        </svg>
+      `;
+    }
+
+    function onTapHomeBear() {
+      const lines = [
+        'Hi sweetie! I play with 5 cute kittens!',
+        'So he wrapped up a snowman. Just right! Merry Christmas!'
+      ];
+      speakText(lines[Math.floor(Math.random() * lines.length)]);
+    }
+
+    /* ================= 5. Library UI Rendering ================= */
+    function renderCategoryTabs() {
+      const container = document.getElementById('bookmarkTabs');
+      container.innerHTML = '';
+      CATEGORIES.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.className = `bookmark-tab ${activeCategoryFilter === cat.id ? 'active' : ''}`;
+        btn.dataset.filter = cat.id;
+        btn.textContent = cat.label;
+        btn.onclick = () => {
+          activeCategoryFilter = cat.id;
+          renderCategoryTabs();
+          renderBookshelfGrid();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function renderBookshelfGrid() {
+      const data = getProfileData();
+      const grid = document.getElementById('bookGrid');
+      grid.innerHTML = '';
+
+      Object.values(BOOKS_DB).forEach(book => {
+        if (activeCategoryFilter !== 'all' && book.category !== activeCategoryFilter) return;
+        const info = data.books[book.id] || { stages: [], completed: false };
+        const doneCnt = info.stages ? info.stages.length : 0;
+
+        const card = document.createElement('div');
+        card.className = 'hardcover-book';
+        card.innerHTML = `
+          <div class="book-cover-frame">
+            <div class="completed-sticker ${info.completed ? '' : 'hidden'}">🐻 Completed!</div>
+            <img src="${book.cover}" alt="${book.title}" decoding="async" onload="this.classList.add('loaded')" onerror="this.style.opacity=1">
+          </div>
+          <span class="series-ribbon ${book.category === 'school' ? 'school' : ''}">${book.seriesLabel}</span>
+          <div class="book-title">${book.title}</div>
+          <div class="book-progress-row">${doneCnt > 0 ? `Completed: ${doneCnt} / ${book.totalStages} Stages ⭐` : `Progress: 0 / ${book.totalStages} Stages`}</div>
+          <button class="soft-btn ${book.btnColor}" style="width:100%" onclick="startBook('${book.id}')">📖 Open Book</button>
+        `;
+        grid.appendChild(card);
+      });
+
+      UPCOMING_SHELF_SLOTS.forEach(slot => {
+        if (activeCategoryFilter !== 'all' && slot.category !== activeCategoryFilter) return;
+        const card = document.createElement('div');
+        card.className = 'hardcover-book coming-soon';
+        card.innerHTML = `
+          <div class="book-cover-frame" style="display:flex;align-items:center;justify-content:center;background:#FFF7E4;font-size:3.6rem;">
+            ${slot.emoji}
+          </div>
+          <span class="series-ribbon">${slot.badge}</span>
+          <div class="book-title">${slot.title}</div>
+          <div class="book-progress-row">Ready for your next book</div>
+          <button class="soft-btn" style="width:100%;opacity:0.65;" disabled>Coming Soon</button>
+        `;
+        grid.appendChild(card);
+      });
     }
 
     function refreshLibraryUI() {
@@ -1672,46 +2057,146 @@
         pillBtn.className = 'profile-pill-btn kid-mode';
         badgeText.textContent = '👧 My Progress';
         document.getElementById('nookWelcomeTitle').textContent = 'Read & Play with Little Bear!';
-        document.getElementById('nookWelcomeSub').textContent =
-          'Currently on "👧 My Progress" — your stars and stickers are saved automatically! Tap top-right to switch to "🎈 Guest Play".';
-        document.getElementById('stickerCountLabel').textContent = 'Bear Stickers';
       } else {
         pillBtn.className = 'profile-pill-btn guest-mode';
         badgeText.textContent = '🎈 Guest Play';
         document.getElementById('nookWelcomeTitle').textContent = "Welcome to Little Bear's Corner (Guest)";
-        document.getElementById('nookWelcomeSub').textContent =
-          'Currently in "🎈 Guest Play Mode" — have fun exploring without changing My Progress!';
-        document.getElementById('stickerCountLabel').textContent = 'Guest Stickers';
       }
 
-      const completedBooksCount = Object.values(data.books).filter(b => b.completed).length;
-      document.getElementById('stickerCountDisplay').textContent = `🐻 ${completedBooksCount}`;
+      document.getElementById('homeBearAvatar').innerHTML = renderLittleBearSVG(data.equipped, 90);
+      document.getElementById('gateBearAvatar').innerHTML = renderLittleBearSVG(data.equipped, 76);
+      document.getElementById('starWalletDisplay').textContent = `⭐ ${data.stars || 0}`;
+      document.getElementById('stickerCountDisplay').textContent = `🐻 ${data.stickers.length}`;
 
-      Object.keys(BOOKS_META).forEach(bookId => {
-        const meta = BOOKS_META[bookId];
-        const bookInfo = data.books[bookId] || { stages: [], completed: false };
-        const stickerEl = document.getElementById(`sticker-${bookId}`);
-        if (stickerEl) {
-          if (bookInfo.completed) stickerEl.classList.remove('hidden');
-          else stickerEl.classList.add('hidden');
-        }
-        const progRow = document.getElementById(`progress-${bookId}`);
-        if (progRow) {
-          const doneCnt = bookInfo.stages ? bookInfo.stages.length : 0;
-          progRow.textContent = doneCnt > 0
-            ? `Completed: ${doneCnt} / ${meta.totalStages} Stages ⭐`
-            : `Progress: 0 / ${meta.totalStages} Stages`;
-        }
+      renderCategoryTabs();
+      renderBookshelfGrid();
+    }
+
+    /* ================= 6. Bear Wardrobe Modal ================= */
+    function openWardrobeModal() {
+      renderWardrobeModal();
+      document.getElementById('wardrobeModal').classList.remove('hidden');
+    }
+
+    function closeWardrobeModal() {
+      document.getElementById('wardrobeModal').classList.add('hidden');
+      refreshLibraryUI();
+    }
+
+    function switchWardrobeTab(slot, btn) {
+      currentWardrobeTab = slot;
+      document.querySelectorAll('#wardrobeTabs .w-tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderWardrobeModal();
+    }
+
+    function getMiniAccessoryIcon(slot, id) {
+      const map = {
+        'hat:none': '🚫', 'hat:crown': '👑', 'hat:santa': '🎅', 'hat:bow': '🎀', 'hat:bunny': '🐰', 'hat:wizard': '🧙',
+        'glasses:none': '🚫', 'glasses:round': '👓', 'glasses:heart': '🩷', 'glasses:star': '🤩', 'glasses:blush': '✨', 'glasses:monocle': '🧐',
+        'outfit:book': '📖', 'outfit:scarf': '🧣', 'outfit:sailor': '⛵', 'outfit:cape': '🦸', 'outfit:doctor': '🩺', 'outfit:apron': '🧁',
+        'prop:none': '🚫', 'prop:wand': '🪄', 'prop:balloon': '🎈', 'prop:flower': '🌷', 'prop:icecream': '🍦', 'prop:brush': '🖌️'
+      };
+      return map[`${slot}:${id}`] || '✨';
+    }
+
+    function renderWardrobeModal() {
+      const data = getProfileData();
+      document.getElementById('wardrobeStarPill').textContent = `⭐ ${data.stars || 0} Stars`;
+      document.getElementById('wardrobeBearPreview').innerHTML = renderLittleBearSVG(data.equipped, 118);
+
+      const grid = document.getElementById('wardrobeGrid');
+      grid.innerHTML = '';
+
+      WARDROBE_CATALOG[currentWardrobeTab].forEach(item => {
+        const key = `${currentWardrobeTab}:${item.id}`;
+        const isUnlocked = data.unlockedItems.includes(key) || item.cost === 0;
+        const isEquipped = data.equipped[currentWardrobeTab] === item.id;
+
+        const card = document.createElement('div');
+        card.className = `wardrobe-item-card ${isEquipped ? 'equipped' : isUnlocked ? 'owned' : 'locked'}`;
+        card.innerHTML = `
+          <div style="font-size:1.75rem;">${getMiniAccessoryIcon(currentWardrobeTab, item.id)}</div>
+          <div style="font-size:0.84rem;font-weight:900;">${item.name}</div>
+          <div style="font-size:0.78rem;font-weight:800;color:${isEquipped ? '#2B8A3E' : '#D96B27'};">
+            ${isEquipped ? 'Wearing ✓' : isUnlocked ? 'Wear' : `⭐ ${item.cost}`}
+          </div>
+        `;
+
+        card.onclick = () => {
+          const fresh = getProfileData();
+          if (fresh.unlockedItems.includes(key) || item.cost === 0) {
+            fresh.equipped[currentWardrobeTab] = item.id;
+            saveProfileData(fresh);
+            playCardFlipSound();
+            renderWardrobeModal();
+          } else if (fresh.stars >= item.cost) {
+            fresh.stars -= item.cost;
+            fresh.unlockedItems.push(key);
+            fresh.equipped[currentWardrobeTab] = item.id;
+            saveProfileData(fresh);
+            playCorrectChime();
+            renderWardrobeModal();
+          } else {
+            playGentleBoop();
+          }
+        };
+
+        grid.appendChild(card);
       });
     }
 
+    /* ================= 7. Story Sticker Book Modal ================= */
+    function openStickerBookModal() {
+      const data = getProfileData();
+      const grid = document.getElementById('stickerAlbumGrid');
+      grid.innerHTML = '';
+
+      const allStickers = [
+        ...Object.values(BOOKS_DB).map(b => ({
+          id: b.id,
+          title: b.stickerTitle,
+          iconId: b.stickerIconId,
+          audio: b.stickerAudio
+        })),
+        ...EXTRA_STICKERS
+      ];
+
+      allStickers.forEach(st => {
+        const unlocked = data.stickers.includes(st.id);
+        const slot = document.createElement('div');
+        slot.className = `album-slot ${unlocked ? 'unlocked' : ''}`;
+        if (unlocked) {
+          slot.innerHTML = `
+            ${getIllustrationSVG(st.iconId, 68)}
+            <div style="font-size:0.86rem;font-weight:900;margin-top:4px;">${st.title}</div>
+          `;
+          slot.onclick = () => {
+            playCorrectChime();
+            speakText(st.audio);
+          };
+        } else {
+          slot.innerHTML = `
+            <div style="font-size:2.2rem;opacity:0.35;margin:12px 0;">🐻</div>
+            <div style="font-size:0.8rem;font-weight:800;color:var(--ink-soft);">Locked</div>
+          `;
+        }
+        grid.appendChild(slot);
+      });
+
+      document.getElementById('stickerBookModal').classList.remove('hidden');
+    }
+
+    function closeStickerBookModal() {
+      document.getElementById('stickerBookModal').classList.add('hidden');
+    }
+
+    /* ================= 8. Profile Switcher Modal ================= */
     function openProfileModal() {
       document.getElementById('pinInput').value = parentPin;
-      const kidData = JSON.parse(localStorage.getItem('story_progress_v4_kid') || '{"books":{}}');
-      const abDone = (kidData.books['animal-babies'] && kidData.books['animal-babies'].stages.length) || 0;
-      const dsDone = (kidData.books['dear-santa'] && kidData.books['dear-santa'].stages.length) || 0;
+      const kidData = JSON.parse(localStorage.getItem('story_progress_v5_kid') || '{"stars":0,"stickers":[]}');
       document.getElementById('kidSummaryText').textContent =
-        `Animal Babies (${abDone}/6) · Dear Santa (${dsDone}/5)`;
+        `⭐ ${kidData.stars || 0} Stars · 🐻 ${(kidData.stickers || []).length} Stickers`;
 
       document.getElementById('profileCardKid').classList.toggle('active-profile', activeProfile === 'kid');
       document.getElementById('profileCardGuest').classList.toggle('active-profile', activeProfile === 'guest');
@@ -1753,7 +2238,7 @@
 
     function resetCurrentProfileProgress() {
       const label = activeProfile === 'kid' ? 'My Progress' : 'Guest Play';
-      if (confirm(`Reset all stages and stickers for ${label}?`)) {
+      if (confirm(`Reset stars, wardrobe and stickers for ${label}?`)) {
         localStorage.removeItem(getStorageKey());
         refreshLibraryUI();
         refreshStageDotsUI();
@@ -1761,7 +2246,7 @@
       }
     }
 
-    /* ================= 2. 音訊、清脆音效與可愛動物/禮物音效引擎 ================= */
+    /* ================= 9. Sound Effects & Pure Local MP3 Engine ================= */
     let audioCtx = null;
     let currentMp3Audio = null;
 
@@ -1957,26 +2442,14 @@
       });
     }
 
-    /* ================= 3. 純本地 MP3 語音引擎（涵蓋 Animal Babies 與 Dear Santa 全音檔） ================= */
     let selectedTeacher = localStorage.getItem('story_mp3_teacher') || 'ana';
     let playbackRate = parseFloat(localStorage.getItem('story_mp3_rate') || '1.00');
     const mp3Pool = new Map();
 
     const TEXT_TO_MP3_KEY = {
-      // Book 1: Animal Babies
-      '1': '1',
-      '2': '2',
-      '3': '3',
-      '4': '4',
-      '5': '5',
-      'I': 'I',
-      'play': 'play',
-      'with': 'with',
-      'chick': 'chick',
-      'puppies': 'puppies',
-      'lambs': 'lambs',
-      'bunnies': 'bunnies',
-      'kittens': 'kittens',
+      '1': '1', '2': '2', '3': '3', '4': '4', '5': '5',
+      'I': 'I', 'play': 'play', 'with': 'with',
+      'chick': 'chick', 'puppies': 'puppies', 'lambs': 'lambs', 'bunnies': 'bunnies', 'kittens': 'kittens',
       'I play with 1 chick.': 's_chick_1',
       'I play with 2 puppies.': 's_puppies_2',
       'I play with 3 lambs.': 's_lambs_3',
@@ -1984,23 +2457,10 @@
       'I play with 5 kittens.': 's_kittens_5',
       'Hi sweetie! I play with 5 cute kittens!': 'welcome',
 
-      // Book 2: Dear Santa
-      'So': 'So',
-      'he': 'he',
-      'wrapped': 'wrapped',
-      'up': 'up',
-      'kite': 'kite',
-      'ball': 'ball',
-      'mask': 'mask',
-      'finger paint': 'finger_paint',
-      'trumpet': 'trumpet',
-      'snowman': 'snowman',
-      'Too big!': 'adj_kite',
-      'Too bouncy!': 'adj_ball',
-      'Too scary!': 'adj_mask',
-      'Too messy!': 'adj_finger_paint',
-      'Too noisy!': 'adj_trumpet',
-      'Just right!': 'adj_snowman',
+      'So': 'So', 'he': 'he', 'wrapped': 'wrapped', 'up': 'up',
+      'kite': 'kite', 'ball': 'ball', 'mask': 'mask', 'finger paint': 'finger_paint', 'trumpet': 'trumpet', 'snowman': 'snowman',
+      'Too big!': 'adj_kite', 'Too bouncy!': 'adj_ball', 'Too scary!': 'adj_mask',
+      'Too messy!': 'adj_finger_paint', 'Too noisy!': 'adj_trumpet', 'Just right!': 'adj_snowman',
       'So he wrapped up a kite. Too big, thought Santa.': 'ds_kite',
       'So he wrapped up a ball. Too bouncy, thought Santa.': 'ds_ball',
       'So he wrapped up a mask. Too scary, thought Santa.': 'ds_mask',
@@ -2010,8 +2470,7 @@
     };
 
     function preloadTeacherMp3s(teacher) {
-      const keys = Object.values(TEXT_TO_MP3_KEY);
-      keys.forEach(k => {
+      Object.values(TEXT_TO_MP3_KEY).forEach(k => {
         const path = `audio/${teacher}/${k}.mp3`;
         if (!mp3Pool.has(path)) {
           const a = new Audio(path);
@@ -2025,6 +2484,8 @@
     function stopAllSpeech() {
       if (currentMp3Audio) {
         try {
+          currentMp3Audio.onended = null;
+          currentMp3Audio.onerror = null;
           currentMp3Audio.pause();
           currentMp3Audio.currentTime = 0;
         } catch (e) {}
@@ -2078,20 +2539,14 @@
           retryAudio.playbackRate = playbackRate;
           currentMp3Audio = retryAudio;
           retryAudio.onended = finish;
-          retryAudio.onerror = () => {
-            updateVoiceStatus(`⚠️ Missing ${mp3Path} — run python make_audio.py & upload`);
-            finish();
-          };
+          retryAudio.onerror = finish;
           retryAudio.play().catch(finish);
         } else {
-          updateVoiceStatus(`⚠️ Missing ${mp3Path} — run python make_audio.py & upload`);
           finish();
         }
       };
 
-      audio.play().catch(() => {
-        finish();
-      });
+      audio.play().catch(finish);
     }
 
     function updateVoiceStatus(msg) {
@@ -2133,10 +2588,299 @@
       speakText("Hi sweetie! I play with 5 cute kittens!");
     }
 
-    /* ================= 4. 手繪繪本風 SVG 插畫庫（動物 + 聖誕禮物 + 聖誕包裝盒） ================= */
+    /* ================= 10. Bug-Free Voluntary Little Bear Echo Mic ================= */
+    let echoSessionId = 0;
+    let echoMediaRecorder = null;
+    let echoMicStream = null;
+    let echoRecordTimer = null;
+    let echoRecordedBlobUrl = null;
+    let echoKidAudioInstance = null;
+    let echoWaveTimer = null;
+    let isEchoRecording = false;
+
+    const ECHO_SENTENCES = [
+      { iconId: 'kittens', count: 5, text: 'I play with 5 kittens.' },
+      { iconId: 'puppies', count: 2, text: 'I play with 2 puppies.' },
+      { iconId: 'chick',   count: 1, text: 'I play with 1 chick.' },
+      { iconId: 'snowman', count: 1, text: 'So he wrapped up a snowman. Just right! Merry Christmas!' },
+      { iconId: 'kite',    count: 1, text: 'So he wrapped up a kite. Too big, thought Santa.' },
+      { iconId: 'trumpet', count: 1, text: 'So he wrapped up a trumpet. Too noisy, thought Santa.' }
+    ];
+    let currentEchoIdx = 0;
+
+    function resetEchoSession() {
+      echoSessionId++;
+      isEchoRecording = false;
+      if (echoRecordTimer) {
+        clearTimeout(echoRecordTimer);
+        echoRecordTimer = null;
+      }
+      if (echoWaveTimer) {
+        clearInterval(echoWaveTimer);
+        echoWaveTimer = null;
+      }
+      if (echoKidAudioInstance) {
+        try {
+          echoKidAudioInstance.onended = null;
+          echoKidAudioInstance.pause();
+          echoKidAudioInstance.src = '';
+        } catch (e) {}
+        echoKidAudioInstance = null;
+      }
+      if (echoMediaRecorder) {
+        try {
+          echoMediaRecorder.ondataavailable = null;
+          echoMediaRecorder.onstop = null;
+          if (echoMediaRecorder.state !== 'inactive') echoMediaRecorder.stop();
+        } catch (e) {}
+        echoMediaRecorder = null;
+      }
+      if (echoMicStream) {
+        try {
+          echoMicStream.getTracks().forEach(t => t.stop());
+        } catch (e) {}
+        echoMicStream = null;
+      }
+      if (echoRecordedBlobUrl) {
+        URL.revokeObjectURL(echoRecordedBlobUrl);
+        echoRecordedBlobUrl = null;
+      }
+      for (let i = 0; i < 9; i++) {
+        const bar = document.getElementById(`vbar${i}`);
+        if (bar) bar.style.height = '8px';
+      }
+    }
+
+    function renderEchoPromptCard() {
+      const item = ECHO_SENTENCES[currentEchoIdx % ECHO_SENTENCES.length];
+      document.getElementById('echoPromptVisual').innerHTML = item.count > 1
+        ? renderAnimalCluster(item, 48)
+        : getIllustrationSVG(item.iconId, 68);
+      document.getElementById('echoPromptText').textContent = item.text;
+      document.getElementById('modalPlaybackBtn').classList.add('hidden');
+      document.getElementById('echoModalStatus').textContent = '';
+      const micBtn = document.getElementById('modalMicBtn');
+      micBtn.classList.remove('recording');
+      document.getElementById('modalMicLabel').textContent = 'Tap to Speak';
+    }
+
+    function openEchoMicModal() {
+      clearBubbleTimer();
+      stopAllSpeech();
+      resetEchoSession();
+      renderEchoPromptCard();
+      document.getElementById('echoMicModal').classList.remove('hidden');
+    }
+
+    function closeEchoMicModal() {
+      stopAllSpeech();
+      resetEchoSession();
+      document.getElementById('echoMicModal').classList.add('hidden');
+    }
+
+    function pickNextEchoSentence() {
+      stopAllSpeech();
+      resetEchoSession();
+      currentEchoIdx = (currentEchoIdx + 1) % ECHO_SENTENCES.length;
+      renderEchoPromptCard();
+      playEchoModelSentence();
+    }
+
+    function playEchoModelSentence() {
+      if (isEchoRecording) return;
+      const item = ECHO_SENTENCES[currentEchoIdx % ECHO_SENTENCES.length];
+      speakText(item.text);
+    }
+
+    function playSafeKidRecording() {
+      if (isEchoRecording || !echoRecordedBlobUrl) return;
+      stopAllSpeech();
+      if (echoKidAudioInstance) {
+        try {
+          echoKidAudioInstance.pause();
+          echoKidAudioInstance.currentTime = 0;
+        } catch (e) {}
+      }
+      const sid = echoSessionId;
+      document.getElementById('echoModalStatus').textContent = '👧 Playing your echo...';
+      const audio = new Audio(echoRecordedBlobUrl);
+      echoKidAudioInstance = audio;
+      audio.onended = () => {
+        if (sid === echoSessionId) {
+          document.getElementById('echoModalStatus').textContent = '🐻 Wonderful voice!';
+        }
+      };
+      audio.onerror = () => {
+        if (sid === echoSessionId) {
+          document.getElementById('echoModalStatus').textContent = '🐻 Great try! Tap to record again.';
+        }
+      };
+      audio.play().catch(() => {});
+    }
+
+    async function toggleSafeRecording() {
+      if (isEchoRecording) {
+        // Stop current recording cleanly without incrementing sessionId so onstop processes chunks
+        if (echoRecordTimer) { clearTimeout(echoRecordTimer); echoRecordTimer = null; }
+        if (echoWaveTimer) { clearInterval(echoWaveTimer); echoWaveTimer = null; }
+        if (echoMediaRecorder && echoMediaRecorder.state !== 'inactive') {
+          try { echoMediaRecorder.stop(); } catch (e) {}
+        }
+        isEchoRecording = false;
+        return;
+      }
+
+      // Fresh recording session: completely wipe previous audio & timers first
+      stopAllSpeech();
+      resetEchoSession();
+      const mySession = echoSessionId;
+
+      const statusEl = document.getElementById('echoModalStatus');
+      const micBtn = document.getElementById('modalMicBtn');
+      const micLabel = document.getElementById('modalMicLabel');
+      const playBtn = document.getElementById('modalPlaybackBtn');
+      playBtn.classList.add('hidden');
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        statusEl.textContent = '💡 Mic unavailable here — say it aloud to Little Bear!';
+        return;
+      }
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        if (mySession !== echoSessionId) {
+          stream.getTracks().forEach(t => t.stop());
+          return;
+        }
+
+        echoMicStream = stream;
+        const chunks = [];
+        const recorder = new MediaRecorder(stream);
+        echoMediaRecorder = recorder;
+        isEchoRecording = true;
+
+        micBtn.classList.add('recording');
+        micLabel.textContent = 'Listening... (Tap to stop)';
+        statusEl.textContent = '🐻 Little Bear is listening...';
+
+        echoWaveTimer = setInterval(() => {
+          if (!isEchoRecording || mySession !== echoSessionId) return;
+          for (let i = 0; i < 9; i++) {
+            const bar = document.getElementById(`vbar${i}`);
+            if (bar) bar.style.height = `${10 + Math.floor(Math.random() * 24)}px`;
+          }
+        }, 120);
+
+        recorder.ondataavailable = (e) => {
+          if (mySession === echoSessionId && e.data && e.data.size > 0) {
+            chunks.push(e.data);
+          }
+        };
+
+        recorder.onstop = () => {
+          isEchoRecording = false;
+          if (echoWaveTimer) { clearInterval(echoWaveTimer); echoWaveTimer = null; }
+          for (let i = 0; i < 9; i++) {
+            const bar = document.getElementById(`vbar${i}`);
+            if (bar) bar.style.height = '8px';
+          }
+          try { stream.getTracks().forEach(t => t.stop()); } catch (e) {}
+
+          if (mySession !== echoSessionId) return;
+
+          micBtn.classList.remove('recording');
+          micLabel.textContent = '🎤 Record Again';
+
+          if (chunks.length > 0) {
+            const blob = new Blob(chunks, { type: recorder.mimeType || 'audio/mp4' });
+            echoRecordedBlobUrl = URL.createObjectURL(blob);
+            playBtn.classList.remove('hidden');
+            statusEl.textContent = '🐻 Got it! Tap "🎧 Hear My Echo"!';
+          } else {
+            statusEl.textContent = '🐻 Tap again and speak closer to the mic!';
+          }
+        };
+
+        recorder.start(200);
+        echoRecordTimer = setTimeout(() => {
+          if (isEchoRecording && mySession === echoSessionId && recorder.state !== 'inactive') {
+            try { recorder.stop(); } catch (e) {}
+          }
+        }, 4200);
+      } catch (err) {
+        isEchoRecording = false;
+        statusEl.textContent = '⚠️ Allow Microphone in Safari settings to record.';
+      }
+    }
+
+    /* ================= 11. SVG Illustrations Library ================= */
+    function getSantaClueSVG(id, sizePx = 88) {
+      const svgs = {
+        kite: `
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="52" r="34" fill="#FFF4DC" stroke="#4A3C31" stroke-width="2.8"/>
+            <polygon points="50,18 20,52 50,86 80,52" fill="#F6B977" stroke="#4A3C31" stroke-width="2.8" stroke-linejoin="round"/>
+            <line x1="50" y1="18" x2="50" y2="86" stroke="#4A3C31" stroke-width="2.2"/>
+            <line x1="20" y1="52" x2="80" y2="52" stroke="#4A3C31" stroke-width="2.2"/>
+            <path d="M26 24 L16 14 M16 14 L25 14 M16 14 L16 23" stroke="#D9483B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M74 24 L84 14 M84 14 L75 14 M84 14 L84 23" stroke="#D9483B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        `,
+        ball: `
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="64" r="24" fill="#6878B8" stroke="#4A3C31" stroke-width="3"/>
+            <path d="M22 52 Q50 32 78 52" fill="none" stroke="#EE7B62" stroke-width="3" stroke-linecap="round"/>
+            <path d="M28 38 Q50 20 72 38" fill="none" stroke="#F6C556" stroke-width="3" stroke-linecap="round"/>
+            <path d="M68 28 L76 20 M76 20 L68 20 M76 20 L76 28" stroke="#EE7B62" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        `,
+        mask: `
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="54" r="32" fill="#FDE4E1" stroke="#4A3C31" stroke-width="3"/>
+            <circle cx="38" cy="48" r="5" fill="#4A3C31"/>
+            <circle cx="62" cy="48" r="5" fill="#4A3C31"/>
+            <path d="M32 38 L44 43 M68 38 L56 43" stroke="#D9483B" stroke-width="3" stroke-linecap="round"/>
+            <path d="M35 68 Q50 56 65 68" fill="none" stroke="#4A3C31" stroke-width="3" stroke-linecap="round"/>
+            <path d="M18 32 L12 28 M18 54 L11 54 M82 32 L88 28 M82 54 L89 54" stroke="#F6C556" stroke-width="2.8" stroke-linecap="round"/>
+          </svg>
+        `,
+        finger_paint: `
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <path d="M24 58 C20 44 34 34 48 38 C62 30 80 40 76 56 C82 68 68 82 50 78 C32 82 20 72 24 58 Z" fill="#F394B8" stroke="#4A3C31" stroke-width="2.8"/>
+            <circle cx="38" cy="52" r="4.5" fill="#73B283"/>
+            <circle cx="56" cy="48" r="5.5" fill="#F6C556"/>
+            <circle cx="62" cy="64" r="4" fill="#65A4D8"/>
+            <circle cx="42" cy="66" r="5" fill="#EE7B62"/>
+            <path d="M28 32 L34 38 M72 30 L66 36" stroke="#4A3C31" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        `,
+        trumpet: `
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="46" cy="54" r="30" fill="#FFF6D6" stroke="#4A3C31" stroke-width="2.8"/>
+            <path d="M32 45 L42 45 L54 34 L54 74 L42 63 L32 63 Z" fill="#F29F4B" stroke="#4A3C31" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M64 40 Q74 54 64 68" fill="none" stroke="#EE7B62" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M72 32 Q86 54 72 76" fill="none" stroke="#EE7B62" stroke-width="3.2" stroke-linecap="round"/>
+            <text x="78" y="26" font-size="16" font-weight="900" fill="#D9483B">♪</text>
+          </svg>
+        `,
+        snowman: `
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="52" r="33" fill="#E6F6EA" stroke="#4A3C31" stroke-width="2.8"/>
+            <circle cx="38" cy="48" r="4" fill="#4A3C31"/>
+            <circle cx="62" cy="48" r="4" fill="#4A3C31"/>
+            <ellipse cx="29" cy="55" rx="5" ry="3" fill="#FF9AA2" opacity="0.8"/>
+            <ellipse cx="71" cy="55" rx="5" ry="3" fill="#FF9AA2" opacity="0.8"/>
+            <path d="M38 61 Q50 72 62 61" fill="none" stroke="#4A3C31" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M22 24 L25 31 L32 31 L26 35 L28 42 L22 38 L16 42 L18 35 L12 31 L19 31 Z" fill="#F6C556" stroke="#4A3C31" stroke-width="1.6"/>
+          </svg>
+        `
+      };
+      const raw = svgs[id] || svgs.snowman;
+      return `<span class="animal-svg-unit" style="width:${sizePx}px;height:${sizePx}px;">${raw}</span>`;
+    }
+
     function getIllustrationSVG(id, sizePx = 74) {
       const svgs = {
-        /* --- Book 1: Animal Babies --- */
         chick: `
           <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
             <defs>
@@ -2252,53 +2996,38 @@
             <path d="M11 54 L23 56 M10 61 L23 61 M89 54 L77 56 M90 61 L77 61" stroke="#4A3C31" stroke-width="2.2" stroke-linecap="round"/>
           </svg>
         `,
-
-        /* --- Book 2: Dear Santa (6 Christmas Gifts matching Rod Campbell's book) --- */
         kite: `
           <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-            <!-- 飄逸綠色尾巴 -->
             <path d="M50 74 Q64 82 54 88 Q44 93 66 95" fill="none" stroke="#73B283" stroke-width="5.5" stroke-linecap="round"/>
             <path d="M50 74 Q64 82 54 88 Q44 93 66 95" fill="none" stroke="#4A3C31" stroke-width="2" stroke-linecap="round"/>
-            <!-- 風箏四色菱形扇面 -->
             <polygon points="50,12 22,42 50,42" fill="#D9659B" stroke="#4A3C31" stroke-width="2.8" stroke-linejoin="round"/>
             <polygon points="50,12 78,42 50,42" fill="#3B6998" stroke="#4A3C31" stroke-width="2.8" stroke-linejoin="round"/>
             <path d="M22 42 Q34 66 50 74 L50 42 Z" fill="#77B942" stroke="#4A3C31" stroke-width="2.8" stroke-linejoin="round"/>
             <path d="M78 42 Q66 66 50 74 L50 42 Z" fill="#6BB9E8" stroke="#4A3C31" stroke-width="2.8" stroke-linejoin="round"/>
-            <!-- 左右小蝴蝶結流蘇 -->
             <polygon points="22,42 12,37 14,47" fill="#6BB9E8" stroke="#4A3C31" stroke-width="2"/>
             <polygon points="78,42 88,37 86,47" fill="#D9659B" stroke="#4A3C31" stroke-width="2"/>
           </svg>
         `,
         ball: `
           <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-            <!-- 圓形海灘球底色 -->
             <circle cx="50" cy="50" r="35" fill="#F7B731" stroke="#4A3C31" stroke-width="3.2"/>
-            <!-- 綠色與粉紅側邊弧片 -->
             <path d="M35 18 Q18 50 35 82 A35 35 0 0 1 35 18 Z" fill="#88C440" stroke="#4A3C31" stroke-width="2.6"/>
             <path d="M65 18 Q82 50 65 82 A35 35 0 0 0 65 18 Z" fill="#88C440" stroke="#4A3C31" stroke-width="2.6"/>
-            <!-- 中央藍紫色條紋 -->
             <ellipse cx="50" cy="50" rx="15" ry="35" fill="#6878B8" stroke="#4A3C31" stroke-width="2.8"/>
-            <!-- 高光反光 -->
             <path d="M33 28 Q42 22 52 24" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity="0.75"/>
           </svg>
         `,
         mask: `
           <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-            <!-- 面具綁帶 -->
             <path d="M22 44 Q10 20 50 18 Q90 20 78 44" fill="none" stroke="#4A3C31" stroke-width="2.6"/>
-            <!-- 圓耳朵 -->
             <circle cx="26" cy="34" r="9" fill="#F29F3D" stroke="#4A3C31" stroke-width="3"/>
             <circle cx="26" cy="34" r="4.5" fill="#FFE0A3"/>
             <circle cx="74" cy="34" r="9" fill="#F29F3D" stroke="#4A3C31" stroke-width="3"/>
             <circle cx="74" cy="34" r="4.5" fill="#FFE0A3"/>
-            <!-- 老虎鬃毛臉 -->
             <circle cx="50" cy="56" r="30" fill="#F29F3D" stroke="#4A3C31" stroke-width="3.2"/>
-            <!-- 額頭虎斑 -->
             <path d="M43 28 L45 36 M50 27 L50 36 M57 28 L55 36" stroke="#4A3C31" stroke-width="2.6" stroke-linecap="round"/>
-            <!-- 挖空大眼孔 -->
             <circle cx="38" cy="49" r="6.5" fill="#FFFDF9" stroke="#4A3C31" stroke-width="2.8"/>
             <circle cx="62" cy="49" r="6.5" fill="#FFFDF9" stroke="#4A3C31" stroke-width="2.8"/>
-            <!-- 鼻頭與張嘴露牙 -->
             <polygon points="45,57 55,57 50,62" fill="#4A3C31"/>
             <path d="M35 67 Q50 83 65 67 Q50 62 35 67 Z" fill="#D9534F" stroke="#4A3C31" stroke-width="2.5" stroke-linejoin="round"/>
             <polygon points="40,66 44,66 42,72" fill="#FFFFFF"/>
@@ -2307,21 +3036,18 @@
         `,
         finger_paint: `
           <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-            <!-- 左邊紅色顏料罐 -->
             <g transform="translate(8, 22)">
               <rect x="4" y="14" width="22" height="38" rx="3" fill="#D9483B" stroke="#4A3C31" stroke-width="2.5"/>
               <rect x="2" y="8" width="26" height="8" rx="3" fill="#F5F5F5" stroke="#4A3C31" stroke-width="2.5"/>
               <circle cx="15" cy="37" r="4.5" fill="#FFFDF9"/>
               <path d="M11 35 L10 28 M14 34 L14 27 M17 34 L18 28 M20 36 L21 30" stroke="#FFFDF9" stroke-width="2" stroke-linecap="round"/>
             </g>
-            <!-- 中間紫紅顏料罐 -->
             <g transform="translate(37, 22)">
               <rect x="4" y="14" width="22" height="38" rx="3" fill="#B84B8A" stroke="#4A3C31" stroke-width="2.5"/>
               <rect x="2" y="8" width="26" height="8" rx="3" fill="#F5F5F5" stroke="#4A3C31" stroke-width="2.5"/>
               <circle cx="15" cy="37" r="4.5" fill="#FFFDF9"/>
               <path d="M11 35 L10 28 M14 34 L14 27 M17 34 L18 28 M20 36 L21 30" stroke="#FFFDF9" stroke-width="2" stroke-linecap="round"/>
             </g>
-            <!-- 右邊薄荷綠顏料罐 -->
             <g transform="translate(66, 22)">
               <rect x="4" y="14" width="22" height="38" rx="3" fill="#6BBF9B" stroke="#4A3C31" stroke-width="2.5"/>
               <rect x="2" y="8" width="26" height="8" rx="3" fill="#F5F5F5" stroke="#4A3C31" stroke-width="2.5"/>
@@ -2332,41 +3058,30 @@
         `,
         trumpet: `
           <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-            <!-- 吹嘴 -->
             <polygon points="10,43 18,46 18,52 10,55" fill="#D9659B" stroke="#4A3C31" stroke-width="2.5" stroke-linejoin="round"/>
-            <!-- 主管身與大喇叭口 -->
             <path d="M18 47 L66 47 L88 33 L88 65 L66 51 L18 51 Z" fill="#F29F4B" stroke="#4A3C31" stroke-width="2.8" stroke-linejoin="round"/>
-            <!-- 下方彎管 -->
             <path d="M34 51 L34 62 Q34 67 40 67 L58 67 Q64 67 64 62 L64 51" fill="none" stroke="#F29F4B" stroke-width="5.5"/>
             <path d="M34 51 L34 62 Q34 67 40 67 L58 67 Q64 67 64 62 L64 51" fill="none" stroke="#4A3C31" stroke-width="2.4"/>
-            <!-- 三個綠色按鍵閥 -->
             <rect x="41" y="38" width="4.5" height="30" rx="2" fill="#73B283" stroke="#4A3C31" stroke-width="2"/>
             <rect x="48" y="38" width="4.5" height="30" rx="2" fill="#73B283" stroke="#4A3C31" stroke-width="2"/>
             <rect x="55" y="38" width="4.5" height="30" rx="2" fill="#73B283" stroke="#4A3C31" stroke-width="2"/>
-            <!-- 音符裝飾 -->
             <text x="80" y="26" font-size="16" font-weight="900" fill="#EE7B62">♪</text>
           </svg>
         `,
         snowman: `
           <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-            <!-- 樹枝小手臂 -->
             <path d="M27 56 L12 45 M16 48 L12 40" stroke="#7D5A3C" stroke-width="3.2" stroke-linecap="round"/>
             <path d="M73 56 L88 45 M84 48 L88 40" stroke="#7D5A3C" stroke-width="3.2" stroke-linecap="round"/>
-            <!-- 雪人身體與頭部 -->
             <circle cx="50" cy="67" r="24" fill="#FFFDF9" stroke="#4A3C31" stroke-width="3.2"/>
             <circle cx="50" cy="36" r="17" fill="#FFFDF9" stroke="#4A3C31" stroke-width="3.2"/>
-            <!-- 紅色聖誕毛線帽 -->
             <path d="M34 27 Q50 10 66 27 Z" fill="#D9483B" stroke="#4A3C31" stroke-width="2.8" stroke-linejoin="round"/>
             <rect x="32" y="25" width="36" height="6" rx="3" fill="#FFFDF9" stroke="#4A3C31" stroke-width="2.4"/>
             <circle cx="50" cy="13" r="4.5" fill="#FFFDF9" stroke="#4A3C31" stroke-width="2.2"/>
-            <!-- 眼睛與紅蘿蔔鼻子 -->
             <circle cx="44" cy="35" r="2.6" fill="#4A3C31"/>
             <circle cx="56" cy="35" r="2.6" fill="#4A3C31"/>
             <polygon points="50,37 62,40 50,42" fill="#FF8C3B" stroke="#4A3C31" stroke-width="1.8" stroke-linejoin="round"/>
-            <!-- 綠紅條紋圍巾 -->
             <path d="M35 49 Q50 55 65 49" fill="none" stroke="#73B283" stroke-width="6.5" stroke-linecap="round"/>
             <path d="M56 50 L58 65" stroke="#D9483B" stroke-width="6" stroke-linecap="round"/>
-            <!-- 鈕扣 -->
             <circle cx="50" cy="63" r="2.6" fill="#4A3C31"/>
             <circle cx="50" cy="73" r="2.6" fill="#4A3C31"/>
           </svg>
@@ -2401,7 +3116,7 @@
       return `<div class="animal-group-wrap ${cnt >= 4 ? 'dense' : ''}">${icons}</div>`;
     }
 
-    /* ================= 5. 兩本繪本資料庫 ================= */
+    /* ================= 12. Book Items & Cross-Book Surprise Mix ================= */
     const ANIMAL_ITEMS = [
       { id: 'chick',   word: 'chick',   count: 1, toy: '🌾', sentence: 'I play with 1 chick.' },
       { id: 'puppies', word: 'puppies', count: 2, toy: '🦴', sentence: 'I play with 2 puppies.' },
@@ -2411,63 +3126,15 @@
     ];
 
     const SANTA_ITEMS = [
-      {
-        id: 'kite',
-        word: 'kite',
-        article: 'a',
-        clue: 'Too big!',
-        boxColor: '#F6B977',
-        ribbonColor: '#D9659B',
-        sentence: 'So he wrapped up a kite. Too big, thought Santa.'
-      },
-      {
-        id: 'ball',
-        word: 'ball',
-        article: 'a',
-        clue: 'Too bouncy!',
-        boxColor: '#6BA5D8',
-        ribbonColor: '#F6C556',
-        sentence: 'So he wrapped up a ball. Too bouncy, thought Santa.'
-      },
-      {
-        id: 'mask',
-        word: 'mask',
-        article: 'a',
-        clue: 'Too scary!',
-        boxColor: '#C88EA7',
-        ribbonColor: '#73B283',
-        sentence: 'So he wrapped up a mask. Too scary, thought Santa.'
-      },
-      {
-        id: 'finger_paint',
-        word: 'finger paint',
-        article: 'some',
-        clue: 'Too messy!',
-        boxColor: '#F29F67',
-        ribbonColor: '#8B6F9E',
-        sentence: 'So he wrapped up some finger paint. Too messy, thought Santa.'
-      },
-      {
-        id: 'trumpet',
-        word: 'trumpet',
-        article: 'a',
-        clue: 'Too noisy!',
-        boxColor: '#88C48A',
-        ribbonColor: '#EE7B62',
-        sentence: 'So he wrapped up a trumpet. Too noisy, thought Santa.'
-      },
-      {
-        id: 'snowman',
-        word: 'snowman',
-        article: 'a',
-        clue: 'Just right!',
-        boxColor: '#D9483B',
-        ribbonColor: '#FFD43B',
-        sentence: 'So he wrapped up a snowman. Just right! Merry Christmas!'
-      }
+      { id: 'kite',         word: 'kite',         clue: 'Too big!',    boxColor: '#F6B977', ribbonColor: '#D9659B', sentence: 'So he wrapped up a kite. Too big, thought Santa.' },
+      { id: 'ball',         word: 'ball',         clue: 'Too bouncy!', boxColor: '#6BA5D8', ribbonColor: '#F6C556', sentence: 'So he wrapped up a ball. Too bouncy, thought Santa.' },
+      { id: 'mask',         word: 'mask',         clue: 'Too scary!',  boxColor: '#C88EA7', ribbonColor: '#73B283', sentence: 'So he wrapped up a mask. Too scary, thought Santa.' },
+      { id: 'finger_paint', word: 'finger paint', clue: 'Too messy!',  boxColor: '#F29F67', ribbonColor: '#8B6F9E', sentence: 'So he wrapped up some finger paint. Too messy, thought Santa.' },
+      { id: 'trumpet',      word: 'trumpet',      clue: 'Too noisy!',  boxColor: '#88C48A', ribbonColor: '#EE7B62', sentence: 'So he wrapped up a trumpet. Too noisy, thought Santa.' },
+      { id: 'snowman',      word: 'snowman',      clue: 'Just right!', boxColor: '#D9483B', ribbonColor: '#FFD43B', sentence: 'So he wrapped up a snowman. Just right! Merry Christmas!' }
     ];
 
-    /* ================= 6. 遊戲狀態機與兩本繪本關卡路由 ================= */
+    /* ================= 13. Interactive Game Engine (Zero Reading Barrier) ================= */
     let currentBookId = 'animal-babies';
     let currentStage = 1;
     let questionQueue = [];
@@ -2478,7 +3145,6 @@
     let flippedCards = [];
     let matchedPairs = 0;
     let spawnedAnimals = [];
-    let trainProgress = [];
     let bubbleTimer = null;
 
     function shuffle(arr) {
@@ -2497,21 +3163,8 @@
       }
     }
 
-    function filterBooks(series, btn) {
-      document.querySelectorAll('.bookmark-tab').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.querySelectorAll('.hardcover-book').forEach(card => {
-        if (series === 'all' || card.dataset.series === series) {
-          card.classList.remove('hidden');
-        } else {
-          card.classList.add('hidden');
-        }
-      });
-    }
-
     function goHome() {
       clearBubbleTimer();
-      stopEchoRecording(true);
       stopAllSpeech();
       refreshLibraryUI();
       document.getElementById('gameView').classList.add('hidden');
@@ -2520,9 +3173,16 @@
     }
 
     function renderStageDotsForCurrentBook() {
-      const meta = BOOKS_META[currentBookId];
       const dotsEl = document.getElementById('stageDots');
       dotsEl.innerHTML = '';
+      if (currentBookId === 'surprise-mix') {
+        const btn = document.createElement('button');
+        btn.className = 'stage-dot-btn active';
+        btn.textContent = '🎲 Surprise Mix (5 Questions)';
+        dotsEl.appendChild(btn);
+        return;
+      }
+      const meta = BOOKS_DB[currentBookId];
       meta.stageLabels.forEach((label, idx) => {
         const stg = idx + 1;
         const btn = document.createElement('button');
@@ -2545,6 +3205,115 @@
       startStage(1);
     }
 
+    function startSurpriseBox() {
+      currentBookId = 'surprise-mix';
+      unlockAudio();
+      preloadTeacherMp3s(selectedTeacher);
+      document.getElementById('libraryView').classList.add('hidden');
+      document.getElementById('gameView').classList.remove('hidden');
+      document.getElementById('homeBtn').classList.remove('hidden');
+      renderStageDotsForCurrentBook();
+
+      // Build 5 mixed visual listening questions across all read books
+      const combinedPool = [
+        ...ANIMAL_ITEMS.map(i => ({ ...i, promptSpeech: i.sentence, pool: ANIMAL_ITEMS, isCluster: true })),
+        ...SANTA_ITEMS.map(i => ({ ...i, promptSpeech: i.word, pool: SANTA_ITEMS, isCluster: false }))
+      ];
+      questionQueue = shuffle(combinedPool).slice(0, 5);
+      currentQIndex = 0;
+      document.getElementById('promptTitle').textContent = '🎲 Surprise Mix: Listen & tap the right picture!';
+      document.getElementById('replayBtn').classList.remove('hidden');
+      renderSurpriseQuestion();
+    }
+
+    function renderSurpriseQuestion() {
+      isLocked = false;
+      updateStars(currentQIndex, questionQueue.length);
+      const target = questionQueue[currentQIndex];
+      currentPromptSpeech = target.promptSpeech;
+
+      const distractors = shuffle(target.pool.filter(i => i.id !== target.id)).slice(0, 2);
+      const options = shuffle([target, ...distractors]);
+
+      const container = document.getElementById('stageContent');
+      container.innerHTML = `
+        <div class="playdate-arena">
+          <div class="pet-friends-row" id="surpriseRow"></div>
+        </div>
+      `;
+
+      const row = document.getElementById('surpriseRow');
+      options.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'pet-friend-card';
+        card.innerHTML = target.isCluster
+          ? renderAnimalCluster(item, 68)
+          : getIllustrationSVG(item.id, 94);
+
+        card.onclick = () => {
+          if (isLocked) return;
+          if (item.id === target.id) {
+            isLocked = true;
+            card.classList.add('happy');
+            const badge = document.createElement('div');
+            badge.className = 'heart-burst';
+            badge.textContent = '⭐';
+            card.appendChild(badge);
+
+            playAnimalSound(target.id);
+            setTimeout(() => playCorrectChime(), 240);
+            document.getElementById('helperFeedback').textContent = `🐻 ${target.sentence}`;
+
+            setTimeout(() => {
+              speakText(target.promptSpeech, () => {
+                setTimeout(() => {
+                  currentQIndex++;
+                  document.getElementById('helperFeedback').textContent = '';
+                  if (currentQIndex < questionQueue.length) {
+                    renderSurpriseQuestion();
+                  } else {
+                    addStars(2);
+                    unlockSticker('surprise-star');
+                    playStageFanfare();
+                    renderSurpriseCelebration();
+                  }
+                }, 500);
+              });
+            }, 350);
+          } else {
+            card.classList.add('dimmed-hint');
+            playGentleBoop();
+            speakText(target.promptSpeech);
+          }
+        };
+
+        row.appendChild(card);
+      });
+
+      setTimeout(() => speakText(currentPromptSpeech), 250);
+    }
+
+    function renderSurpriseCelebration() {
+      updateStars(5, 5);
+      document.getElementById('promptTitle').textContent = '🎉 Surprise Mix Complete!';
+      document.getElementById('replayBtn').classList.add('hidden');
+      const data = getProfileData();
+      document.getElementById('stageContent').innerHTML = `
+        <div class="celebration-box">
+          <div style="margin-bottom:8px;">${renderLittleBearSVG(data.equipped, 94)}</div>
+          <div style="font-size:1.35rem;font-weight:900;color:#D96B27;">⭐ +2 Stars & Surprise Sticker!</div>
+          <p style="font-weight:700;color:var(--ink-soft);margin:8px 0 18px;">
+            You practiced stories from both books!
+          </p>
+          <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+            <button class="soft-btn honey" onclick="startSurpriseBox()">🎲 Play Another Mix</button>
+            <button class="soft-btn blush" onclick="openWardrobeModal()">👗 Bear Wardrobe</button>
+            <button class="soft-btn sage" onclick="goHome()">📚 Bookshelf</button>
+          </div>
+        </div>
+      `;
+    }
+
     function updateStars(earned, total) {
       let str = '';
       for (let i = 0; i < total; i++) {
@@ -2554,6 +3323,7 @@
     }
 
     function refreshStageDotsUI() {
+      if (currentBookId === 'surprise-mix') return;
       const data = getProfileData();
       const completedStages = (data.books[currentBookId] && data.books[currentBookId].stages) || [];
       const btns = document.querySelectorAll('#stageDots .stage-dot-btn');
@@ -2565,14 +3335,11 @@
     }
 
     function replayCurrentPrompt() {
-      if (currentPromptSpeech) {
-        speakText(currentPromptSpeech);
-      }
+      if (currentPromptSpeech) speakText(currentPromptSpeech);
     }
 
     function startStage(stage) {
       clearBubbleTimer();
-      stopEchoRecording(true);
       currentStage = stage;
       currentQIndex = 0;
       isLocked = false;
@@ -2583,32 +3350,22 @@
         if (stage === 1) {
           document.getElementById('promptTitle').textContent = 'Flip the cards and match the animal friends!';
           document.getElementById('replayBtn').classList.add('hidden');
-          renderStage1Memory(ANIMAL_ITEMS, null, 2);
+          renderStage1Memory(ANIMAL_ITEMS, false, 2);
         } else if (stage === 2) {
-          document.getElementById('promptTitle').textContent = 'Listen and tap the grass to call the animals!';
+          document.getElementById('promptTitle').textContent = 'Listen & tap the animal button to count!';
           document.getElementById('replayBtn').classList.remove('hidden');
           questionQueue = shuffle(ANIMAL_ITEMS).slice(0, 3);
-          renderStage2TapSpawn();
+          renderStage2TapAnimalCount();
         } else if (stage === 3) {
           document.getElementById('promptTitle').textContent = 'Listen! Who wants to play? Give them the toy!';
           document.getElementById('replayBtn').classList.remove('hidden');
           questionQueue = shuffle(ANIMAL_ITEMS).slice(0, 3);
           renderStage3Playdate();
-        } else if (stage === 4) {
-          document.getElementById('promptTitle').textContent = 'Tap the words in order: I play with!';
-          document.getElementById('replayBtn').classList.remove('hidden');
-          questionQueue = shuffle(ANIMAL_ITEMS).slice(0, 3);
-          renderWordTrain(['I', 'play', 'with'], ANIMAL_ITEMS, 5);
-        } else if (stage === 5) {
+        } else {
           document.getElementById('promptTitle').textContent = '🫧 Bubble Party: Listen and pop the right bubble!';
           document.getElementById('replayBtn').classList.remove('hidden');
           questionQueue = shuffle(ANIMAL_ITEMS);
-          renderBubbleParty(ANIMAL_ITEMS, false, 6);
-        } else {
-          document.getElementById('promptTitle').textContent = '🎤 Bear Echo Mic: Listen, then say it out loud!';
-          document.getElementById('replayBtn').classList.remove('hidden');
-          questionQueue = shuffle(ANIMAL_ITEMS).slice(0, 3);
-          renderEchoReadAloud(6);
+          renderBubbleParty(ANIMAL_ITEMS, false, null);
         }
       } else if (currentBookId === 'dear-santa') {
         if (stage === 1) {
@@ -2616,30 +3373,25 @@
           document.getElementById('replayBtn').classList.add('hidden');
           renderStage1Memory(SANTA_ITEMS, true, 2);
         } else if (stage === 2) {
-          document.getElementById('promptTitle').textContent = '🎅 Listen to Santa! Which gift fits his clue?';
+          document.getElementById('promptTitle').textContent = '🎁 Listen to the word and tap the matching gift!';
           document.getElementById('replayBtn').classList.remove('hidden');
           questionQueue = shuffle(SANTA_ITEMS).slice(0, 4);
-          renderSantaClueMatch();
+          renderSantaGiftWordMatch();
         } else if (stage === 3) {
+          document.getElementById('promptTitle').textContent = '✨ Listen & tap the picture that shows how it feels!';
+          document.getElementById('replayBtn').classList.remove('hidden');
+          questionQueue = shuffle(SANTA_ITEMS).slice(0, 4);
+          renderSantaCluePicMatch();
+        } else {
           document.getElementById('promptTitle').textContent = '❄️ Snow Globes: Listen and pop the right gift!';
           document.getElementById('replayBtn').classList.remove('hidden');
           questionQueue = shuffle(SANTA_ITEMS).slice(0, 4);
-          renderBubbleParty(SANTA_ITEMS, true, 4);
-        } else if (stage === 4) {
-          document.getElementById('promptTitle').textContent = '🚂 Tap the words in order: So he wrapped up!';
-          document.getElementById('replayBtn').classList.remove('hidden');
-          questionQueue = shuffle(SANTA_ITEMS).slice(0, 3);
-          renderWordTrain(['So', 'he', 'wrapped', 'up'], SANTA_ITEMS, 5);
-        } else {
-          document.getElementById('promptTitle').textContent = "🎤 Bear Echo Mic: Read Santa's story out loud!";
-          document.getElementById('replayBtn').classList.remove('hidden');
-          questionQueue = shuffle(SANTA_ITEMS).slice(0, 3);
-          renderEchoReadAloud(5);
+          renderBubbleParty(SANTA_ITEMS, true, null);
         }
       }
     }
 
-    /* ---------- 共用第 1 關：翻翻卡 / 拆聖誕禮物翻翻樂 ---------- */
+    /* ---------- Stage 1: Flip Cards / Unwrap Gift ---------- */
     function renderStage1Memory(itemPool, isGiftWrap, nextStageNum) {
       flippedCards = [];
       matchedPairs = 0;
@@ -2655,12 +3407,8 @@
       deck.forEach(item => {
         const card = document.createElement('div');
         card.className = 'flip-card';
-        const frontFace = isGiftWrap
-          ? getGiftBoxSVG(item.boxColor, item.ribbonColor, 82)
-          : '🐻';
-        const frontBgStyle = isGiftWrap
-          ? 'background: linear-gradient(135deg, #FFFDF8 0%, #F7ECDA 100%);'
-          : '';
+        const frontFace = isGiftWrap ? getGiftBoxSVG(item.boxColor, item.ribbonColor, 82) : '🐻';
+        const frontBgStyle = isGiftWrap ? 'background: linear-gradient(135deg, #FFFDF8 0%, #F7ECDA 100%);' : '';
 
         card.innerHTML = `
           <div class="flip-inner">
@@ -2718,8 +3466,8 @@
       container.appendChild(grid);
     }
 
-    /* ---------- 《Animal Babies》第 2 關：點草叢召喚一隻隻數數 ---------- */
-    function renderStage2TapSpawn() {
+    /* ---------- Stage 2 (Animal Babies): Tap Target Animal Button to Count ---------- */
+    function renderStage2TapAnimalCount() {
       isLocked = false;
       spawnedAnimals = [];
       updateStars(currentQIndex, questionQueue.length);
@@ -2731,11 +3479,12 @@
       container.innerHTML = `
         <div class="meadow-stage">
           <div class="grass-meadow" id="grassMeadow">
-            <span class="meadow-placeholder">Tap the green bush below to call an animal!</span>
+            <span class="meadow-placeholder">Tap the ${target.word} button below to count!</span>
           </div>
           <div class="bush-controls">
-            <button class="magic-bush-btn" id="spawnBushBtn">
-              <span>🌿 Tap Bush (+1)</span>
+            <button class="animal-tap-btn" id="spawnAnimalBtn">
+              ${getIllustrationSVG(target.id, 52)}
+              <span>+1</span>
             </button>
             <button class="soft-btn" id="resetBushBtn" style="padding:12px 16px;">🔄 Reset</button>
             <button class="soft-btn coral" id="checkCountBtn">🔔 All Ready!</button>
@@ -2748,14 +3497,14 @@
       function refreshMeadow() {
         meadow.innerHTML = '';
         if (spawnedAnimals.length === 0) {
-          meadow.innerHTML = `<span class="meadow-placeholder">Tap the green bush below to call an animal!</span>`;
+          meadow.innerHTML = `<span class="meadow-placeholder">Tap the ${target.word} button below to count!</span>`;
           return;
         }
         spawnedAnimals.forEach((animalId, idx) => {
           const wrap = document.createElement('div');
           wrap.className = 'spawned-critter';
           wrap.innerHTML = `
-            ${getIllustrationSVG(animalId, 76)}
+            ${getIllustrationSVG(animalId, 74)}
             <span class="critter-num-tag">${idx + 1}</span>
           `;
           wrap.onclick = () => {
@@ -2766,11 +3515,11 @@
         });
       }
 
-      document.getElementById('spawnBushBtn').onclick = () => {
+      document.getElementById('spawnAnimalBtn').onclick = () => {
         if (isLocked) return;
         if (spawnedAnimals.length >= 5) {
           playGentleBoop();
-          document.getElementById('helperFeedback').textContent = 'Up to 5 animals in this book! Tap "🔔 All Ready!" or "🔄 Reset".';
+          document.getElementById('helperFeedback').textContent = 'Up to 5 in this book! Tap "🔔 All Ready!" or "🔄 Reset".';
           return;
         }
         spawnedAnimals.push(target.id);
@@ -2798,19 +3547,19 @@
               currentQIndex++;
               document.getElementById('helperFeedback').textContent = '';
               if (currentQIndex < questionQueue.length) {
-                renderStage2TapSpawn();
+                renderStage2TapAnimalCount();
               } else {
                 recordStageCompleted(currentBookId, 2);
                 playStageFanfare();
                 setTimeout(() => startStage(3), 750);
               }
-            }, 650);
+            }, 600);
           });
         } else {
           playGentleBoop();
           document.getElementById('helperFeedback').textContent =
             spawnedAnimals.length < target.count
-              ? 'Need a few more! Listen again and tap the bush!'
+              ? 'Need a few more! Listen again and tap!'
               : 'Too many! Tap "🔄 Reset" and try again!';
           speakText(target.sentence);
         }
@@ -2819,7 +3568,7 @@
       setTimeout(() => speakText(currentPromptSpeech), 250);
     }
 
-    /* ---------- 《Animal Babies》第 3 關：送玩具給動物朋友 ---------- */
+    /* ---------- Stage 3 (Animal Babies): Toy Playdate ---------- */
     function renderStage3Playdate() {
       isLocked = false;
       updateStars(currentQIndex, questionQueue.length);
@@ -2878,13 +3627,12 @@
                     playStageFanfare();
                     setTimeout(() => startStage(4), 700);
                   }
-                }, 600);
+                }, 550);
               });
-            }, 450);
+            }, 400);
           } else {
-            card.classList.add('wrong');
+            card.classList.add('dimmed-hint');
             playGentleBoop();
-            setTimeout(() => card.classList.remove('wrong'), 420);
             speakText(target.sentence);
           }
         };
@@ -2907,13 +3655,13 @@
       setTimeout(() => speakText(currentPromptSpeech), 250);
     }
 
-    /* ---------- 《Dear Santa》第 2 關：聖誕老人形容詞聽力配對 ---------- */
-    function renderSantaClueMatch() {
+    /* ---------- Stage 2 (Dear Santa): Direct Gift Word Match ---------- */
+    function renderSantaGiftWordMatch() {
       isLocked = false;
       updateStars(currentQIndex, questionQueue.length);
 
       const target = questionQueue[currentQIndex];
-      currentPromptSpeech = target.clue;
+      currentPromptSpeech = target.word;
 
       const distractors = shuffle(SANTA_ITEMS.filter(i => i.id !== target.id)).slice(0, 2);
       const options = shuffle([target, ...distractors]);
@@ -2921,9 +3669,9 @@
       const container = document.getElementById('stageContent');
       container.innerHTML = `
         <div class="playdate-arena">
-          <div class="toy-basket-box" style="background:#FDE4E1;">
-            <span style="font-size:1.6rem;">🎅</span>
-            <span>Listen to Santa's clue and tap the matching gift!</span>
+          <div class="toy-basket-box" style="background:#FFF4DC;">
+            <span style="font-size:1.5rem;">🔊</span>
+            <span>Listen to the gift word and tap the picture!</span>
           </div>
           <div class="pet-friends-row" id="santaChoiceRow"></div>
         </div>
@@ -2942,32 +3690,100 @@
             card.classList.add('happy');
             const badge = document.createElement('div');
             badge.className = 'heart-burst';
-            badge.textContent = '🎄';
+            badge.textContent = '🎁';
             card.appendChild(badge);
 
             playAnimalSound(target.id);
             setTimeout(() => playCorrectChime(), 260);
-            document.getElementById('helperFeedback').textContent = `🎅 ${target.sentence}`;
+            document.getElementById('helperFeedback').textContent = `🐻 ${target.word}!`;
 
             setTimeout(() => {
-              speakText(target.sentence, () => {
+              speakText(target.word, () => {
                 setTimeout(() => {
                   currentQIndex++;
                   document.getElementById('helperFeedback').textContent = '';
                   if (currentQIndex < questionQueue.length) {
-                    renderSantaClueMatch();
+                    renderSantaGiftWordMatch();
                   } else {
                     recordStageCompleted(currentBookId, 2);
                     playStageFanfare();
                     setTimeout(() => startStage(3), 700);
                   }
-                }, 600);
+                }, 500);
               });
-            }, 400);
+            }, 350);
           } else {
-            card.classList.add('wrong');
+            card.classList.add('dimmed-hint');
             playGentleBoop();
-            setTimeout(() => card.classList.remove('wrong'), 420);
+            speakText(target.word);
+          }
+        };
+
+        row.appendChild(card);
+      });
+
+      setTimeout(() => speakText(currentPromptSpeech), 250);
+    }
+
+    /* ---------- Stage 3 (Dear Santa): Direct Visual Clue Picture Match ---------- */
+    function renderSantaCluePicMatch() {
+      isLocked = false;
+      updateStars(currentQIndex, questionQueue.length);
+
+      const target = questionQueue[currentQIndex];
+      currentPromptSpeech = target.clue;
+
+      const distractors = shuffle(SANTA_ITEMS.filter(i => i.id !== target.id)).slice(0, 2);
+      const options = shuffle([target, ...distractors]);
+
+      const container = document.getElementById('stageContent');
+      container.innerHTML = `
+        <div class="playdate-arena">
+          <div class="toy-basket-box" style="background:#FDE4E1;">
+            ${getIllustrationSVG(target.id, 46)}
+            <span>Listen and tap the matching feeling picture!</span>
+          </div>
+          <div class="pet-friends-row" id="santaCluePicRow"></div>
+        </div>
+      `;
+
+      const row = document.getElementById('santaCluePicRow');
+      options.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'pet-friend-card';
+        card.innerHTML = getSantaClueSVG(item.id, 96);
+
+        card.onclick = () => {
+          if (isLocked) return;
+          if (item.id === target.id) {
+            isLocked = true;
+            card.classList.add('happy');
+            const badge = document.createElement('div');
+            badge.className = 'heart-burst';
+            badge.textContent = '⭐';
+            card.appendChild(badge);
+
+            playCorrectChime();
+            document.getElementById('helperFeedback').textContent = `🐻 ${target.clue}`;
+
+            setTimeout(() => {
+              speakText(target.clue, () => {
+                setTimeout(() => {
+                  currentQIndex++;
+                  document.getElementById('helperFeedback').textContent = '';
+                  if (currentQIndex < questionQueue.length) {
+                    renderSantaCluePicMatch();
+                  } else {
+                    recordStageCompleted(currentBookId, 3);
+                    playStageFanfare();
+                    setTimeout(() => startStage(4), 700);
+                  }
+                }, 500);
+              });
+            }, 350);
+          } else {
+            card.classList.add('dimmed-hint');
+            playGentleBoop();
             speakText(target.clue);
           }
         };
@@ -2978,93 +3794,7 @@
       setTimeout(() => speakText(currentPromptSpeech), 250);
     }
 
-    /* ---------- 共用：句子小火車 Word Train ---------- */
-    function renderWordTrain(expectedWords, itemPool, nextStageNum) {
-      isLocked = false;
-      updateStars(currentQIndex, questionQueue.length);
-      const target = questionQueue[currentQIndex];
-      currentPromptSpeech = target.sentence;
-      trainProgress = [];
-
-      const shuffledTiles = shuffle(expectedWords);
-      const slotsHtml = expectedWords.map((_, i) => `<div class="train-slot" id="slot${i}">?</div>`).join('');
-
-      let endingHtml = '';
-      if (currentBookId === 'animal-babies') {
-        const animalIcons = Array(target.count).fill(0).map(() => getIllustrationSVG(target.id, 38)).join('');
-        endingHtml = `
-          <span>${target.count}</span>
-          <span style="display:inline-flex;align-items:center;gap:2px;">${animalIcons}</span>
-          <span>${target.word}.</span>
-        `;
-      } else {
-        endingHtml = `
-          <span>${target.article}</span>
-          ${getIllustrationSVG(target.id, 42)}
-          <span>${target.word}.</span>
-        `;
-      }
-
-      const container = document.getElementById('stageContent');
-      container.innerHTML = `
-        <div class="train-track" id="trainTrack">
-          ${slotsHtml}
-          <div class="train-ending">${endingHtml}</div>
-        </div>
-        <div class="word-bank" id="wordBank"></div>
-      `;
-
-      const bank = document.getElementById('wordBank');
-      shuffledTiles.forEach(word => {
-        const tile = document.createElement('button');
-        tile.className = 'word-tile';
-        tile.textContent = word;
-        tile.onclick = () => {
-          if (isLocked) return;
-          const nextNeeded = expectedWords[trainProgress.length];
-          if (word === nextNeeded) {
-            const slotEl = document.getElementById(`slot${trainProgress.length}`);
-            slotEl.textContent = word;
-            slotEl.classList.add('filled');
-            tile.classList.add('used');
-            trainProgress.push(word);
-
-            if (trainProgress.length < expectedWords.length) {
-              speakText(word);
-            } else {
-              isLocked = true;
-              playCorrectChime();
-              document.getElementById('helperFeedback').textContent = `🐻 ${target.sentence}`;
-              setTimeout(() => {
-                speakText(target.sentence, () => {
-                  setTimeout(() => {
-                    currentQIndex++;
-                    document.getElementById('helperFeedback').textContent = '';
-                    if (currentQIndex < questionQueue.length) {
-                      renderWordTrain(expectedWords, itemPool, nextStageNum);
-                    } else {
-                      recordStageCompleted(currentBookId, currentStage);
-                      playStageFanfare();
-                      setTimeout(() => startStage(nextStageNum), 650);
-                    }
-                  }, 550);
-                });
-              }, 350);
-            }
-          } else {
-            tile.classList.add('wrong');
-            playGentleBoop();
-            setTimeout(() => tile.classList.remove('wrong'), 400);
-            speakText(nextNeeded);
-          }
-        };
-        bank.appendChild(tile);
-      });
-
-      setTimeout(() => speakText(currentPromptSpeech), 250);
-    }
-
-    /* ---------- 共用：泡泡派對 / 聖誕雪花球聽音辨物 ---------- */
+    /* ---------- Stage 4: Bubbles / Snow Globes (Final Stage -> Book Celebration) ---------- */
     function renderBubbleParty(itemPool, isChristmasTheme, nextStageNum) {
       clearBubbleTimer();
       isLocked = false;
@@ -3119,15 +3849,18 @@
                   } else {
                     recordStageCompleted(currentBookId, currentStage);
                     playStageFanfare();
-                    setTimeout(() => startStage(nextStageNum), 700);
+                    if (nextStageNum) {
+                      setTimeout(() => startStage(nextStageNum), 700);
+                    } else {
+                      renderBookCelebration();
+                    }
                   }
-                }, 550);
+                }, 500);
               });
-            }, 320);
+            }, 300);
           } else {
-            bubble.classList.add('wobble-wrong');
+            bubble.classList.add('dimmed-hint');
             playGentleBoop();
-            setTimeout(() => bubble.classList.remove('wobble-wrong'), 420);
             speakText(target.sentence);
           }
         };
@@ -3151,202 +3884,13 @@
       setTimeout(() => speakText(currentPromptSpeech), 250);
     }
 
-    /* ---------- 共用：小熊回音跟讀機 Echo Mic ---------- */
-    let mediaRecorder = null;
-    let recordedChunks = [];
-    let recordedAudioUrl = null;
-    let recordingTimeout = null;
-    let volumeAnimFrame = null;
-    let activeMicStream = null;
-    let isRecordingNow = false;
-
-    function stopEchoRecording(silentAbort = false) {
-      if (recordingTimeout) {
-        clearTimeout(recordingTimeout);
-        recordingTimeout = null;
-      }
-      if (volumeAnimFrame) {
-        cancelAnimationFrame(volumeAnimFrame);
-        volumeAnimFrame = null;
-      }
-      if (mediaRecorder && mediaRecorder.state !== 'inactive') {
-        try {
-          if (silentAbort) mediaRecorder.onstop = null;
-          mediaRecorder.stop();
-        } catch (e) {}
-      }
-      if (activeMicStream) {
-        activeMicStream.getTracks().forEach(t => t.stop());
-        activeMicStream = null;
-      }
-      isRecordingNow = false;
-      for (let i = 0; i < 9; i++) {
-        const bar = document.getElementById(`vbar${i}`);
-        if (bar) bar.style.height = '8px';
-      }
-    }
-
-    function renderEchoReadAloud(stageNumberToRecord) {
-      stopEchoRecording(true);
-      isLocked = false;
-      recordedAudioUrl = null;
-      updateStars(currentQIndex, questionQueue.length);
-
-      const target = questionQueue[currentQIndex];
-      currentPromptSpeech = target.sentence;
-
-      const visualHtml = target.count
-        ? renderAnimalCluster(target, 64)
-        : getIllustrationSVG(target.id, 84);
-
-      const container = document.getElementById('stageContent');
-      container.innerHTML = `
-        <div class="echo-studio-box">
-          <div class="echo-visual-stage">
-            ${visualHtml}
-            <div class="echo-sentence-pill">
-              <span>${target.sentence}</span>
-            </div>
-            <div class="volume-meter-wrap" title="Sound waves dance when you speak!">
-              ${Array.from({ length: 9 }, (_, i) => `<span class="vol-bar" id="vbar${i}"></span>`).join('')}
-            </div>
-          </div>
-
-          <div class="echo-controls-row">
-            <button class="mic-record-btn" id="micRecordBtn">
-              <span id="micBtnIcon">🎤</span>
-              <span id="micBtnLabel">Tap to Speak (4s)</span>
-            </button>
-            <button class="soft-btn honey hidden" id="echoCompareBtn">🎧 Teacher + My Echo</button>
-            <button class="soft-btn sage hidden" id="echoNextBtn">⭐ Great Job! Next</button>
-          </div>
-        </div>
-      `;
-
-      const micBtn = document.getElementById('micRecordBtn');
-      const micLabel = document.getElementById('micBtnLabel');
-      const compareBtn = document.getElementById('echoCompareBtn');
-      const nextBtn = document.getElementById('echoNextBtn');
-
-      function playTeacherThenKidEcho() {
-        if (!recordedAudioUrl) return;
-        document.getElementById('helperFeedback').textContent = '👩‍🏫 Listen to Teacher first...';
-        speakText(target.sentence, () => {
-          setTimeout(() => {
-            document.getElementById('helperFeedback').textContent = '👧 Now listen to your voice!';
-            const kidAudio = new Audio(recordedAudioUrl);
-            kidAudio.onended = () => {
-              document.getElementById('helperFeedback').textContent = '🐻 Awesome reading! Try again or tap "⭐ Great Job! Next"!';
-            };
-            kidAudio.play().catch(() => {});
-          }, 300);
-        });
-      }
-
-      compareBtn.onclick = playTeacherThenKidEcho;
-
-      nextBtn.onclick = () => {
-        if (isLocked) return;
-        isLocked = true;
-        playCorrectChime();
-        currentQIndex++;
-        document.getElementById('helperFeedback').textContent = '';
-        if (currentQIndex < questionQueue.length) {
-          renderEchoReadAloud(stageNumberToRecord);
-        } else {
-          recordStageCompleted(currentBookId, stageNumberToRecord);
-          playStageFanfare();
-          renderBookCelebration();
-        }
-      };
-
-      micBtn.onclick = async () => {
-        if (isRecordingNow) {
-          stopEchoRecording(false);
-          return;
-        }
-        stopAllSpeech();
-        unlockAudio();
-
-        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-          document.getElementById('helperFeedback').textContent = '💡 Mic unavailable here — say it aloud and tap "⭐ Great Job! Next"!';
-          nextBtn.classList.remove('hidden');
-          return;
-        }
-
-        try {
-          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-          activeMicStream = stream;
-          recordedChunks = [];
-          mediaRecorder = new MediaRecorder(stream);
-
-          if (audioCtx) {
-            const source = audioCtx.createMediaStreamSource(stream);
-            const analyser = audioCtx.createAnalyser();
-            analyser.fftSize = 64;
-            source.connect(analyser);
-            const dataArr = new Uint8Array(analyser.frequencyBinCount);
-
-            const animateBars = () => {
-              if (!isRecordingNow) return;
-              analyser.getByteFrequencyData(dataArr);
-              for (let i = 0; i < 9; i++) {
-                const val = dataArr[i + 1] || 0;
-                const h = Math.max(8, Math.min(34, Math.round((val / 255) * 36) + 6));
-                const bar = document.getElementById(`vbar${i}`);
-                if (bar) bar.style.height = `${h}px`;
-              }
-              volumeAnimFrame = requestAnimationFrame(animateBars);
-            };
-            isRecordingNow = true;
-            animateBars();
-          } else {
-            isRecordingNow = true;
-          }
-
-          micBtn.classList.add('recording');
-          micLabel.textContent = 'Listening... (Tap to stop)';
-          document.getElementById('helperFeedback').textContent = '🐻 Little Bear is listening carefully!';
-
-          mediaRecorder.ondataavailable = (e) => {
-            if (e.data && e.data.size > 0) recordedChunks.push(e.data);
-          };
-
-          mediaRecorder.onstop = () => {
-            micBtn.classList.remove('recording');
-            micLabel.textContent = '🎤 Record Again';
-            if (recordedChunks.length > 0) {
-              const blob = new Blob(recordedChunks, { type: mediaRecorder.mimeType || 'audio/mp4' });
-              if (recordedAudioUrl) URL.revokeObjectURL(recordedAudioUrl);
-              recordedAudioUrl = URL.createObjectURL(blob);
-              compareBtn.classList.remove('hidden');
-              nextBtn.classList.remove('hidden');
-              playTeacherThenKidEcho();
-            }
-          };
-
-          mediaRecorder.start();
-          recordingTimeout = setTimeout(() => {
-            if (isRecordingNow) stopEchoRecording(false);
-          }, 4500);
-        } catch (err) {
-          document.getElementById('helperFeedback').textContent = '⚠️ Allow Microphone in Safari, or read aloud and tap "⭐ Great Job! Next"!';
-          nextBtn.classList.remove('hidden');
-        }
-      };
-
-      setTimeout(() => speakText(currentPromptSpeech), 250);
-    }
-
-    /* ---------- 通關慶祝畫面 ---------- */
+    /* ---------- Book Completion Celebration ---------- */
     function renderBookCelebration() {
       clearBubbleTimer();
       updateStars(3, 3);
-      const meta = BOOKS_META[currentBookId];
+      const meta = BOOKS_DB[currentBookId];
+      const data = getProfileData();
       const items = currentBookId === 'dear-santa' ? SANTA_ITEMS : ANIMAL_ITEMS;
-      const summaryText = currentBookId === 'dear-santa'
-        ? 'You learned Sight Words: <b>So · he · wrapped · up</b> and Christmas words!'
-        : 'You learned Sight Words: <b>I · play · with</b> and numbers 1–5!';
 
       document.getElementById('promptTitle').textContent = `🎉 Hooray! You finished ${meta.title}!`;
       document.getElementById('replayBtn').classList.add('hidden');
@@ -3355,15 +3899,14 @@
       const container = document.getElementById('stageContent');
       container.innerHTML = `
         <div class="celebration-box">
-          <div style="font-size:1.35rem;font-weight:900;color:#D96B27;">🐻 You earned a Little Bear Sticker!</div>
-          <div class="celebration-animals" style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;letter-spacing:0;">
-            ${items.map(a => getIllustrationSVG(a.id, 58)).join('')}
+          <div style="margin-bottom:6px;">${renderLittleBearSVG(data.equipped, 92)}</div>
+          <div style="font-size:1.35rem;font-weight:900;color:#D96B27;">🐻 You earned the ${meta.stickerTitle} Sticker!</div>
+          <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0 16px;">
+            ${items.map(a => getIllustrationSVG(a.id, 54)).join('')}
           </div>
-          <p style="font-weight:700;color:var(--ink-soft);margin:0 0 18px;">
-            ${summaryText}
-          </p>
-          <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
             <button class="soft-btn honey" onclick="startStage(1)">🔄 Play Again</button>
+            <button class="soft-btn blush" onclick="openWardrobeModal()">👗 Bear Wardrobe</button>
             <button class="soft-btn sage" onclick="goHome()">📚 Bookshelf</button>
           </div>
         </div>
