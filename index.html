@@ -175,6 +175,171 @@
     .profile-pill-btn.kid-mode { background: #FFF3CD; }
     .profile-pill-btn.guest-mode { background: #E6F1FA; }
 
+    /* ================= Math Island Bookshelf, Section Picker & Finger Game ================= */
+    .math-bookshelf-wrap {
+      background: linear-gradient(180deg, #EBF8EE 0%, #D7EFE0 100%);
+      border: var(--border-soft);
+      border-radius: 30px;
+      padding: 22px 20px 0;
+      box-shadow: var(--shadow-paper);
+    }
+
+    .math-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: #FFFDF9;
+      border: 2.5px solid #4A3C31;
+      border-radius: 24px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 0 #4A3C31;
+    }
+
+    .math-book-card {
+      background: #FFFDF9;
+      border: var(--border-soft);
+      border-radius: 12px 22px 22px 12px;
+      padding: 14px 14px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      box-shadow: -5px 0 0 #73B283, 0 8px 14px rgba(74, 60, 49, 0.14);
+    }
+
+    .math-cover-art {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border: 2.5px solid #4A3C31;
+      border-radius: 14px;
+      background: linear-gradient(160deg, #FFFDF8 0%, #FFEAD2 60%, #FFD6A5 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      margin-bottom: 10px;
+      position: relative;
+    }
+
+    .math-step-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: var(--coral);
+      color: #fff;
+      border: 2px solid #4A3C31;
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 0.76rem;
+      font-weight: 900;
+    }
+
+    .section-picker-panel {
+      background: #FFFDF9;
+      border: var(--border-soft);
+      border-radius: 28px;
+      padding: 20px;
+      box-shadow: var(--shadow-paper);
+    }
+
+    .section-list-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .section-tile-btn {
+      background: #FFFDF8;
+      border: 2.5px solid #4A3C31;
+      border-radius: 22px;
+      padding: 16px 14px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--ink);
+      box-shadow: 0 5px 0 #4A3C31;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: transform 0.12s ease;
+    }
+
+    .section-tile-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #4A3C31;
+    }
+
+    .section-tile-btn.playable {
+      background: linear-gradient(180deg, #FFFDF7 0%, #FFF3CD 100%);
+    }
+
+    .section-tile-btn.locked-sec {
+      background: #F6F1E7;
+      opacity: 0.85;
+    }
+
+    .finger-display-stage {
+      background: linear-gradient(180deg, #F0F9FF 0%, #FFF9EB 100%);
+      border: 2.5px solid #4A3C31;
+      border-radius: 26px;
+      padding: 18px 14px;
+      max-width: 680px;
+      margin: 0 auto 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hands-pair-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .finger-choice-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .finger-num-card {
+      background: #FFFDF9;
+      border: var(--border-soft);
+      border-radius: 22px;
+      padding: 14px 10px;
+      font-family: inherit;
+      font-size: 1.9rem;
+      font-weight: 900;
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: 0 5px 0 #4A3C31;
+      transition: transform 0.12s ease, background-color 0.2s ease;
+    }
+
+    .finger-num-card:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #4A3C31;
+    }
+
+    .finger-num-card.correct-pick {
+      background: #C7EED1;
+      animation: popWin 0.45s ease;
+    }
+
+    .finger-num-card.wrong-pick {
+      opacity: 0.38;
+    }
+
     /* ================= Sky Island Selection Hub ================= */
     .sky-hub-stage {
       position: relative;
@@ -713,7 +878,7 @@
       border-radius: 0 0 26px 26px;
     }
 
-    /* ================= Math & Chinese Island Stations ================= */
+    /* ================= Chinese Island Station ================= */
     .station-card-panel {
       background: linear-gradient(135deg, #FFFDF8 0%, #F7ECDA 100%);
       border: var(--border-soft);
@@ -721,10 +886,6 @@
       box-shadow: var(--shadow-paper);
       padding: 26px 22px;
       text-align: center;
-    }
-
-    .station-card-panel.math-theme {
-      background: linear-gradient(135deg, #FFFDF7 0%, #E7F6EC 100%);
     }
 
     .station-card-panel.chinese-theme {
@@ -1649,7 +1810,7 @@
       </div>
     </section>
 
-    <!-- ================= 2A. English Island (Floating Bear + Wooden Bookshelf) ================= -->
+    <!-- ================= 2A. English Island ================= -->
     <section id="englishIslandView" class="hidden">
       <div class="reading-nook-banner">
         <div class="bear-companion" id="homeBearCompanion" onclick="onTapHomeBear()" title="Tap Little Bear to say hi!">
@@ -1687,18 +1848,73 @@
       </div>
     </section>
 
-    <!-- ================= 2B. Math Island View ================= -->
+    <!-- ================= 2B. Math Island Bookshelf View ================= -->
     <section id="mathIslandView" class="hidden">
-      <div class="station-card-panel math-theme">
-        <div style="margin-bottom:8px;" id="mathBearAvatar"></div>
-        <h1 style="margin:0 0 6px;font-size:1.7rem;font-weight:900;">Math Island</h1>
-        <p style="margin:0 0 18px;font-size:0.96rem;font-weight:700;color:var(--ink-soft);">
-          Ready for counting chips, bundles of ten, and number games!
-        </p>
-        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-          <button class="soft-btn honey" onclick="openWardrobeModal()">👗 Bear Wardrobe</button>
-          <button class="soft-btn sage" onclick="openStickerBookModal()">📒 Sticker Book</button>
-          <button class="soft-btn sky" onclick="openIslandHub()">🎈 Switch Island</button>
+      <div class="math-header-bar">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div id="mathBearAvatar" onclick="onTapHomeBear()" style="cursor:pointer;"></div>
+          <div>
+            <h1 style="margin:0 0 2px;font-size:1.55rem;font-weight:900;">Math Island</h1>
+            <p style="margin:0;font-size:0.9rem;font-weight:700;color:var(--ink-soft);">Tap a math book to choose a section!</p>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <div class="star-bank-pill" style="padding:6px 14px;" onclick="openWardrobeModal()">
+            <div class="count-num" style="font-size:1.1rem;" id="mathStarDisplay">⭐ 0</div>
+            <div class="count-label">Stars</div>
+          </div>
+          <button class="soft-btn mini honey" onclick="openWardrobeModal()">👗 Wardrobe</button>
+          <button class="soft-btn mini sage" onclick="openStickerBookModal()">📒 Stickers</button>
+          <button class="soft-btn mini sky" onclick="openIslandHub()">🎈 Islands</button>
+        </div>
+      </div>
+
+      <div class="math-bookshelf-wrap">
+        <div class="book-grid" id="mathBookGrid"></div>
+        <div class="wood-plank"></div>
+      </div>
+    </section>
+
+    <!-- ================= 2B-2. Math Book Section Picker View ================= -->
+    <section id="mathSectionView" class="hidden">
+      <div class="section-picker-panel">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+          <div>
+            <span class="series-ribbon" style="background:#E6F6EA;" id="mathSelectedSeriesBadge">PlayFACTO Monthly</span>
+            <h2 style="margin:2px 0 2px;font-size:1.5rem;font-weight:900;" id="mathSelectedBookTitle">STEP 01 · Numbers up to 20</h2>
+            <p style="margin:0;font-size:0.9rem;font-weight:700;color:var(--ink-soft);" id="mathSelectedBookDesc">Pick a section to start playing!</p>
+          </div>
+          <button class="soft-btn mini" onclick="openMathBookshelf()">📚 All Math Books</button>
+        </div>
+        <div class="section-list-grid" id="mathSectionGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= 2B-3. Math Interactive Game View ================= -->
+    <section id="mathGameView" class="hidden">
+      <div class="open-book-spread">
+        <div>
+          <div class="stage-nav-bar">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="stage-dot-btn active" id="mathGameSectionBadge">02 How Many Fingers?</button>
+              <button class="stage-dot-btn" onclick="openMathSections(currentMathBookId)">📑 Sections</button>
+            </div>
+            <div class="stars-bar" id="mathRoundProgress">1 / 5</div>
+          </div>
+
+          <div class="prompt-area">
+            <h2 class="prompt-title" id="mathPromptTitle">How many fingers do you see?</h2>
+            <button class="speaker-btn" onclick="speakMathPrompt()">
+              <span>🔊</span>
+              <span>Listen Again</span>
+            </button>
+          </div>
+
+          <div id="mathGameStageContent"></div>
+        </div>
+
+        <div class="bear-footer-cheer">
+          <span id="mathHelperFeedback" style="font-weight:800;font-size:1.1rem;color:#5C3D2E;"></span>
         </div>
       </div>
     </section>
@@ -1752,27 +1968,23 @@
     <span>Talk to Bear</span>
   </button>
 
-  <!-- ================= Bear Wardrobe Modal (24 Dress-Up Items) ================= -->
+  <!-- ================= Bear Wardrobe Modal ================= -->
   <div id="wardrobeModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeWardrobeModal()">
     <div class="modal-card">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
         <h3 style="margin:0;">👗 Little Bear's Wardrobe</h3>
         <span class="status-pill" style="margin:0;background:#FFF3CD;" id="wardrobeStarPill">⭐ 0 Stars</span>
       </div>
-
       <div style="display:flex;justify-content:center;background:#FFF7E4;border:2.5px solid #4A3C31;border-radius:22px;padding:10px;margin-bottom:12px;">
         <div id="wardrobeBearPreview"></div>
       </div>
-
       <div class="wardrobe-tabs" id="wardrobeTabs">
         <button class="w-tab-btn active" onclick="switchWardrobeTab('hat', this)">🎩 Hats</button>
         <button class="w-tab-btn" onclick="switchWardrobeTab('glasses', this)">👓 Glasses</button>
         <button class="w-tab-btn" onclick="switchWardrobeTab('outfit', this)">🧣 Outfits</button>
         <button class="w-tab-btn" onclick="switchWardrobeTab('prop', this)">🪄 Props</button>
       </div>
-
       <div class="wardrobe-grid" id="wardrobeGrid"></div>
-
       <div style="margin-top:16px;">
         <button class="soft-btn sage" style="width:100%;" onclick="closeWardrobeModal()">Done</button>
       </div>
@@ -1800,7 +2012,6 @@
       <p style="margin:0 0 12px;font-size:0.9rem;color:var(--ink-soft);font-weight:700;">
         Want to try saying an English sentence? Listen to Teacher, then record your voice!
       </p>
-
       <div style="background:#FFF7E4;border:2.5px solid #4A3C31;border-radius:20px;padding:12px;margin-bottom:12px;">
         <div id="echoPromptVisual" style="margin-bottom:6px;"></div>
         <div id="echoPromptText" style="font-size:1.22rem;font-weight:900;margin-bottom:8px;">I play with 5 kittens.</div>
@@ -1809,29 +2020,18 @@
           <button class="soft-btn mini honey" onclick="pickNextEchoSentence()">🔀 Another Sentence</button>
         </div>
       </div>
-
       <div class="volume-meter-wrap">
-        <span class="vol-bar" id="vbar0"></span>
-        <span class="vol-bar" id="vbar1"></span>
-        <span class="vol-bar" id="vbar2"></span>
-        <span class="vol-bar" id="vbar3"></span>
-        <span class="vol-bar" id="vbar4"></span>
-        <span class="vol-bar" id="vbar5"></span>
-        <span class="vol-bar" id="vbar6"></span>
-        <span class="vol-bar" id="vbar7"></span>
-        <span class="vol-bar" id="vbar8"></span>
+        <span class="vol-bar" id="vbar0"></span><span class="vol-bar" id="vbar1"></span><span class="vol-bar" id="vbar2"></span>
+        <span class="vol-bar" id="vbar3"></span><span class="vol-bar" id="vbar4"></span><span class="vol-bar" id="vbar5"></span>
+        <span class="vol-bar" id="vbar6"></span><span class="vol-bar" id="vbar7"></span><span class="vol-bar" id="vbar8"></span>
       </div>
-
       <div id="echoModalStatus" style="font-weight:800;font-size:0.95rem;color:#5C3D2E;min-height:24px;margin:8px 0;"></div>
-
       <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
         <button class="mic-record-btn" id="modalMicBtn" onclick="toggleSafeRecording()">
-          <span id="modalMicIcon">🎤</span>
-          <span id="modalMicLabel">Tap to Speak</span>
+          <span id="modalMicIcon">🎤</span><span id="modalMicLabel">Tap to Speak</span>
         </button>
         <button class="soft-btn honey hidden" id="modalPlaybackBtn" onclick="playSafeKidRecording()">🎧 Hear My Echo</button>
       </div>
-
       <div style="margin-top:16px;">
         <button class="soft-btn sage" style="width:100%;" onclick="closeEchoMicModal()">Close</button>
       </div>
@@ -1842,7 +2042,6 @@
   <div id="profileModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeProfileModal()">
     <div class="modal-card">
       <h3>👨‍👩‍👧 Switch Reader Profile</h3>
-
       <div id="profileCardKid" class="profile-choice-card active-profile" onclick="selectProfile('kid')">
         <div>
           <div style="font-weight:900;font-size:1.12rem;">👧 My Progress</div>
@@ -1850,7 +2049,6 @@
         </div>
         <span id="kidCheckIcon" style="font-size:1.3rem;">✅</span>
       </div>
-
       <div id="profileCardGuest" class="profile-choice-card" onclick="selectProfile('guest')">
         <div>
           <div style="font-weight:900;font-size:1.12rem;">🎈 Guest Play Mode</div>
@@ -1858,7 +2056,6 @@
         </div>
         <span id="guestCheckIcon" style="font-size:1.3rem;"></span>
       </div>
-
       <div style="border-top:2px dashed rgba(74,60,49,0.2);padding-top:14px;margin-top:12px;">
         <div class="control-group" style="margin-bottom:10px;">
           <label for="pinInput">🔒 Optional 4-digit Parent Lock (to switch back):</label>
@@ -1869,7 +2066,6 @@
           <button class="soft-btn mini" onclick="resetCurrentProfileProgress()">🗑️ Reset Progress</button>
         </div>
       </div>
-
       <div style="text-align:right;margin-top:16px;">
         <button class="soft-btn sage" style="width:100%;" onclick="closeProfileModal()">Done</button>
       </div>
@@ -1881,7 +2077,6 @@
     <div class="modal-card">
       <h3>🎙️ Choose Your Teacher Voice</h3>
       <div class="status-pill" id="engineStatusPill">🎵 Current Teacher: Ms. Ana</div>
-
       <div class="control-group">
         <label for="teacherSelect">Select Teacher (tap to preview):</label>
         <select id="teacherSelect" onchange="onTeacherChanged()">
@@ -1889,17 +2084,14 @@
           <option value="jenny">🌸 Ms. Jenny (Warm &amp; Gentle)</option>
         </select>
       </div>
-
       <div class="control-group">
         <label for="rateRange">Voice Speed: <span id="rateVal">1.00</span>x</label>
         <input type="range" id="rateRange" min="0.80" max="1.20" step="0.05" value="1.00" oninput="updateRateLabel(this.value)" onchange="saveVoicePrefs()">
       </div>
-
       <div style="display:flex;gap:10px;justify-content:space-between;margin-top:16px;">
         <button class="soft-btn sky" style="flex:1;" onclick="testTeacherVoice()">🔊 Preview Voice</button>
         <button class="soft-btn sage" onclick="closeVoiceModal()">Done</button>
       </div>
-
       <div class="tip-note">
         ✅ Using local studio MP3 voices (<code>audio/ana/</code> &amp; <code>audio/jenny/</code>).
       </div>
@@ -2006,36 +2198,24 @@
 
     const WARDROBE_CATALOG = {
       hat: [
-        { id: 'none',     name: 'None',        cost: 0 },
-        { id: 'crown',    name: 'Gold Crown',  cost: 3 },
-        { id: 'santa',    name: 'Santa Hat',   cost: 4 },
-        { id: 'bow',      name: 'Pink Bow',    cost: 4 },
-        { id: 'bunny',    name: 'Bunny Ears',  cost: 6 },
-        { id: 'wizard',   name: 'Star Hat',    cost: 8 }
+        { id: 'none', name: 'None', cost: 0 }, { id: 'crown', name: 'Gold Crown', cost: 3 },
+        { id: 'santa', name: 'Santa Hat', cost: 4 }, { id: 'bow', name: 'Pink Bow', cost: 4 },
+        { id: 'bunny', name: 'Bunny Ears', cost: 6 }, { id: 'wizard', name: 'Star Hat', cost: 8 }
       ],
       glasses: [
-        { id: 'none',     name: 'None',        cost: 0 },
-        { id: 'round',    name: 'Bookworm',    cost: 3 },
-        { id: 'heart',    name: 'Heart Shades',cost: 5 },
-        { id: 'star',     name: 'Star Shades', cost: 6 },
-        { id: 'blush',    name: 'Sparkle Cheek',cost: 4 },
-        { id: 'monocle',  name: 'Detective',   cost: 7 }
+        { id: 'none', name: 'None', cost: 0 }, { id: 'round', name: 'Bookworm', cost: 3 },
+        { id: 'heart', name: 'Heart Shades', cost: 5 }, { id: 'star', name: 'Star Shades', cost: 6 },
+        { id: 'blush', name: 'Sparkle Cheek', cost: 4 }, { id: 'monocle', name: 'Detective', cost: 7 }
       ],
       outfit: [
-        { id: 'book',     name: 'Storybook',   cost: 0 },
-        { id: 'scarf',    name: 'Cozy Scarf',  cost: 3 },
-        { id: 'sailor',   name: 'Sailor Tie',  cost: 5 },
-        { id: 'cape',     name: 'Pink Cape',   cost: 6 },
-        { id: 'doctor',   name: 'Dr. Coat',    cost: 8 },
-        { id: 'apron',    name: 'Baker Apron', cost: 8 }
+        { id: 'book', name: 'Storybook', cost: 0 }, { id: 'scarf', name: 'Cozy Scarf', cost: 3 },
+        { id: 'sailor', name: 'Sailor Tie', cost: 5 }, { id: 'cape', name: 'Pink Cape', cost: 6 },
+        { id: 'doctor', name: 'Dr. Coat', cost: 8 }, { id: 'apron', name: 'Baker Apron', cost: 8 }
       ],
       prop: [
-        { id: 'none',     name: 'None',        cost: 0 },
-        { id: 'wand',     name: 'Star Wand',   cost: 4 },
-        { id: 'balloon',  name: 'Balloon',     cost: 4 },
-        { id: 'flower',   name: 'Tulip',       cost: 5 },
-        { id: 'icecream', name: 'Ice Cream',   cost: 6 },
-        { id: 'brush',    name: 'Paintbrush',  cost: 7 }
+        { id: 'none', name: 'None', cost: 0 }, { id: 'wand', name: 'Star Wand', cost: 4 },
+        { id: 'balloon', name: 'Balloon', cost: 4 }, { id: 'flower', name: 'Tulip', cost: 5 },
+        { id: 'icecream', name: 'Ice Cream', cost: 6 }, { id: 'brush', name: 'Paintbrush', cost: 7 }
       ]
     };
 
@@ -2061,15 +2241,9 @@
     function getProfileData() {
       try {
         const raw = localStorage.getItem(getStorageKey());
-        if (!raw) {
-          const init = getDefaultProfileState();
-          saveProfileData(init);
-          return init;
-        }
+        if (!raw) { const init = getDefaultProfileState(); saveProfileData(init); return init; }
         return Object.assign(getDefaultProfileState(), JSON.parse(raw));
-      } catch (e) {
-        return getDefaultProfileState();
-      }
+      } catch (e) { return getDefaultProfileState(); }
     }
 
     function saveProfileData(data) {
@@ -2085,10 +2259,7 @@
 
     function unlockSticker(stickerId) {
       const data = getProfileData();
-      if (!data.stickers.includes(stickerId)) {
-        data.stickers.push(stickerId);
-        saveProfileData(data);
-      }
+      if (!data.stickers.includes(stickerId)) { data.stickers.push(stickerId); saveProfileData(data); }
     }
 
     function recordStageCompleted(bookId, stageNum) {
@@ -2175,12 +2346,8 @@
     }
 
     function getFallbackIslandSVG(type) {
-      if (type === 'english') {
-        return `<svg viewBox="0 0 180 155" width="100%" height="100%" fill="none"><path d="M35 88 Q90 66 145 88 Q128 126 90 138 Q52 126 35 88 Z" fill="#C49A6C"/><ellipse cx="90" cy="86" rx="56" ry="18" fill="#8CD48A"/><rect x="64" y="54" width="52" height="32" rx="6" fill="#FFFDF9"/><path d="M90 54 L90 86" stroke="#D7B486" stroke-width="2.5"/></svg>`;
-      }
-      if (type === 'math') {
-        return `<svg viewBox="0 0 180 155" width="100%" height="100%" fill="none"><path d="M35 88 Q90 66 145 88 Q128 126 90 138 Q52 126 35 88 Z" fill="#C49A6C"/><ellipse cx="90" cy="86" rx="56" ry="18" fill="#9BD99B"/><rect x="58" y="58" width="24" height="24" rx="5" fill="#F6C556"/><rect x="88" y="48" width="24" height="34" rx="5" fill="#78B8E8"/><circle cx="122" cy="72" r="10" fill="#EE7B62"/></svg>`;
-      }
+      if (type === 'english') return `<svg viewBox="0 0 180 155" width="100%" height="100%" fill="none"><path d="M35 88 Q90 66 145 88 Q128 126 90 138 Q52 126 35 88 Z" fill="#C49A6C"/><ellipse cx="90" cy="86" rx="56" ry="18" fill="#8CD48A"/><rect x="64" y="54" width="52" height="32" rx="6" fill="#FFFDF9"/><path d="M90 54 L90 86" stroke="#D7B486" stroke-width="2.5"/></svg>`;
+      if (type === 'math') return `<svg viewBox="0 0 180 155" width="100%" height="100%" fill="none"><path d="M35 88 Q90 66 145 88 Q128 126 90 138 Q52 126 35 88 Z" fill="#C49A6C"/><ellipse cx="90" cy="86" rx="56" ry="18" fill="#9BD99B"/><rect x="58" y="58" width="24" height="24" rx="5" fill="#F6C556"/><rect x="88" y="48" width="24" height="34" rx="5" fill="#78B8E8"/><circle cx="122" cy="72" r="10" fill="#EE7B62"/></svg>`;
       return `<svg viewBox="0 0 180 155" width="100%" height="100%" fill="none"><path d="M35 88 Q90 66 145 88 Q128 126 90 138 Q52 126 35 88 Z" fill="#C49A6C"/><ellipse cx="90" cy="86" rx="56" ry="18" fill="#A4DEB0"/><path d="M62 84 L62 60 L90 45 L118 60 L118 84 Z" fill="#FFFDF9"/><path d="M55 62 L90 40 L125 62 Z" fill="#F394B8"/><circle cx="132" cy="64" r="9" fill="#EE7B62"/></svg>`;
     }
 
@@ -2201,28 +2368,19 @@
       else if (island === 'chinese') glider.style.left = '83%';
     }
 
-    function onTapBalloonBear() {
-      playCardFlipSound();
-      speakText('Hi sweetie! I play with 5 cute kittens!');
-    }
-
+    function onTapBalloonBear() { playCardFlipSound(); speakText('Hi sweetie! I play with 5 cute kittens!'); }
     function onTapHomeBear() {
       const box = document.getElementById('homeBearCompanion');
-      if (box) {
-        box.classList.remove('cheering');
-        void box.offsetWidth;
-        box.classList.add('cheering');
-      }
+      if (box) { box.classList.remove('cheering'); void box.offsetWidth; box.classList.add('cheering'); }
       playCardFlipSound();
-      const lines = [
-        'Hi sweetie! I play with 5 cute kittens!',
-        'So he wrapped up a snowman. Just right! Merry Christmas!'
-      ];
+      const lines = ['Hi sweetie! I play with 5 cute kittens!', 'So he wrapped up a snowman. Just right! Merry Christmas!'];
       speakText(lines[Math.floor(Math.random() * lines.length)]);
     }
 
     /* ================= 4. Navigation Between Island Hub & Individual Islands ================= */
     function hideAllMainViews() {
+      const ms = document.getElementById('mathSectionView'); if (ms) ms.classList.add('hidden');
+      const mg = document.getElementById('mathGameView'); if (mg) mg.classList.add('hidden');
       document.getElementById('islandHubView').classList.add('hidden');
       document.getElementById('englishIslandView').classList.add('hidden');
       document.getElementById('mathIslandView').classList.add('hidden');
@@ -2248,11 +2406,7 @@
       aimBalloonTo(island);
 
       const glider = document.getElementById('balloonGlider');
-      if (glider) {
-        glider.classList.remove('flying');
-        void glider.offsetWidth;
-        glider.classList.add('flying');
-      }
+      if (glider) { glider.classList.remove('flying'); void glider.offsetWidth; glider.classList.add('flying'); }
 
       setTimeout(() => {
         refreshAllViews();
@@ -2261,7 +2415,7 @@
         document.getElementById('backToIslandBtn').classList.add('hidden');
 
         if (island === 'english') document.getElementById('englishIslandView').classList.remove('hidden');
-        else if (island === 'math') document.getElementById('mathIslandView').classList.remove('hidden');
+        else if (island === 'math') openMathBookshelf();
         else if (island === 'chinese') document.getElementById('chineseIslandView').classList.remove('hidden');
       }, 420);
     }
@@ -2273,7 +2427,7 @@
       hideAllMainViews();
       document.getElementById('switchIslandBtn').classList.remove('hidden');
       document.getElementById('backToIslandBtn').classList.add('hidden');
-      if (currentIsland === 'math') document.getElementById('mathIslandView').classList.remove('hidden');
+      if (currentIsland === 'math') openMathBookshelf();
       else if (currentIsland === 'chinese') document.getElementById('chineseIslandView').classList.remove('hidden');
       else document.getElementById('englishIslandView').classList.remove('hidden');
     }
@@ -2287,11 +2441,7 @@
         btn.className = `bookmark-tab ${activeCategoryFilter === cat.id ? 'active' : ''}`;
         btn.dataset.filter = cat.id;
         btn.textContent = cat.label;
-        btn.onclick = () => {
-          activeCategoryFilter = cat.id;
-          renderCategoryTabs();
-          renderBookshelfGrid();
-        };
+        btn.onclick = () => { activeCategoryFilter = cat.id; renderCategoryTabs(); renderBookshelfGrid(); };
         container.appendChild(btn);
       });
     }
@@ -2339,7 +2489,6 @@
     function refreshAllViews() {
       const data = getProfileData();
       const isKid = activeProfile === 'kid';
-
       const pillBtn = document.getElementById('profileBtn');
       const badgeText = document.getElementById('profileBadgeText');
       if (isKid) {
@@ -2353,12 +2502,14 @@
       }
 
       document.getElementById('homeBearAvatar').innerHTML = renderLittleBearSVG(data.equipped, 92);
-      document.getElementById('mathBearAvatar').innerHTML = renderLittleBearSVG(data.equipped, 96);
+      document.getElementById('mathBearAvatar').innerHTML = renderLittleBearSVG(data.equipped, 76);
       document.getElementById('chineseBearAvatar').innerHTML = renderLittleBearSVG(data.equipped, 96);
       document.getElementById('gateBearAvatar').innerHTML = renderLittleBearSVG(data.equipped, 76);
       document.getElementById('starWalletDisplay').textContent = `⭐ ${data.stars || 0}`;
       document.getElementById('hubStarDisplay').textContent = `⭐ ${data.stars || 0}`;
       document.getElementById('stickerCountDisplay').textContent = `🐻 ${data.stickers.length}`;
+      const mathStarEl = document.getElementById('mathStarDisplay');
+      if (mathStarEl) mathStarEl.textContent = `⭐ ${data.stars || 0}`;
 
       renderIslandHubArtwork();
       renderCategoryTabs();
@@ -2392,12 +2543,10 @@
 
       const grid = document.getElementById('wardrobeGrid');
       grid.innerHTML = '';
-
       WARDROBE_CATALOG[currentWardrobeTab].forEach(item => {
         const key = `${currentWardrobeTab}:${item.id}`;
         const isUnlocked = data.unlockedItems.includes(key) || item.cost === 0;
         const isEquipped = data.equipped[currentWardrobeTab] === item.id;
-
         const card = document.createElement('div');
         card.className = `wardrobe-item-card ${isEquipped ? 'equipped' : isUnlocked ? 'owned' : 'locked'}`;
         card.innerHTML = `
@@ -2407,26 +2556,15 @@
             ${isEquipped ? 'Wearing ✓' : isUnlocked ? 'Wear' : `⭐ ${item.cost}`}
           </div>
         `;
-
         card.onclick = () => {
           const fresh = getProfileData();
           if (fresh.unlockedItems.includes(key) || item.cost === 0) {
-            fresh.equipped[currentWardrobeTab] = item.id;
-            saveProfileData(fresh);
-            playCardFlipSound();
-            renderWardrobeModal();
+            fresh.equipped[currentWardrobeTab] = item.id; saveProfileData(fresh); playCardFlipSound(); renderWardrobeModal();
           } else if (fresh.stars >= item.cost) {
-            fresh.stars -= item.cost;
-            fresh.unlockedItems.push(key);
-            fresh.equipped[currentWardrobeTab] = item.id;
-            saveProfileData(fresh);
-            playCorrectChime();
-            renderWardrobeModal();
-          } else {
-            playGentleBoop();
-          }
+            fresh.stars -= item.cost; fresh.unlockedItems.push(key); fresh.equipped[currentWardrobeTab] = item.id;
+            saveProfileData(fresh); playCorrectChime(); renderWardrobeModal();
+          } else { playGentleBoop(); }
         };
-
         grid.appendChild(card);
       });
     }
@@ -2435,12 +2573,10 @@
       const data = getProfileData();
       const grid = document.getElementById('stickerAlbumGrid');
       grid.innerHTML = '';
-
       const allStickers = [
         ...Object.values(BOOKS_DB).map(b => ({ id: b.id, title: b.stickerTitle, iconId: b.stickerIconId, audio: b.stickerAudio })),
         ...EXTRA_STICKERS
       ];
-
       allStickers.forEach(st => {
         const unlocked = data.stickers.includes(st.id);
         const slot = document.createElement('div');
@@ -2453,10 +2589,8 @@
         }
         grid.appendChild(slot);
       });
-
       document.getElementById('stickerBookModal').classList.remove('hidden');
     }
-
     function closeStickerBookModal() { document.getElementById('stickerBookModal').classList.add('hidden'); }
 
     /* ================= 7. Profile Switcher & Voice Modals ================= */
@@ -2470,9 +2604,7 @@
       document.getElementById('guestCheckIcon').textContent = activeProfile === 'guest' ? '✅' : '';
       document.getElementById('profileModal').classList.remove('hidden');
     }
-
     function closeProfileModal() { document.getElementById('profileModal').classList.add('hidden'); }
-
     function selectProfile(targetProfile) {
       if (targetProfile === activeProfile) return;
       if (targetProfile === 'kid' && parentPin) {
@@ -2481,52 +2613,36 @@
       }
       activeProfile = targetProfile;
       localStorage.setItem('story_active_profile', activeProfile);
-      refreshAllViews();
-      refreshStageDotsUI();
-      openProfileModal();
+      refreshAllViews(); refreshStageDotsUI(); openProfileModal();
     }
-
     function savePinSetting() {
       const val = document.getElementById('pinInput').value.trim();
       if (val && !/^\d{4}$/.test(val)) { alert('Please enter 4 digits (or leave blank to remove PIN).'); return; }
-      parentPin = val;
-      localStorage.setItem('story_parent_pin', parentPin);
+      parentPin = val; localStorage.setItem('story_parent_pin', parentPin);
       alert(parentPin ? 'Parent PIN saved!' : 'Parent PIN removed.');
     }
-
     function resetCurrentProfileProgress() {
       const label = activeProfile === 'kid' ? 'My Progress' : 'Guest Play';
       if (confirm(`Reset stars, wardrobe and stickers for ${label}?`)) {
-        localStorage.removeItem(getStorageKey());
-        refreshAllViews();
-        refreshStageDotsUI();
-        openProfileModal();
+        localStorage.removeItem(getStorageKey()); refreshAllViews(); refreshStageDotsUI(); openProfileModal();
       }
     }
 
     /* ================= 8. Sound Effects & Local MP3 Engine ================= */
-    let audioCtx = null;
-    let currentMp3Audio = null;
-
+    let audioCtx = null, currentMp3Audio = null;
     function unlockAudio() {
       try {
-        if (!audioCtx) {
-          const AudioContext = window.AudioContext || window.webkitAudioContext;
-          if (AudioContext) audioCtx = new AudioContext();
-        }
+        if (!audioCtx) { const AudioContext = window.AudioContext || window.webkitAudioContext; if (AudioContext) audioCtx = new AudioContext(); }
         if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
       } catch (e) {}
     }
 
     function playCorrectChime() {
-      unlockAudio();
-      if (!audioCtx) return;
+      unlockAudio(); if (!audioCtx) return;
       const now = audioCtx.currentTime;
       [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(freq, now + idx * 0.075);
+        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+        osc.type = 'triangle'; osc.frequency.setValueAtTime(freq, now + idx * 0.075);
         gain.gain.setValueAtTime(0.001, now + idx * 0.075);
         gain.gain.exponentialRampToValueAtTime(0.24, now + idx * 0.075 + 0.02);
         gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.075 + 0.36);
@@ -2536,145 +2652,77 @@
     }
 
     function playBubblePopSound() {
-      unlockAudio();
-      if (!audioCtx) return;
-      const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(340, now);
-      osc.frequency.exponentialRampToValueAtTime(980, now + 0.09);
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.exponentialRampToValueAtTime(0.28, now + 0.015);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
-      osc.connect(gain); gain.connect(audioCtx.destination);
-      osc.start(now); osc.stop(now + 0.12);
+      unlockAudio(); if (!audioCtx) return;
+      const now = audioCtx.currentTime, osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      osc.type = 'sine'; osc.frequency.setValueAtTime(340, now); osc.frequency.exponentialRampToValueAtTime(980, now + 0.09);
+      gain.gain.setValueAtTime(0.001, now); gain.gain.exponentialRampToValueAtTime(0.28, now + 0.015); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+      osc.connect(gain); gain.connect(audioCtx.destination); osc.start(now); osc.stop(now + 0.12);
     }
 
     function playPopSpawn(stepIndex) {
-      unlockAudio();
-      if (!audioCtx) return;
-      const now = audioCtx.currentTime;
-      const baseFreq = 360 + (stepIndex % 6) * 55;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(baseFreq, now);
-      osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.45, now + 0.12);
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.exponentialRampToValueAtTime(0.22, now + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
-      osc.connect(gain); gain.connect(audioCtx.destination);
-      osc.start(now); osc.stop(now + 0.16);
+      unlockAudio(); if (!audioCtx) return;
+      const now = audioCtx.currentTime, baseFreq = 360 + (stepIndex % 6) * 55;
+      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      osc.type = 'sine'; osc.frequency.setValueAtTime(baseFreq, now); osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.45, now + 0.12);
+      gain.gain.setValueAtTime(0.001, now); gain.gain.exponentialRampToValueAtTime(0.22, now + 0.02); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+      osc.connect(gain); gain.connect(audioCtx.destination); osc.start(now); osc.stop(now + 0.16);
     }
 
     function playCardFlipSound() {
-      unlockAudio();
-      if (!audioCtx) return;
-      const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(420, now);
-      osc.frequency.exponentialRampToValueAtTime(620, now + 0.08);
-      gain.gain.setValueAtTime(0.14, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
-      osc.connect(gain); gain.connect(audioCtx.destination);
-      osc.start(now); osc.stop(now + 0.1);
+      unlockAudio(); if (!audioCtx) return;
+      const now = audioCtx.currentTime, osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      osc.type = 'sine'; osc.frequency.setValueAtTime(420, now); osc.frequency.exponentialRampToValueAtTime(620, now + 0.08);
+      gain.gain.setValueAtTime(0.14, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+      osc.connect(gain); gain.connect(audioCtx.destination); osc.start(now); osc.stop(now + 0.1);
     }
 
     function playAnimalSound(animalId) {
-      unlockAudio();
-      if (!audioCtx) return;
-      const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
+      unlockAudio(); if (!audioCtx) return;
+      const now = audioCtx.currentTime, osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
       if (animalId === 'chick') {
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(1650, now);
-        osc.frequency.exponentialRampToValueAtTime(2100, now + 0.07);
-        osc.frequency.setValueAtTime(1750, now + 0.12);
-        osc.frequency.exponentialRampToValueAtTime(2200, now + 0.19);
-        gain.gain.setValueAtTime(0.18, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-        osc.connect(gain); gain.connect(audioCtx.destination);
-        osc.start(now); osc.stop(now + 0.23);
+        osc.type = 'sine'; osc.frequency.setValueAtTime(1650, now); osc.frequency.exponentialRampToValueAtTime(2100, now + 0.07);
+        osc.frequency.setValueAtTime(1750, now + 0.12); osc.frequency.exponentialRampToValueAtTime(2200, now + 0.19);
+        gain.gain.setValueAtTime(0.18, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        osc.connect(gain); gain.connect(audioCtx.destination); osc.start(now); osc.stop(now + 0.23);
       } else if (animalId === 'puppies') {
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(340, now);
-        osc.frequency.exponentialRampToValueAtTime(520, now + 0.06);
-        osc.frequency.exponentialRampToValueAtTime(260, now + 0.15);
-        gain.gain.setValueAtTime(0.24, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
-        osc.connect(gain); gain.connect(audioCtx.destination);
-        osc.start(now); osc.stop(now + 0.18);
+        osc.type = 'triangle'; osc.frequency.setValueAtTime(340, now); osc.frequency.exponentialRampToValueAtTime(520, now + 0.06); osc.frequency.exponentialRampToValueAtTime(260, now + 0.15);
+        gain.gain.setValueAtTime(0.24, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
+        osc.connect(gain); gain.connect(audioCtx.destination); osc.start(now); osc.stop(now + 0.18);
       } else if (animalId === 'kittens') {
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(620, now);
-        osc.frequency.exponentialRampToValueAtTime(880, now + 0.14);
-        osc.frequency.exponentialRampToValueAtTime(540, now + 0.34);
-        gain.gain.setValueAtTime(0.2, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
-        osc.connect(gain); gain.connect(audioCtx.destination);
-        osc.start(now); osc.stop(now + 0.38);
+        osc.type = 'sine'; osc.frequency.setValueAtTime(620, now); osc.frequency.exponentialRampToValueAtTime(880, now + 0.14); osc.frequency.exponentialRampToValueAtTime(540, now + 0.34);
+        gain.gain.setValueAtTime(0.2, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+        osc.connect(gain); gain.connect(audioCtx.destination); osc.start(now); osc.stop(now + 0.38);
       } else if (animalId === 'lambs') {
-        osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(420, now);
-        osc.frequency.linearRampToValueAtTime(390, now + 0.32);
-        gain.gain.setValueAtTime(0.12, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
-        osc.connect(gain); gain.connect(audioCtx.destination);
-        osc.start(now); osc.stop(now + 0.35);
+        osc.type = 'sawtooth'; osc.frequency.setValueAtTime(420, now); osc.frequency.linearRampToValueAtTime(390, now + 0.32);
+        gain.gain.setValueAtTime(0.12, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+        osc.connect(gain); gain.connect(audioCtx.destination); osc.start(now); osc.stop(now + 0.35);
       } else if (animalId === 'trumpet') {
-        osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(466.16, now);
-        osc.frequency.setValueAtTime(587.33, now + 0.12);
-        osc.frequency.setValueAtTime(698.46, now + 0.24);
-        gain.gain.setValueAtTime(0.18, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
-        osc.connect(gain); gain.connect(audioCtx.destination);
-        osc.start(now); osc.stop(now + 0.46);
+        osc.type = 'sawtooth'; osc.frequency.setValueAtTime(466.16, now); osc.frequency.setValueAtTime(587.33, now + 0.12); osc.frequency.setValueAtTime(698.46, now + 0.24);
+        gain.gain.setValueAtTime(0.18, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+        osc.connect(gain); gain.connect(audioCtx.destination); osc.start(now); osc.stop(now + 0.46);
       } else {
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(580, now);
-        osc.frequency.exponentialRampToValueAtTime(980, now + 0.16);
-        gain.gain.setValueAtTime(0.2, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
-        osc.connect(gain); gain.connect(audioCtx.destination);
-        osc.start(now); osc.stop(now + 0.2);
+        osc.type = 'sine'; osc.frequency.setValueAtTime(580, now); osc.frequency.exponentialRampToValueAtTime(980, now + 0.16);
+        gain.gain.setValueAtTime(0.2, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+        osc.connect(gain); gain.connect(audioCtx.destination); osc.start(now); osc.stop(now + 0.2);
       }
     }
 
     function playGentleBoop() {
-      unlockAudio();
-      if (!audioCtx) return;
-      const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(320, now);
-      osc.frequency.exponentialRampToValueAtTime(240, now + 0.22);
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.exponentialRampToValueAtTime(0.18, now + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
-      osc.connect(gain); gain.connect(audioCtx.destination);
-      osc.start(now); osc.stop(now + 0.25);
+      unlockAudio(); if (!audioCtx) return;
+      const now = audioCtx.currentTime, osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      osc.type = 'sine'; osc.frequency.setValueAtTime(320, now); osc.frequency.exponentialRampToValueAtTime(240, now + 0.22);
+      gain.gain.setValueAtTime(0.001, now); gain.gain.exponentialRampToValueAtTime(0.18, now + 0.02); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+      osc.connect(gain); gain.connect(audioCtx.destination); osc.start(now); osc.stop(now + 0.25);
     }
 
     function playStageFanfare() {
-      unlockAudio();
-      if (!audioCtx) return;
+      unlockAudio(); if (!audioCtx) return;
       const now = audioCtx.currentTime;
       [{ f: 523.25, t: 0, d: 0.14 }, { f: 659.25, t: 0.14, d: 0.14 }, { f: 783.99, t: 0.28, d: 0.14 }, { f: 1046.50, t: 0.44, d: 0.45 }].forEach(n => {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(n.f, now + n.t);
-        gain.gain.setValueAtTime(0.001, now + n.t);
-        gain.gain.exponentialRampToValueAtTime(0.25, now + n.t + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + n.t + n.d);
-        osc.connect(gain); gain.connect(audioCtx.destination);
-        osc.start(now + n.t); osc.stop(now + n.t + n.d + 0.02);
+        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+        osc.type = 'triangle'; osc.frequency.setValueAtTime(n.f, now + n.t);
+        gain.gain.setValueAtTime(0.001, now + n.t); gain.gain.exponentialRampToValueAtTime(0.25, now + n.t + 0.02); gain.gain.exponentialRampToValueAtTime(0.001, now + n.t + n.d);
+        osc.connect(gain); gain.connect(audioCtx.destination); osc.start(now + n.t); osc.stop(now + n.t + n.d + 0.02);
       });
     }
 
@@ -2683,8 +2731,7 @@
     const mp3Pool = new Map();
 
     const TEXT_TO_MP3_KEY = {
-      '1': '1', '2': '2', '3': '3', '4': '4', '5': '5',
-      'I': 'I', 'play': 'play', 'with': 'with',
+      '1': '1', '2': '2', '3': '3', '4': '4', '5': '5', 'I': 'I', 'play': 'play', 'with': 'with',
       'chick': 'chick', 'puppies': 'puppies', 'lambs': 'lambs', 'bunnies': 'bunnies', 'kittens': 'kittens',
       'I play with 1 chick.': 's_chick_1', 'I play with 2 puppies.': 's_puppies_2',
       'I play with 3 lambs.': 's_lambs_3', 'I play with 4 bunnies.': 's_bunnies_4',
@@ -2704,12 +2751,7 @@
     function preloadTeacherMp3s(teacher) {
       Object.values(TEXT_TO_MP3_KEY).forEach(k => {
         const path = `audio/${teacher}/${k}.mp3`;
-        if (!mp3Pool.has(path)) {
-          const a = new Audio(path);
-          a.preload = 'auto';
-          a.load();
-          mp3Pool.set(path, a);
-        }
+        if (!mp3Pool.has(path)) { const a = new Audio(path); a.preload = 'auto'; a.load(); mp3Pool.set(path, a); }
       });
     }
 
@@ -2724,21 +2766,17 @@
     }
 
     function speakText(text, onDone) {
-      unlockAudio();
-      stopAllSpeech();
+      unlockAudio(); stopAllSpeech();
       const key = TEXT_TO_MP3_KEY[String(text).trim()];
       if (!key) { if (onDone) onDone(); return; }
-
       const mp3Path = `audio/${selectedTeacher}/${key}.mp3`;
       const icon = document.getElementById('speakerIcon');
       if (icon) icon.classList.add('speaking-wave');
-
       let audio = mp3Pool.get(mp3Path);
       if (!audio || !audio.paused) audio = new Audio(mp3Path);
       else audio.currentTime = 0;
       audio.playbackRate = playbackRate;
       currentMp3Audio = audio;
-
       let retryCount = 0;
       const finish = () => { if (icon) icon.classList.remove('speaking-wave'); if (onDone) onDone(); };
       audio.onended = () => { updateVoiceStatus(`✅ Playing: ${mp3Path}`); finish(); };
@@ -2746,11 +2784,8 @@
         if (retryCount < 1) {
           retryCount++;
           const retryAudio = new Audio(`${mp3Path}?r=1`);
-          retryAudio.playbackRate = playbackRate;
-          currentMp3Audio = retryAudio;
-          retryAudio.onended = finish;
-          retryAudio.onerror = finish;
-          retryAudio.play().catch(finish);
+          retryAudio.playbackRate = playbackRate; currentMp3Audio = retryAudio;
+          retryAudio.onended = finish; retryAudio.onerror = finish; retryAudio.play().catch(finish);
         } else finish();
       };
       audio.play().catch(finish);
@@ -2856,7 +2891,6 @@
         const recorder = new MediaRecorder(stream);
         echoMediaRecorder = recorder;
         isEchoRecording = true;
-
         micBtn.classList.add('recording');
         micLabel.textContent = 'Listening... (Tap to stop)';
         statusEl.textContent = '🐻 Little Bear is listening...';
@@ -2894,7 +2928,7 @@
       }
     }
 
-    /* ================= 10. SVG Illustrations & Game Engine ================= */
+    /* ================= 10. SVG Illustrations & English Game Engine ================= */
     function getSantaClueSVG(id, sizePx = 88) {
       const svgs = {
         kite: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="52" r="34" fill="#FFF4DC" stroke="#4A3C31" stroke-width="2.8"/><polygon points="50,18 20,52 50,86 80,52" fill="#F6B977" stroke="#4A3C31" stroke-width="2.8" stroke-linejoin="round"/><line x1="50" y1="18" x2="50" y2="86" stroke="#4A3C31" stroke-width="2.2"/><line x1="20" y1="52" x2="80" y2="52" stroke="#4A3C31" stroke-width="2.2"/></svg>`,
@@ -3008,19 +3042,14 @@
     }
 
     function renderSurpriseQuestion() {
-      isLocked = false;
-      updateStars(currentQIndex, questionQueue.length);
-      const target = questionQueue[currentQIndex];
-      currentPromptSpeech = target.promptSpeech;
+      isLocked = false; updateStars(currentQIndex, questionQueue.length);
+      const target = questionQueue[currentQIndex]; currentPromptSpeech = target.promptSpeech;
       const options = shuffle([target, ...shuffle(target.pool.filter(i => i.id !== target.id)).slice(0, 2)]);
-
       const container = document.getElementById('stageContent');
       container.innerHTML = `<div class="playdate-arena"><div class="pet-friends-row" id="surpriseRow"></div></div>`;
       const row = document.getElementById('surpriseRow');
-
       options.forEach(item => {
-        const card = document.createElement('div');
-        card.className = 'pet-friend-card';
+        const card = document.createElement('div'); card.className = 'pet-friend-card';
         card.innerHTML = target.isCluster ? renderAnimalCluster(item, 68) : getIllustrationSVG(item.id, 94);
         card.onclick = () => {
           if (isLocked) return;
@@ -3085,9 +3114,7 @@
 
     function startStage(stage) {
       clearBubbleTimer(); currentStage = stage; currentQIndex = 0; isLocked = false;
-      document.getElementById('helperFeedback').textContent = '';
-      refreshStageDotsUI();
-
+      document.getElementById('helperFeedback').textContent = ''; refreshStageDotsUI();
       if (currentBookId === 'animal-babies') {
         if (stage === 1) { document.getElementById('promptTitle').textContent = 'Flip the cards and match the animal friends!'; document.getElementById('replayBtn').classList.add('hidden'); renderStage1Memory(ANIMAL_ITEMS, false, 2); }
         else if (stage === 2) { document.getElementById('promptTitle').textContent = 'Listen & tap the animal button to count!'; document.getElementById('replayBtn').classList.remove('hidden'); questionQueue = shuffle(ANIMAL_ITEMS).slice(0, 3); renderStage2TapAnimalCount(); }
@@ -3105,24 +3132,18 @@
       flippedCards = []; matchedPairs = 0; isLocked = false; updateStars(0, 3);
       const chosenThree = shuffle(itemPool).slice(0, 3);
       const deck = shuffle([...chosenThree, ...chosenThree]);
-      const grid = document.createElement('div');
-      grid.className = 'memory-grid';
-
+      const grid = document.createElement('div'); grid.className = 'memory-grid';
       deck.forEach(item => {
-        const card = document.createElement('div');
-        card.className = 'flip-card';
+        const card = document.createElement('div'); card.className = 'flip-card';
         const frontFace = isGiftWrap ? getGiftBoxSVG(item.boxColor, item.ribbonColor, 82) : '🐻';
         const frontBgStyle = isGiftWrap ? 'background: linear-gradient(135deg, #FFFDF8 0%, #F7ECDA 100%);' : '';
         card.innerHTML = `<div class="flip-inner"><div class="flip-front" style="${frontBgStyle}">${frontFace}</div><div class="flip-back">${getIllustrationSVG(item.id, 88)}</div></div>`;
-
         card.onclick = () => {
           if (isLocked || card.classList.contains('flipped') || card.classList.contains('matched')) return;
           playCardFlipSound(); card.classList.add('flipped'); speakText(item.word);
           flippedCards.push({ card, item });
-
           if (flippedCards.length === 2) {
-            isLocked = true;
-            const [first, second] = flippedCards;
+            isLocked = true; const [first, second] = flippedCards;
             if (first.item.id === second.item.id) {
               setTimeout(() => {
                 first.card.classList.add('matched'); second.card.classList.add('matched');
@@ -3155,7 +3176,6 @@
           </div>
         </div>
       `;
-
       const meadow = document.getElementById('grassMeadow');
       function refreshMeadow() {
         meadow.innerHTML = '';
@@ -3167,17 +3187,13 @@
           meadow.appendChild(wrap);
         });
       }
-
       document.getElementById('spawnAnimalBtn').onclick = () => {
         if (isLocked) return;
         if (spawnedAnimals.length >= 5) { playGentleBoop(); document.getElementById('helperFeedback').textContent = 'Up to 5 in this book! Tap "🔔 All Ready!" or "🔄 Reset".'; return; }
-        spawnedAnimals.push(target.id);
-        const countNow = spawnedAnimals.length;
+        spawnedAnimals.push(target.id); const countNow = spawnedAnimals.length;
         playPopSpawn(countNow); refreshMeadow(); speakText(String(countNow));
       };
-
       document.getElementById('resetBushBtn').onclick = () => { if (!isLocked) { spawnedAnimals = []; document.getElementById('helperFeedback').textContent = ''; refreshMeadow(); } };
-
       document.getElementById('checkCountBtn').onclick = () => {
         if (isLocked) return;
         if (spawnedAnimals.length === target.count) {
@@ -3202,11 +3218,9 @@
       isLocked = false; updateStars(currentQIndex, questionQueue.length);
       const target = questionQueue[currentQIndex]; currentPromptSpeech = target.sentence;
       const friends = shuffle([target, ...shuffle(ANIMAL_ITEMS.filter(i => i.id !== target.id)).slice(0, 2)]);
-
       const container = document.getElementById('stageContent');
       container.innerHTML = `<div class="playdate-arena"><div class="toy-basket-box"><span>Give the toy to the right friends (drag or tap):</span><div class="toy-token" id="draggableToy" draggable="true">${target.toy}</div></div><div class="pet-friends-row" id="petFriendsRow"></div></div>`;
       const row = document.getElementById('petFriendsRow');
-
       friends.forEach(item => {
         const card = document.createElement('div'); card.className = 'pet-friend-card'; card.innerHTML = renderAnimalCluster(item, 68);
         card.onclick = () => {
@@ -3236,11 +3250,9 @@
       isLocked = false; updateStars(currentQIndex, questionQueue.length);
       const target = questionQueue[currentQIndex]; currentPromptSpeech = target.word;
       const options = shuffle([target, ...shuffle(SANTA_ITEMS.filter(i => i.id !== target.id)).slice(0, 2)]);
-
       const container = document.getElementById('stageContent');
       container.innerHTML = `<div class="playdate-arena"><div class="toy-basket-box" style="background:#FFF4DC;"><span style="font-size:1.5rem;">🔊</span><span>Listen to the gift word and tap the picture!</span></div><div class="pet-friends-row" id="santaChoiceRow"></div></div>`;
       const row = document.getElementById('santaChoiceRow');
-
       options.forEach(item => {
         const card = document.createElement('div'); card.className = 'pet-friend-card'; card.innerHTML = getIllustrationSVG(item.id, 96);
         card.onclick = () => {
@@ -3268,11 +3280,9 @@
       isLocked = false; updateStars(currentQIndex, questionQueue.length);
       const target = questionQueue[currentQIndex]; currentPromptSpeech = target.clue;
       const options = shuffle([target, ...shuffle(SANTA_ITEMS.filter(i => i.id !== target.id)).slice(0, 2)]);
-
       const container = document.getElementById('stageContent');
       container.innerHTML = `<div class="playdate-arena"><div class="toy-basket-box" style="background:#FDE4E1;">${getIllustrationSVG(target.id, 46)}<span>Listen and tap the matching feeling picture!</span></div><div class="pet-friends-row" id="santaCluePicRow"></div></div>`;
       const row = document.getElementById('santaCluePicRow');
-
       options.forEach(item => {
         const card = document.createElement('div'); card.className = 'pet-friend-card'; card.innerHTML = getSantaClueSVG(item.id, 96);
         card.onclick = () => {
@@ -3301,18 +3311,14 @@
       const target = questionQueue[currentQIndex]; currentPromptSpeech = target.sentence;
       const bubbleOptions = shuffle([target, ...shuffle(itemPool.filter(i => i.id !== target.id)).slice(0, 3)]);
       const slotPositions = [{ left: '10%', top: '12%' }, { left: '56%', top: '10%' }, { left: '16%', top: '50%' }, { left: '62%', top: '48%' }];
-
       const container = document.getElementById('stageContent');
       container.innerHTML = `<div class="bubble-arena ${isChristmasTheme ? 'christmas-sky' : ''}" id="bubbleArena"></div>`;
-      const arena = document.getElementById('bubbleArena');
-      const nodes = [];
-
+      const arena = document.getElementById('bubbleArena'), nodes = [];
       bubbleOptions.forEach((item, idx) => {
         const bubble = document.createElement('div'); bubble.className = 'bubble-node';
         bubble.style.left = slotPositions[idx].left; bubble.style.top = slotPositions[idx].top;
         bubble.style.animationDelay = `${idx * 0.45}s`;
         bubble.innerHTML = item.count ? renderAnimalCluster(item, 44) : getIllustrationSVG(item.id, 78);
-
         bubble.onclick = () => {
           if (isLocked) return;
           if (item.id === target.id) {
@@ -3336,42 +3342,265 @@
         };
         arena.appendChild(bubble); nodes.push(bubble);
       });
-
       let shiftStep = 0;
       bubbleTimer = setInterval(() => {
         if (isLocked) return;
         shiftStep++;
         nodes.forEach((b, idx) => {
           const pos = slotPositions[(idx + shiftStep) % slotPositions.length];
-          b.style.transition = 'left 1.3s ease-in-out, top 1.3s ease-in-out';
-          b.style.left = pos.left; b.style.top = pos.top;
+          b.style.transition = 'left 1.3s ease-in-out, top 1.3s ease-in-out'; b.style.left = pos.left; b.style.top = pos.top;
         });
       }, 3200);
-
       setTimeout(() => speakText(currentPromptSpeech), 250);
     }
 
     function renderBookCelebration() {
       clearBubbleTimer(); updateStars(3, 3);
-      const meta = BOOKS_DB[currentBookId];
-      const data = getProfileData();
+      const meta = BOOKS_DB[currentBookId], data = getProfileData();
       const items = currentBookId === 'dear-santa' ? SANTA_ITEMS : ANIMAL_ITEMS;
-
       document.getElementById('promptTitle').textContent = `🎉 Hooray! You finished ${meta.title}!`;
       document.getElementById('replayBtn').classList.add('hidden');
       document.getElementById('helperFeedback').textContent = '';
-
       document.getElementById('stageContent').innerHTML = `
         <div class="celebration-box">
           <div style="margin-bottom:6px;">${renderLittleBearSVG(data.equipped, 92)}</div>
           <div style="font-size:1.35rem;font-weight:900;color:#D96B27;">🐻 You earned the ${meta.stickerTitle} Sticker!</div>
-          <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0 16px;">
-            ${items.map(a => getIllustrationSVG(a.id, 54)).join('')}
-          </div>
+          <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0 16px;">${items.map(a => getIllustrationSVG(a.id, 54)).join('')}</div>
           <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
             <button class="soft-btn honey" onclick="startStage(1)">🔄 Play Again</button>
             <button class="soft-btn blush" onclick="openWardrobeModal()">👗 Bear Wardrobe</button>
             <button class="soft-btn sage" onclick="backToCurrentIsland()">📖 Bookshelf</button>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ================= 11. Math Island: Books, Sections & 02 How Many Fingers? ================= */
+    const MATH_BOOKS_DB = {
+      'pf-step01': {
+        id: 'pf-step01',
+        title: 'Numbers up to 20',
+        stepLabel: 'STEP 01',
+        series: 'PlayFACTO Monthly · Number and Operations',
+        desc: 'Hands-on mathematical thinking with numbers up to 20.',
+        sections: [
+          { id: '01-bats', code: '01', title: 'Bats in the Cave', subtitle: 'Numbers up to 10 & ordinal numbers', page: 'p.06', playable: false },
+          { id: '02-fingers', code: '02', title: 'How Many Fingers?', subtitle: 'Learn about numbers up to 20', page: 'p.24', playable: true },
+          { id: '03-one-more', code: '03', title: 'One More, Please', subtitle: 'One more, one less, and zero', page: 'p.42', playable: false },
+          { id: '04-boats', code: '04', title: 'The Duck Boat and the Turtle Boat', subtitle: 'Compare numbers, even & odd numbers', page: 'p.60', playable: false }
+        ]
+      }
+    };
+
+    let currentMathBookId = 'pf-step01', currentMathSectionId = '02-fingers';
+    let mathQuestions = [], mathQIdx = 0, mathCurrentAnswer = 0, mathInputLocked = false;
+
+    function openMathBookshelf() {
+      stopAllSpeech(); refreshAllViews(); hideAllMainViews();
+      document.getElementById('mathIslandView').classList.remove('hidden');
+      document.getElementById('switchIslandBtn').classList.remove('hidden');
+      document.getElementById('backToIslandBtn').classList.add('hidden');
+      renderMathBookshelf();
+    }
+
+    function renderMathBookshelf() {
+      const data = getProfileData();
+      const starEl = document.getElementById('mathStarDisplay');
+      if (starEl) starEl.textContent = `⭐ ${data.stars || 0}`;
+      const grid = document.getElementById('mathBookGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      Object.values(MATH_BOOKS_DB).forEach(book => {
+        const card = document.createElement('div');
+        card.className = 'math-book-card';
+        card.innerHTML = `
+          <div class="math-cover-art">
+            <span class="math-step-badge">${book.stepLabel}</span>
+            <div style="font-size:2.4rem;margin-top:8px;">🖐️🔢</div>
+            <div style="font-size:0.85rem;font-weight:900;color:#8C4A1C;margin-top:6px;">PlayFACTO Monthly</div>
+          </div>
+          <span class="series-ribbon">${book.series}</span>
+          <div class="book-title">${book.title}</div>
+          <div class="book-progress-row">4 Sections · Tap to Pick</div>
+          <button class="soft-btn sage" style="width:100%;" onclick="openMathSections('${book.id}')">📑 Choose Section</button>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function openMathSections(bookId) {
+      currentMathBookId = bookId || 'pf-step01';
+      const book = MATH_BOOKS_DB[currentMathBookId];
+      if (!book) return;
+      stopAllSpeech(); hideAllMainViews();
+      document.getElementById('mathSectionView').classList.remove('hidden');
+      document.getElementById('switchIslandBtn').classList.remove('hidden');
+      document.getElementById('backToIslandBtn').classList.add('hidden');
+
+      document.getElementById('mathSelectedSeriesBadge').textContent = book.series;
+      document.getElementById('mathSelectedBookTitle').textContent = `${book.stepLabel} · ${book.title}`;
+      document.getElementById('mathSelectedBookDesc').textContent = book.desc;
+
+      const secGrid = document.getElementById('mathSectionGrid');
+      secGrid.innerHTML = '';
+
+      book.sections.forEach(sec => {
+        const btn = document.createElement('button');
+        btn.className = `section-tile-btn ${sec.playable ? 'playable' : 'locked-sec'}`;
+        btn.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="series-ribbon" style="margin:0;background:${sec.playable ? '#FFE8CC' : '#EAE4D7'};">${sec.code}</span>
+            <span style="font-size:0.8rem;font-weight:800;color:var(--ink-soft);">${sec.page}</span>
+          </div>
+          <div style="font-size:1.1rem;font-weight:900;">${sec.title}</div>
+          <div style="font-size:0.84rem;font-weight:700;color:var(--ink-soft);">${sec.subtitle}</div>
+          <div style="margin-top:4px;font-size:0.85rem;font-weight:900;color:${sec.playable ? '#2B8A3E' : '#8C735B'};">
+            ${sec.playable ? '▶ Tap to Play!' : '⏳ Ready to design'}
+          </div>
+        `;
+        btn.onclick = () => {
+          unlockAudio(); playCardFlipSound();
+          if (sec.playable && sec.id === '02-fingers') startHowManyFingersGame(book, sec);
+          else alert(`${sec.code} ${sec.title} (${sec.page}) is ready for your next game design!`);
+        };
+        secGrid.appendChild(btn);
+      });
+    }
+
+    function renderSingleHandSVG(raisedCount, isRightHand) {
+      const count = Math.max(0, Math.min(5, raisedCount));
+      const baseSpecs = isRightHand
+        ? [
+            { x: 16, y: 54, w: 14, h: 36, rot: -26, rx: 7 },
+            { x: 34, y: 22, w: 14, h: 58, rot: -6,  rx: 7 },
+            { x: 50, y: 14, w: 14, h: 66, rot: 0,   rx: 7 },
+            { x: 66, y: 20, w: 14, h: 60, rot: 5,   rx: 7 },
+            { x: 82, y: 34, w: 13, h: 46, rot: 12,  rx: 6.5 }
+          ]
+        : [
+            { x: 88, y: 54, w: 14, h: 36, rot: 26,  rx: 7 },
+            { x: 70, y: 22, w: 14, h: 58, rot: 6,   rx: 7 },
+            { x: 54, y: 14, w: 14, h: 66, rot: 0,   rx: 7 },
+            { x: 38, y: 20, w: 14, h: 60, rot: -5,  rx: 7 },
+            { x: 22, y: 34, w: 13, h: 46, rot: -12, rx: 6.5 }
+          ];
+
+      const fingersSVG = baseSpecs.map((f, idx) => {
+        const active = idx < count;
+        const yOffset = active ? 0 : 28;
+        const fillCol = active ? '#FFD8B1' : '#E7D8C9';
+        const cx = f.x + f.w / 2;
+        const cy = f.y + yOffset + f.h / 2;
+        return `<rect x="${f.x}" y="${f.y + yOffset}" width="${f.w}" height="${f.h}" rx="${f.rx}" fill="${fillCol}" stroke="#4A3C31" stroke-width="2.8" transform="rotate(${f.rot} ${cx} ${cy})"/>`;
+      }).join('');
+
+      return `<svg width="118" height="122" viewBox="0 0 118 122" xmlns="http://www.w3.org/2000/svg">${fingersSVG}<rect x="30" y="66" width="58" height="44" rx="18" fill="#FFD8B1" stroke="#4A3C31" stroke-width="3"/></svg>`;
+    }
+
+    function renderFingersVisual(totalNumber) {
+      if (totalNumber <= 10) {
+        const leftCnt = Math.min(5, totalNumber);
+        const rightCnt = Math.max(0, totalNumber - 5);
+        return `<div class="hands-pair-row">${renderSingleHandSVG(leftCnt, false)}${renderSingleHandSVG(rightCnt, true)}</div>`;
+      }
+      const rem = totalNumber - 10;
+      const rLeft = Math.min(5, rem);
+      const rRight = Math.max(0, rem - 5);
+      return `
+        <div class="hands-pair-row">
+          <div style="background:#FFF3CD;border:2.5px solid #4A3C31;border-radius:20px;padding:10px 14px;text-align:center;box-shadow:0 4px 0 #4A3C31;">
+            <div style="font-size:1.6rem;font-weight:900;color:#D96B27;">🖐️🖐️ = 10</div>
+            <div style="font-size:0.78rem;font-weight:800;color:var(--ink-soft);">Two full hands</div>
+          </div>
+          ${renderSingleHandSVG(rLeft, false)}
+          ${renderSingleHandSVG(rRight, true)}
+        </div>
+      `;
+    }
+
+    function startHowManyFingersGame(book, section) {
+      currentMathSectionId = section.id;
+      hideAllMainViews();
+      document.getElementById('mathGameView').classList.remove('hidden');
+      document.getElementById('switchIslandBtn').classList.remove('hidden');
+      document.getElementById('backToIslandBtn').classList.add('hidden');
+      document.getElementById('mathGameSectionBadge').textContent = `${section.code} ${section.title}`;
+
+      const pool = [2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 18];
+      mathQuestions = shuffle(pool).slice(0, 5);
+      mathQIdx = 0;
+      renderMathFingerRound();
+    }
+
+    function speakMathPrompt() {
+      playPopSpawn(mathCurrentAnswer);
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utt = new SpeechSynthesisUtterance('How many fingers?');
+        utt.lang = 'en-US';
+        utt.rate = playbackRate || 0.95;
+        window.speechSynthesis.speak(utt);
+      }
+    }
+
+    function renderMathFingerRound() {
+      mathInputLocked = false;
+      const targetNum = mathQuestions[mathQIdx];
+      mathCurrentAnswer = targetNum;
+      document.getElementById('mathRoundProgress').textContent = `${mathQIdx + 1} / ${mathQuestions.length}`;
+      document.getElementById('mathPromptTitle').textContent = 'How many fingers are held up?';
+      document.getElementById('mathHelperFeedback').textContent = '';
+
+      const candidates = [];
+      for (let n = 1; n <= 20; n++) { if (n !== targetNum) candidates.push(n); }
+      const choices = shuffle([targetNum, ...shuffle(candidates).slice(0, 5)]);
+
+      document.getElementById('mathGameStageContent').innerHTML = `
+        <div class="finger-display-stage">${renderFingersVisual(targetNum)}</div>
+        <div class="finger-choice-grid" id="fingerChoiceGrid"></div>
+      `;
+
+      const grid = document.getElementById('fingerChoiceGrid');
+      choices.forEach(num => {
+        const btn = document.createElement('button');
+        btn.className = 'finger-num-card';
+        btn.textContent = String(num);
+        btn.onclick = () => {
+          if (mathInputLocked) return;
+          if (num === targetNum) {
+            mathInputLocked = true;
+            btn.classList.add('correct-pick');
+            playCorrectChime();
+            document.getElementById('mathHelperFeedback').textContent = `🐻 Great counting! That is ${targetNum}!`;
+            setTimeout(() => {
+              mathQIdx++;
+              if (mathQIdx < mathQuestions.length) renderMathFingerRound();
+              else { addStars(2); playStageFanfare(); renderMathSectionComplete(); }
+            }, 850);
+          } else {
+            btn.classList.add('wrong-pick');
+            playGentleBoop();
+            document.getElementById('mathHelperFeedback').textContent = 'Let us count the fingers again!';
+          }
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderMathSectionComplete() {
+      const data = getProfileData();
+      document.getElementById('mathRoundProgress').textContent = '5 / 5 ⭐';
+      document.getElementById('mathPromptTitle').textContent = '🎉 02 How Many Fingers? Complete!';
+      document.getElementById('mathGameStageContent').innerHTML = `
+        <div class="celebration-box">
+          <div style="margin-bottom:8px;">${renderLittleBearSVG(data.equipped, 92)}</div>
+          <div style="font-size:1.35rem;font-weight:900;color:#2B8A3E;">⭐ +2 Stars Earned!</div>
+          <p style="font-weight:700;color:var(--ink-soft);margin:8px 0 18px;">Awesome job counting fingers up to 20!</p>
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+            <button class="soft-btn honey" onclick="startHowManyFingersGame(MATH_BOOKS_DB[currentMathBookId], MATH_BOOKS_DB[currentMathBookId].sections[1])">🔄 Play Again</button>
+            <button class="soft-btn sage" onclick="openMathSections(currentMathBookId)">📑 Pick Section</button>
+            <button class="soft-btn sky" onclick="openMathBookshelf()">📚 Math Bookshelf</button>
           </div>
         </div>
       `;
