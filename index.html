@@ -3787,7 +3787,11 @@
     }
 
     function replayCurrentPrompt() {
-      if (currentPromptSpeech) speakText(currentPromptSpeech);
+      if (currentPromptSpeech === '__SANTA_CLUE__' && currentSantaClueTarget) {
+        speakSantaItemAndClue(currentSantaClueTarget);
+      } else if (currentPromptSpeech) {
+        speakText(currentPromptSpeech);
+      }
     }
 
     function startStage(stage) {
@@ -4122,11 +4126,24 @@
       setTimeout(() => speakText(currentPromptSpeech), 250);
     }
 
+    let currentSantaClueTarget = null;
+
+    function speakSantaItemAndClue(target, onDone) {
+      if (!target) {
+        if (onDone) onDone();
+        return;
+      }
+      speakText(target.word, () => {
+        setTimeout(() => speakText(target.clue, onDone), 180);
+      });
+    }
+
     function renderSantaCluePicMatch() {
       isLocked = false;
       updateStars(currentQIndex, questionQueue.length);
       const target = questionQueue[currentQIndex];
-      currentPromptSpeech = target.clue;
+      currentSantaClueTarget = target;
+      currentPromptSpeech = '__SANTA_CLUE__';
       const distractors = shuffle(SANTA_ITEMS.filter(i => i.id !== target.id)).slice(0, 2);
       const options = shuffle([target, ...distractors]);
 
@@ -4151,9 +4168,9 @@
             isLocked = true;
             card.classList.add('happy');
             playCorrectChime();
-            document.getElementById('helperFeedback').textContent = `🐻 ${target.clue}`;
+            document.getElementById('helperFeedback').textContent = `🐻 ${item.word} — ${target.clue}`;
             setTimeout(() => {
-              speakText(target.clue, () => {
+              speakSantaItemAndClue(target, () => {
                 setTimeout(() => {
                   currentQIndex++;
                   document.getElementById('helperFeedback').textContent = '';
@@ -4170,12 +4187,12 @@
           } else {
             card.classList.add('dimmed-hint');
             playGentleBoop();
-            speakText(target.clue);
+            speakSantaItemAndClue(target);
           }
         };
         row.appendChild(card);
       });
-      setTimeout(() => speakText(currentPromptSpeech), 250);
+      setTimeout(() => speakSantaItemAndClue(target), 250);
     }
 
     function renderBubbleParty(itemPool, isChristmasTheme, nextStageNum) {
@@ -4515,41 +4532,108 @@
       `;
     }
 
+    let mathSubStage = 1;
+    const MATH_NUMBER_WORDS = {
+      11: 'Eleven', 12: 'Twelve', 13: 'Thirteen', 14: 'Fourteen', 15: 'Fifteen',
+      16: 'Sixteen', 17: 'Seventeen', 18: 'Eighteen', 19: 'Nineteen', 20: 'Twenty'
+    };
+
+    function renderMathStageBar(activeSub) {
+      return `
+        <div class="stage-nav-bar">
+          <div class="stage-dots" id="mathSubDots">
+            ${[1, 2, 3, 4].map(s => `
+              <button class="stage-dot-btn ${s === activeSub ? 'active' : ''}" onclick="startMathSubStage(${s})">
+                Stage ${s}
+              </button>
+            `).join('')}
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span class="stars-bar" style="font-size:1.05rem;" id="mathRoundProgress">${mathQIdx + 1} / ${mathQuestions.length}</span>
+            <button class="stage-dot-btn" onclick="openMathSections(currentMathBookId)">📑 Sections</button>
+          </div>
+        </div>
+      `;
+    }
+
     function startHowManyFingersGame(book, section) {
       currentMathSectionId = section.id;
+      mathSubStage = 1;
+      startMathSubStage(1);
+    }
+
+    function startMathSubStage(sub) {
+      mathSubStage = sub;
+      mathQIdx = 0;
+      mathInputLocked = false;
       hideAllMainViewsWithMath();
       document.getElementById('mathGameView').classList.remove('hidden');
       document.getElementById('switchIslandBtn').classList.remove('hidden');
       document.getElementById('backToIslandBtn').classList.add('hidden');
-      document.getElementById('mathGameSectionBadge').textContent = `${section.code} ${section.title} (11–20)`;
 
       const pool11to20 = [11, 12, 13, 14, 15, 16, 17, 18, 19, 20];
-      mathQuestions = shuffle(pool11to20).slice(0, 5);
-      mathQIdx = 0;
-      renderMathFingerRound();
+      mathQuestions = shuffle(pool11to20).slice(0, 4);
+      renderCurrentMathSubRound();
+    }
+
+    function renderBundleAndSticksSVG(totalNum) {
+      const bundles = Math.floor(totalNum / 10);
+      const loose = totalNum % 10;
+      const bundleSVG = Array(bundles).fill(0).map(() => `
+        <div style="background:#FFF3CD;border:2.5px solid #4A3C31;border-radius:18px;padding:10px 14px;text-align:center;box-shadow:0 4px 0 #4A3C31;">
+          <div style="font-size:1.45rem;font-weight:900;color:#B85D19;">📦 10</div>
+          <div style="font-size:0.78rem;font-weight:800;color:#6B5B4E;">bundle of 10</div>
+        </div>
+      `).join('');
+
+      const looseSVG = loose > 0 ? `
+        <div style="background:#FFFDF9;border:2.5px solid #4A3C31;border-radius:18px;padding:10px 14px;text-align:center;box-shadow:0 4px 0 #4A3C31;">
+          <div style="display:flex;gap:5px;justify-content:center;align-items:center;min-height:42px;">
+            ${Array(loose).fill(0).map(() => `<span style="display:inline-block;width:9px;height:38px;border-radius:5px;background:#D7A86E;border:2px solid #4A3C31;"></span>`).join('')}
+          </div>
+          <div style="font-size:0.78rem;font-weight:800;color:#6B5B4E;margin-top:4px;">+ ${loose} stick${loose > 1 ? 's' : ''}</div>
+        </div>
+      ` : '';
+
+      return `<div class="hands-pair-row">${bundleSVG}${looseSVG}</div>`;
     }
 
     function speakMathPrompt() {
       playPopSpawn(mathCurrentAnswer);
-      const extra = mathCurrentAnswer - 10;
+      const word = MATH_NUMBER_WORDS[mathCurrentAnswer] || String(mathCurrentAnswer);
+      const text = mathSubStage === 4 ? `${word}!` : `How many? ${word}!`;
       if ('speechSynthesis' in window) {
         window.speechSynthesis.cancel();
-        const utt = new SpeechSynthesisUtterance(`Ten and ${extra} more fingers!`);
+        const utt = new SpeechSynthesisUtterance(text);
         utt.lang = 'en-US';
-        utt.rate = playbackRate || 0.95;
+        utt.rate = playbackRate || 0.92;
         window.speechSynthesis.speak(utt);
       }
     }
 
-    function renderMathFingerRound() {
+    function renderCurrentMathSubRound() {
       mathInputLocked = false;
       const targetNum = mathQuestions[mathQIdx];
-      const extra = targetNum - 10;
       mathCurrentAnswer = targetNum;
+      const word = MATH_NUMBER_WORDS[targetNum];
 
-      document.getElementById('mathRoundProgress').textContent = `${mathQIdx + 1} / ${mathQuestions.length}`;
-      document.getElementById('mathPromptTitle').textContent = `10 + ${extra} fingers makes what number?`;
-      document.getElementById('mathHelperFeedback').textContent = '';
+      const wrapper = document.getElementById('mathGameView').querySelector('.open-book-spread');
+      wrapper.innerHTML = `
+        <div>
+          ${renderMathStageBar(mathSubStage)}
+          <div class="prompt-area">
+            <h2 class="prompt-title" id="mathPromptTitle"></h2>
+            <button class="speaker-btn" onclick="speakMathPrompt()">
+              <span>🔊</span>
+              <span>Listen Again</span>
+            </button>
+          </div>
+          <div id="mathGameStageContent"></div>
+        </div>
+        <div class="bear-footer-cheer">
+          <span id="mathHelperFeedback" style="font-weight:800;font-size:1.1rem;color:#5C3D2E;"></span>
+        </div>
+      `;
 
       const candidates = [];
       for (let n = 11; n <= 20; n++) {
@@ -4557,56 +4641,132 @@
       }
       const choices = shuffle([targetNum, ...shuffle(candidates).slice(0, 5)]);
 
-      document.getElementById('mathGameStageContent').innerHTML = `
-        <div class="finger-display-stage">
-          ${renderFingersVisual(targetNum)}
-        </div>
-        <div class="finger-choice-grid" id="fingerChoiceGrid"></div>
-      `;
+      if (mathSubStage === 1) {
+        // Stage 1: 10-stick bundle + loose sticks -> pick number (11-20)
+        document.getElementById('mathPromptTitle').textContent = 'Count the 10-bundle and sticks!';
+        document.getElementById('mathGameStageContent').innerHTML = `
+          <div class="finger-display-stage">${renderBundleAndSticksSVG(targetNum)}</div>
+          <div class="finger-choice-grid" id="fingerChoiceGrid"></div>
+        `;
+        const grid = document.getElementById('fingerChoiceGrid');
+        choices.forEach(num => {
+          const btn = document.createElement('button');
+          btn.className = 'finger-num-card';
+          btn.textContent = String(num);
+          btn.onclick = () => handleMathChoiceClick(btn, num, targetNum, `${targetNum} (${MATH_NUMBER_WORDS[targetNum]})!`);
+          grid.appendChild(btn);
+        });
+      } else if (mathSubStage === 2) {
+        // Stage 2: Egg carton (10 slots) + extra eggs -> pick number word or number
+        const extra = targetNum - 10;
+        document.getElementById('mathPromptTitle').textContent = '1 full carton of 10 + extra eggs = ?';
+        const cartonSlots = Array(10).fill(0).map((_, idx) =>
+          `<span style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:28px;border-radius:10px;background:${idx < 10 ? '#F4C98E' : '#FFF'};border:2px solid #4A3C31;">🥚</span>`
+        ).join('');
+        const extraEggs = Array(extra).fill(0).map(() =>
+          `<span style="font-size:1.45rem;">🥚</span>`
+        ).join('');
+        document.getElementById('mathGameStageContent').innerHTML = `
+          <div class="finger-display-stage">
+            <div style="background:#EAD1AE;border:2.5px solid #4A3C31;border-radius:16px;padding:8px 10px;display:grid;grid-template-columns:repeat(5,1fr);gap:5px;">${cartonSlots}</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;">${extraEggs}</div>
+          </div>
+          <div class="finger-choice-grid" id="fingerChoiceGrid"></div>
+        `;
+        const grid = document.getElementById('fingerChoiceGrid');
+        choices.forEach(num => {
+          const btn = document.createElement('button');
+          btn.className = 'finger-num-card';
+          btn.style.fontSize = '1.35rem';
+          btn.textContent = `${num} · ${MATH_NUMBER_WORDS[num]}`;
+          btn.onclick = () => handleMathChoiceClick(btn, num, targetNum, `${targetNum} · ${word}!`);
+          grid.appendChild(btn);
+        });
+      } else if (mathSubStage === 3) {
+        // Stage 3: Red circle chips (11-20) -> pick number chip for board
+        document.getElementById('mathPromptTitle').textContent = 'Count the red circle chips & pick the number!';
+        const chips = Array(targetNum).fill(0).map(() =>
+          `<span style="display:inline-block;width:18px;height:18px;border-radius:50%;background:#D9483B;border:2px solid #4A3C31;"></span>`
+        ).join('');
+        document.getElementById('mathGameStageContent').innerHTML = `
+          <div class="finger-display-stage">
+            <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:6px;">${chips}</div>
+          </div>
+          <div class="finger-choice-grid" id="fingerChoiceGrid"></div>
+        `;
+        const grid = document.getElementById('fingerChoiceGrid');
+        choices.forEach(num => {
+          const btn = document.createElement('button');
+          btn.className = 'finger-num-card';
+          btn.textContent = String(num);
+          btn.onclick = () => handleMathChoiceClick(btn, num, targetNum, `Chip ${num} placed!`);
+          grid.appendChild(btn);
+        });
+      } else {
+        // Stage 4: Real-life number situations (11-20)
+        const scenes = [
+          { emoji: '🧁', hint: 'Cupcakes on party tray' },
+          { emoji: '🎈', hint: 'Balloons floating up' },
+          { emoji: '🖍️', hint: 'Crayons in art box' },
+          { emoji: '⭐', hint: 'Gold stars on sky map' }
+        ];
+        const sc = scenes[mathQIdx % scenes.length];
+        document.getElementById('mathPromptTitle').textContent = `${sc.emoji} How many ${sc.hint.toLowerCase()}?`;
+        document.getElementById('mathGameStageContent').innerHTML = `
+          <div class="finger-display-stage">
+            <div style="font-size:2.4rem;">${sc.emoji} × ${targetNum}</div>
+            <div style="font-size:0.95rem;font-weight:800;color:var(--ink-soft);">${sc.hint}</div>
+          </div>
+          <div class="finger-choice-grid" id="fingerChoiceGrid"></div>
+        `;
+        const grid = document.getElementById('fingerChoiceGrid');
+        choices.forEach(num => {
+          const btn = document.createElement('button');
+          btn.className = 'finger-num-card';
+          btn.textContent = String(num);
+          btn.onclick = () => handleMathChoiceClick(btn, num, targetNum, `${num} (${MATH_NUMBER_WORDS[num]})!`);
+          grid.appendChild(btn);
+        });
+      }
+    }
 
-      const grid = document.getElementById('fingerChoiceGrid');
-      choices.forEach(num => {
-        const btn = document.createElement('button');
-        btn.className = 'finger-num-card';
-        btn.textContent = String(num);
-        btn.onclick = () => {
-          if (mathInputLocked) return;
-          if (num === targetNum) {
-            mathInputLocked = true;
-            btn.classList.add('correct-pick');
-            playCorrectChime();
-            document.getElementById('mathHelperFeedback').textContent = `🐻 10 + ${extra} = ${targetNum}!`;
-            setTimeout(() => {
-              mathQIdx++;
-              if (mathQIdx < mathQuestions.length) {
-                renderMathFingerRound();
-              } else {
-                addStars(2);
-                playStageFanfare();
-                renderMathSectionComplete();
-              }
-            }, 850);
+    function handleMathChoiceClick(btn, pickedNum, targetNum, okMsg) {
+      if (mathInputLocked) return;
+      if (pickedNum === targetNum) {
+        mathInputLocked = true;
+        btn.classList.add('correct-pick');
+        playCorrectChime();
+        document.getElementById('mathHelperFeedback').textContent = `🐻 ${okMsg}`;
+        setTimeout(() => {
+          mathQIdx++;
+          if (mathQIdx < mathQuestions.length) {
+            renderCurrentMathSubRound();
           } else {
-            btn.classList.add('wrong-pick');
-            playGentleBoop();
-            document.getElementById('mathHelperFeedback').textContent = `10 and ${extra} more — try again!`;
+            addStars(1);
+            playStageFanfare();
+            if (mathSubStage < 4) {
+              startMathSubStage(mathSubStage + 1);
+            } else {
+              renderMathSectionComplete();
+            }
           }
-        };
-        grid.appendChild(btn);
-      });
+        }, 850);
+      } else {
+        btn.classList.add('wrong-pick');
+        playGentleBoop();
+        document.getElementById('mathHelperFeedback').textContent = 'Try counting again!';
+      }
     }
 
     function renderMathSectionComplete() {
       const data = getProfileData();
-      document.getElementById('mathRoundProgress').textContent = '5 / 5 ⭐';
-      document.getElementById('mathPromptTitle').textContent = '🎉 02 How Many Fingers? (11–20) Complete!';
-      document.getElementById('mathGameStageContent').innerHTML = `
+      document.getElementById('mathGameView').querySelector('.open-book-spread').innerHTML = `
         <div class="celebration-box">
           <div style="margin-bottom:8px;">${renderLittleBearSVG(data.equipped, 92)}</div>
-          <div style="font-size:1.35rem;font-weight:900;color:#2B8A3E;">⭐ +2 Stars Earned!</div>
-          <p style="font-weight:700;color:var(--ink-soft);margin:8px 0 18px;">Awesome job recognizing numbers 11 to 20!</p>
+          <div style="font-size:1.35rem;font-weight:900;color:#2B8A3E;">🎉 02 How Many Fingers? Complete!</div>
+          <p style="font-weight:700;color:var(--ink-soft);margin:8px 0 18px;">You finished all 4 stages for numbers 11 to 20!</p>
           <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-            <button class="soft-btn honey" onclick="startHowManyFingersGame(MATH_BOOKS_DB[currentMathBookId], MATH_BOOKS_DB[currentMathBookId].sections[1])">🔄 Play Again</button>
+            <button class="soft-btn honey" onclick="startMathSubStage(1)">🔄 Play Again</button>
             <button class="soft-btn sage" onclick="openMathSections(currentMathBookId)">📑 Pick Section</button>
             <button class="soft-btn sky" onclick="openMathBookshelf()">📚 Math Bookshelf</button>
           </div>
